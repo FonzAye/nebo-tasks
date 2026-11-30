@@ -1,0 +1,107 @@
+## DevOps - Write automation scripts for infrastructure and operations
+
+**Task Description**
+
+This task covers developing automation scripts for infrastructure and operational tasks using a scripting or programming language. Scripts must incorporate imperative constructs such as loops, conditionals, error handling, and input validation, along with secure interaction with external APIs. The solution must demonstrate modular design, argument parsing, reuse as an importable module, and adherence to production-quality coding patterns.
+
+**Prerequisites**
+
+- Python 3.x, Bash, or PowerShell installed
+- Git client for version control
+- Access to external APIs or services (e.g., GitHub API, cloud provider APIs)
+- Understanding of OOP concepts, error handling, and API authentication
+- IDE or text editor with debugging capabilities
+
+**Guidance and Tips**
+
+- Environment: Use local development environment with access to public APIs (GitHub, GitLab) or cloud provider APIs
+- Time Planning: Plan around 6-8 hours for script development, testing, and documentation
+- Scope: Create one comprehensive script that interacts with an external API using object-oriented design and includes proper error handling
+- Tips: Design your script with classes/functions for reusability. Use argparse or similar for command-line arguments. Implement proper exception handling for all API calls. Store secrets in environment variables or config files, not in code. Test both success and failure scenarios
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- The script supports configuration through external sources such as environment variables, configuration files, or command-line parameters to allow behavior changes without modifying code.
+- The script produces structured or clearly formatted output that can be consumed by other automation tools or workflows.
+- The script validates all user inputs and runtime parameters to prevent invalid operations or unsafe execution.
+- The script logs key operational events, including start and end of execution, major steps, and handled errors.
+- The script includes a dry-run or simulation mode to allow safe testing of automation logic without performing destructive actions.
+- The script is demonstrated using realistic test data to verify correctness across multiple scenarios.
+- The script handles network or API failures gracefully, including retry logic where appropriate.
+
+**Non-Functional Requirements**
+
+- The script maintains consistent naming, formatting, and structural conventions across all modules and functions.
+- The script performs efficiently and avoids unnecessary resource consumption during execution.
+- Configuration values and operational parameters are externalized to support reuse across different environments.
+- Dependencies required by the script originate from trusted sources and are documented clearly.
+- The script’s structure supports future extension without significant refactoring.
+- Documentation explains configuration options, command-line arguments, expected behaviors, and integration points.
+- The script avoids introducing breaking changes when updated and preserves backward compatibility for consumers.
+
+**Outcome Artifacts**
+
+- Complete script source code stored in Git repository
+- README documenting script purpose, usage, prerequisites, and examples
+- Terminal output showing successful script execution with various parameters
+- Terminal output showing --help documentation
+- Screenshots demonstrating API interactions (repository creation, branch creation, etc.)
+- Error handling demonstration (invalid credentials, network errors)
+- Example showing script imported as a module in another script
+- Configuration file example (with dummy credentials) showing secrets management
+- Git commit history showing development progression
+
+**Vendor Annex**
+
+**Python Automation Example (GitHub API)**
+
+Typical Tools: Python 3, requests, argparse, python-dotenv
+
+References:
+
+[GitHub REST API](https://docs.github.com/en/rest)
+
+[Python argparse](https://docs.python.org/3/library/argparse.html)
+
+[Python requests](https://requests.readthedocs.io/)
+
+Key Commands:
+
+- pip install requests python-dotenv
+- python script.py --token $GITHUB\_TOKEN --repo <repo> --branch <branch>
+- Use modules: import requests, import argparse
+
+**Bash Automation Example**
+
+Typical Tools: Bash, curl, jq, Git CLI
+
+References:
+
+[Bash Scripting Guide](https://www.gnu.org/software/bash/manual/)
+
+[jq JSON Processor](https://stedolan.github.io/jq/)
+
+Key Commands:
+
+- curl -H "Authorization: token $TOKEN" <url>
+- jq '.field'
+- git clone <repo>
+- chmod +x script.sh
+
+**PowerShell Automation Example**
+
+Typical Tools: PowerShell 7+, Invoke-RestMethod, SecureString
+
+References:
+
+[PowerShell Scripting](https://learn.microsoft.com/powershell/scripting/)
+
+[Invoke-RestMethod](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/invoke-restmethod)
+
+Key Commands:
+
+- Invoke-RestMethod -Headers @{ Authorization = "token $env:TOKEN" } -Uri <url>
+- ConvertTo-SecureString
+- New-Object PSCredential

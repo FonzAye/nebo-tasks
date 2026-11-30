@@ -1,0 +1,108 @@
+# DevOps - Configure continuous integration and deployment (delivery) flows from scratch
+
+**Task Description**
+
+This task covers designing and implementing complete CI/CD pipelines from the ground up for multi-environment infrastructures such as Development, QA, and Production. It includes creating automated workflows to handle source code checkout, building, testing, artifact management, and environment-specific deployments. The solution must support automatic triggers, pull-request validation, promotion workflows between environments, and basic deployment strategies using containerized infrastructure. This task confirms the ability to implement end-to-end CI/CD automation from initial commit to production deployment.
+
+**Prerequisites**
+
+- Access to CI/CD platform (GitHub Actions, GitLab CI, Jenkins, Azure DevOps, or CircleCI)
+- Git repository with sample application code
+- Multiple deployment environments (Dev, Prod) or containers simulating environments
+- Basic understanding of CI/CD concepts and YAML/Groovy syntax
+- Container registry access for storing build artifacts
+
+**Guidance and Tips**
+
+- Environment: Use cloud-based CI/CD services (GitHub Actions, GitLab CI) with free tiers or local Jenkins in Docker
+- Time Planning: Plan around 8 hours for pipeline design, implementation, environment setup, and testing
+- Scope: Create pipelines for at least 2 environments (Dev and Prod) with automatic triggers on code changes and PR validation
+- Tips: Start with a simple application workflow. Implement dev environment first, then add production. Use environment-specific configurations. Test PR workflows separately from main branch deployments. Document the pipeline flow and environment promotion strategy
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- The CI/CD pipeline triggers automatically on commits pushed to the main branch.
+- The pipeline also triggers when a pull request is created to perform validation steps.
+- The pipeline includes checkout, build, test, and deployment stages implemented through UI or pipeline-as-code.
+- Automated tests run as part of the pipeline and must pass before any deployment occurs.
+- The application deploys to the Development environment on every successful main branch build.
+- The application deploys to the Production environment only after a successful Development deployment, with manual or automatic approval.
+- Containerized infrastructure is used to run deployments or execution environments.
+- The pipeline configuration is stored as code in version control.
+- Versioned build artifacts are produced and stored in an accessible artifact registry.
+- Environment-specific configurations are injected securely without exposing sensitive information.
+- Promotion logic is implemented to regulate movement from Dev to Prod.
+
+**Non-Functional Requirements**
+
+- The pipeline fails fast on errors and does not proceed to subsequent stages when issues occur.
+- Build artifacts are versioned, retained appropriately, and traceable to specific commits or pipeline runs.
+- Environment-specific secrets and configuration values are handled securely using approved secret management methods.
+- Pipeline execution logs are clear, informative, and suitable for troubleshooting.
+- Deployment processes are repeatable, consistent, and demonstrate predictable outcomes across environments.
+- Pipeline code follows best practices for structure, naming, and reuse.
+- Documentation clearly explains pipeline stages, triggers, environment behavior, and promotion workflows.
+
+**Outcome Artifacts**
+
+- Pipeline configuration files (.github/workflows/\*.yml, .gitlab-ci.yml, Jenkinsfile)
+- Screenshots of successful pipeline executions for both environments
+- Screenshots showing automatic trigger on code commit
+- Screenshots showing PR validation pipeline
+- Pipeline execution logs demonstrating stages
+- Screenshots of deployed application in Dev and Prod environments
+- Git repository with complete CI/CD configuration
+- Architecture diagram showing pipeline flow and environments
+- Short README documenting: pipeline stages, environment strategy, how to trigger deployments, and approval processes
+
+**Vendor Annex**
+
+**GitHub Actions Example**
+
+Typical Tools: GitHub Actions, Docker, GitHub Container Registry
+
+References:
+
+[GitHub Actions quickstart](https://docs.github.com/en/actions/quickstart)
+
+[Workflow syntax](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions)
+
+[Environments](https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment)
+
+**GitLab CI Example**
+
+Typical Tools: GitLab CI/CD, Docker, GitLab Container Registry
+
+References:
+
+[GitLab CI/CD quickstart](https://docs.gitlab.com/ee/ci/quick_start/)
+
+[GitLab CI/CD pipeline configuration](https://docs.gitlab.com/ee/ci/yaml/)
+
+[GitLab environments](https://docs.gitlab.com/ee/ci/environments/)
+
+**Azure DevOps Example**
+
+Typical Tools: Azure Pipelines, Azure Container Registry, Azure App Service
+
+References:
+
+[Azure Pipelines documentation](https://docs.microsoft.com/en-us/azure/devops/pipelines/)
+
+[YAML schema](https://docs.microsoft.com/en-us/azure/devops/pipelines/yaml-schema)
+
+[Environments](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/environments)
+
+**Jenkins Example**
+
+Typical Tools: Jenkins, Docker, Jenkinsfile
+
+References:
+
+[Jenkins Pipeline documentation](https://www.jenkins.io/doc/book/pipeline/)
+
+[Jenkinsfile syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
+
+[Multibranch pipelines](https://www.jenkins.io/doc/book/pipeline/multibranch/)

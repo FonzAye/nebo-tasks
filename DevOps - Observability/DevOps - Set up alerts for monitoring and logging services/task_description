@@ -1,0 +1,130 @@
+## DevOps - Set up alerts for monitoring and logging services
+
+**Task Description**
+
+This task covers configuring and customizing alerts in monitoring and logging systems to detect issues across applications and infrastructure. It includes creating static threshold alerts, anomaly detection alerts, composite rules, and metric-based alerts, along with configuring proper notification channels and escalation paths. The solution must provide timely and actionable notifications that support rapid incident response and effective operational awareness.
+
+**Prerequisites**
+
+- Configured monitoring system (Prometheus, CloudWatch, Azure Monitor, Cloud Monitoring)
+- Metrics being collected from infrastructure/applications
+- Access to notification channels (email, Slack, PagerDuty)
+- Understanding of alert design and threshold setting
+- Historical metric data for baseline analysis
+
+**Guidance and Tips**
+
+- Environment: Use existing monitoring setup from previous tasks or cloud provider alerting
+- Time Planning: Plan around 6-8 hours for alert design, configuration, testing, and documentation
+- Scope: Create at least 4-5 different alert types covering various scenarios (threshold, anomaly, composite)
+- Tips: Set meaningful thresholds based on baseline analysis. Avoid alert fatigue. Test all alerts thoroughly. Include runbook links. - Document alert severity levels. Use alert suppression during maintenance
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- At least four to five different alerts are configured, covering critical application and infrastructure metrics.
+- Static threshold alerts are configured (for example, CPU > 80%, memory usage above defined limits).
+- An anomaly detection alert is configured when the platform supports it.
+- A composite alert is created combining multiple conditions (for example, high CPU + high error rate).
+- Alerts trigger correctly when conditions are met, and do not trigger when conditions are not met.
+- Notifications are delivered to appropriate channels such as email, messaging systems, or incident platforms.
+- Alert suppression or maintenance windows are configured to prevent unnecessary notifications during planned work.
+
+**Non-Functional Requirements**
+
+- Alerts are actionable, with clear descriptions indicating the issue and required next steps.
+- Thresholds are calibrated to avoid unnecessary false positives or alert fatigue.
+- Notification routing reflects severity and audience (for example, critical alerts vs. informational alerts).
+- Alerts include context such as affected service, metric values, recent trends, and links to runbooks when available.
+- Alert configuration is fully documented, including logic, thresholds, and notification paths.
+- Alerts must be reliable and consistent under normal and high-volume monitoring conditions.
+
+**Outcome Artifacts**
+
+- Alert rule configurations showing conditions and thresholds
+- Screenshots of triggered alerts
+- Notification examples (email, Slack, PagerDuty)
+- Alert testing results (triggered manually or via condition)
+- Alert dashboard showing active/resolved alerts
+- Documentation of alert severity levels and escalation
+- Runbooks linked to alerts
+- Short README documenting: alerting strategy, alert definitions, notification channels, and on-call procedures
+
+**Vendor Annex**
+
+**AWS CloudWatch Alarms**
+
+Typical Tools: CloudWatch Alarms, SNS, AWS CLI
+
+References:
+
+[CloudWatch Alarms Documentation](https://docs.aws.amazon.com/cloudwatch/)
+
+Key Commands:
+
+- aws cloudwatch put-metric-alarm ...
+- aws cloudwatch put-composite-alarm ...
+- aws sns create-topic ...
+- aws cloudwatch describe-alarms ...
+
+**Azure Monitor Alerts**
+
+Typical Tools: Azure Monitor, Action Groups, Azure CLI
+
+References:
+
+[Azure Monitor Alerts](https://learn.microsoft.com/azure/azure-monitor/alerts/alerts-overview)
+
+Key Commands:
+
+- az monitor metrics alert create ...
+- az monitor scheduled-query create ...
+- az monitor action-group create ...
+- az monitor metrics list ...
+
+**GCP Cloud Monitoring Alerts**
+
+Typical Tools: Cloud Monitoring, Notification Channels, gcloud CLI
+
+References:
+
+[GCP Monitoring Alerts](https://cloud.google.com/monitoring/alerts)
+
+Key Commands:
+
+- gcloud monitoring policies create ...
+- gcloud monitoring channels create ...
+- gcloud monitoring channels list
+- gcloud monitoring policies describe ...
+
+**On-Prem Alerting (Nagios / ELK / Grafana)**
+
+Typical Tools: Nagios Core, Alerting via Kibana, Grafana Alerting
+
+References:
+
+[Grafana Alerting Docs](https://grafana.com/docs/grafana/latest/alerting/)
+
+[Nagios Documentation](https://www.nagios.org/documentation/)
+
+Key Commands:
+
+- nagios -v /etc/nagios/nagios.cfg
+- systemctl restart nagios
+- curl -XPOST http://lokihost/api/prom/alertmanager/api/v1/alerts
+
+**Prometheus Alertmanager**
+
+Typical Tools: Prometheus, Alertmanager, Slack/SNS/Email integrations
+
+References:
+
+[Prometheus Alerting](https://prometheus.io/docs/alerting/latest/alertmanager/)
+
+Key Commands:
+
+- promtool check rules alerts.yml
+- prometheus --config.file=prometheus.yml
+- alertmanager --config.file=alertmanager.yml
+- curl -XPOST http://alertmanager/api/v2/alerts

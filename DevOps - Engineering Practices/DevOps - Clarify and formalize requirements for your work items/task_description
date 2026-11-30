@@ -1,0 +1,104 @@
+## DevOps - Clarify and formalize requirements for your work items
+
+**Task Description**
+
+This task covers gathering, clarifying, and documenting requirements for DevOps work items to ensure full alignment with project goals and stakeholder expectations. It includes understanding the problem or goal, defining testable acceptance criteria, documenting technical and non-technical requirements, identifying dependencies and constraints, and capturing all relevant details in the project tracking system. The solution must demonstrate the ability to formalize requirements in a clear, structured, and traceable manner that supports successful task execution.
+
+**Prerequisites**
+
+- Access to work tracking system (Jira, Azure DevOps, GitHub Issues)
+- Understanding of requirement gathering techniques
+- Communication access to stakeholders (product owners, developers, ops team)
+- Sample work items requiring clarification
+- Template or standard for requirement documentation
+
+**Guidance and Tips**
+
+- Environment: Use team's project management and communication tools
+- Time Planning: Plan around 4-6 hours for requirement gathering, documentation, and stakeholder validation
+- Scope: Formalize requirements for 3-5 work items with complete acceptance criteria
+- Tips: Ask clarifying questions. Define success criteria explicitly. Identify dependencies early. Document assumptions. Get stakeholder confirmation. Use structured formats
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- At least three to five work items are updated with fully formalized requirements.
+- Each work item includes a clear problem statement or goal that describes what must be achieved.
+- Acceptance criteria are defined in a measurable and testable form.
+- Technical requirements such as tooling, configurations, or integration needs are documented for each item.
+- Dependencies on other teams, systems, tools, or prerequisites are identified and recorded.
+- Constraints and assumptions are documented to clarify context and limitations.
+- Requirements for each item are reviewed and validated with relevant stakeholders.
+- Work items include all requirement details in the project tracking system for visibility and traceability.
+
+**Non-Functional Requirements**
+
+- All requirements are written in a clear, unambiguous, and concise manner.
+- Acceptance criteria are specific, measurable, and directly tied to the stated goal.
+- Documentation follows agreed team standards and formatting conventions.
+- Each requirement is traceable to a business or operational need to justify its purpose.
+- Stakeholders have a shared understanding of expectations and confirm requirement correctness.
+- Documentation is reproducible and structured consistently across all work items.
+- Requirement updates do not include sensitive or irrelevant information.
+
+**Outcome Artifacts**
+
+- Work items in tracking system with detailed requirements
+- Acceptance criteria for each item
+- Documentation of stakeholder conversations/approvals
+- Technical specifications where applicable
+- Dependency mapping
+- Requirements review notes or approval
+- Before/after comparison showing requirement clarification
+- Short README documenting: requirements gathering process, stakeholders engaged, and validation approach
+
+**Vendor Annex**
+
+**Jira (Atlassian)**
+
+Typical Tools: Jira Software, Jira Workflows, Issue Types
+
+References:
+
+[Jira Software Cloud documentation](https://support.atlassian.com/jira-software-cloud)
+
+[Work with Work Items in Jira Software](https://support.atlassian.com/jira-software-cloud/docs/create-and-configure-your-work-items/)
+
+Key Actions:
+
+- Add detailed descriptions and acceptance criteria
+- Use subtasks to break down unclear requirements
+- Document assumptions, constraints, and dependencies in structured fields
+
+**Azure DevOps Boards**
+
+Typical Tools: Azure Boards, Backlogs, Work Items
+
+References:
+
+[Azure Boards – Work Item documentation](https://learn.microsoft.com/azure/devops/boards/work-items)
+
+[Azure Boards documentation](https://learn.microsoft.com/azure/devops/boards/?view=azure-devops)
+
+Key Actions:
+
+- Use built-in fields (“Description”, “Acceptance Criteria”, “Discussion”)
+- Add requirement details and clarifications in comments
+- Link related tasks, blockers, and dependencies
+
+**GitHub Issues & GitHub Projects**
+
+Typical Tools: GitHub Issues, GitHub Projects, Issue Templates
+
+References:
+
+[GitHub Issues documentation](https://docs.github.com/issues/tracking-your-work-with-issues)
+
+[About issue and pull request templates](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates)
+
+Key Actions:
+
+- Use issue templates for standardized requirement formats
+- Add checklists to capture acceptance criteria
+- Link discussions, PRs, and dependency issues

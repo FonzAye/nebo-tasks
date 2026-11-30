@@ -1,0 +1,124 @@
+## DevOps - Configure secure connectivity across private and external networks
+
+**Task Description**
+
+This task covers establishing secure connectivity between private cloud networks and external networks without exposing traffic to the public internet. It includes implementing private connectivity methods such as VPN tunnels, private interconnect links, network peering, transit gateways, or private endpoints. The solution must ensure encrypted traffic, proper routing between networks, high availability where applicable, and network isolation aligned with security policies. The configuration must demonstrate secure hybrid or multi-cloud connectivity suitable for production use.
+
+**Prerequisites**
+
+- Access to cloud provider account with networking services
+- Existing VPC/VNet infrastructure
+- Understanding of VPN concepts (IPSec, site-to-site)
+- VPN device or software for on-premise side (or simulation)
+- CLI tools for chosen cloud provider
+- Understanding of BGP and routing protocols (for Direct Connect scenarios)
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider VPN services for testing (AWS VPN, Azure VPN Gateway, GCP Cloud VPN)
+- Time Planning: Plan around 6-10 hours for VPN setup, configuration, connectivity testing, and validation
+- Scope: Implement site-to-site VPN or VPC peering with proper routing and security
+- Tips: Start with VPN gateway before moving to - Direct Connect. Document IP ranges carefully. Test failover scenarios. Verify encryption. Monitor connection health
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- Secure connectivity is established between two private networks using a VPN gateway or an equivalent private connectivity method.
+- Routing is configured to enable reliable private communication between the connected networks.
+- All traffic between the networks is encrypted in transit to ensure confidentiality and integrity.
+- Connectivity tests demonstrate successful communication, including basic operations such as ping, SSH, or application access.
+- Monitoring is enabled to track the status and health of the network connection.
+- Failover or high-availability behavior is tested when an HA configuration is implemented.
+- Connectivity validation includes testing communication in both directions to ensure symmetric routing.
+- Firewall or security group rules are updated to permit required traffic for the private connection.
+
+**Non-Functional Requirements**
+
+- Traffic does not traverse the public internet without encryption, and exposure is minimized through private routing.
+- Routing is configured to prevent overlapping or conflicting IP address spaces.
+- Available bandwidth supports the expected workload requirements with acceptable latency.
+- Connection status is monitored continuously, and alerting is configured for outages or degradation.
+- Configuration steps are documented clearly for operational support and troubleshooting.
+- Security controls follow least-privilege principles and restrict access to only required subnets or services.
+- Connectivity changes do not degrade performance or introduce instability in existing network paths.
+
+**Outcome Artifacts**
+
+- VPN gateway or connection configuration
+- Routing table configurations showing private routes
+- Security configurations (IPSec parameters, encryption)
+- Connectivity test results (ping, traceroute)
+- Network diagram showing connectivity architecture
+- Monitoring dashboard showing connection health
+- Encryption verification
+- Short README documenting: connectivity architecture, configuration steps, routing design, and troubleshooting procedures
+
+**Vendor Annex**
+
+**AWS Site-to-Site VPN & Private Connectivity**
+
+Typical Tools: AWS Site-to-Site VPN, Transit Gateway, VPC Peering, AWS CLI
+
+References:
+
+[AWS Site-to-Site VPN](https://docs.aws.amazon.com/vpn/latest/s2svpn/)
+
+[AWS Transit Gateway](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html)
+
+Key Commands:
+
+- aws ec2 create-vpn-gateway ...
+- aws ec2 create-vpn-connection ...
+- aws ec2 create-transit-gateway ...
+- aws ec2 create-vpc-peering-connection ...
+
+**Azure VPN Gateway & Private Connectivity**
+
+Typical Tools: Azure VPN Gateway, Virtual Network Gateway, ExpressRoute (conceptual), Azure CLI
+
+References:
+
+[Azure VPN Gateway](https://learn.microsoft.com/azure/vpn-gateway/)
+
+[Azure Virtual Network Connectivity](https://learn.microsoft.com/azure/virtual-network/)
+
+Key Commands:
+
+- az network vnet-gateway create ...
+- az network vpn-connection create ...
+- az network vnet peering create ...
+- az network public-ip create ...
+
+**GCP Cloud VPN & Private Connectivity**
+
+Typical Tools: Cloud VPN, HA VPN, Cloud Interconnect (conceptual), gcloud CLI
+
+References:
+
+[GCP Cloud VPN](https://cloud.google.com/network-connectivity/docs/vpn)
+
+[VPC Network Peering](https://cloud.google.com/vpc/docs/vpc-peering)
+
+Key Commands:
+
+- gcloud compute vpn-gateways create ...
+- gcloud compute vpn-tunnels create ...
+- gcloud compute forwarding-rules create ...
+- gcloud compute networks peerings create ...
+
+**Non-Cloud / On-Prem Example**
+
+Typical Tools: strongSwan, pfSense, Cisco ASA/IOS, Openswan
+
+References:
+
+[strongSwan Documentation](https://docs.strongswan.org/)
+
+[pfSense VPN Documentation](https://docs.netgate.com/pfsense/en/latest/vpn/)
+
+Key Commands:
+
+- ipsec up <connection>
+- ipsec statusall
+- traceroute <destination>

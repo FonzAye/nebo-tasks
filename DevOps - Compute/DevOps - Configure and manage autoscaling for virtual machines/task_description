@@ -1,0 +1,108 @@
+# DevOps - Configure and manage autoscaling for virtual machines
+
+**Task Description**
+
+The task covers configuring and managing automated scaling of virtual machines based on defined project requirements and workload conditions. This includes creating autoscaling groups, defining dynamic and scheduled scaling policies, configuring monitoring metrics and thresholds, and ensuring high availability through automatic instance management. The solution must demonstrate both scale-out and scale-in behavior triggered by meaningful metrics. The task confirms competence in implementing VM autoscaling for responsive infrastructure.
+
+**Prerequisites**
+
+- Access to cloud provider account (AWS, Azure, GCP)
+- Existing VPC/VNet infrastructure
+- Launch template or VM image for scaling
+- Understanding of autoscaling concepts and metrics
+- Monitoring metrics enabled (CPU, memory, network)
+- CLI tools or portal access
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider free tier with t2.micro (AWS), B1s (Azure), or e2-micro (GCP)
+- Time Planning: Plan around 4-6 hours for autoscaling configuration, policy setup, and testing
+- Scope: Create autoscaling group with 2 dynamic policies and 1 scheduled action
+- Tips: Understand difference between step and simple scaling policies. Document metric thresholds clearly. Test both scale-out and scale-in. Use spot instances to reduce costs. Demonstrate reproducible scaling triggers
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A launch template or equivalent configuration is created for use in scaling operations.
+- An autoscaling group is configured with defined minimum and maximum instance limits.
+- At least two dynamic scaling policies are attached.
+- Scaling policies respond to defined metrics (CPU, request volume, or custom metrics).
+- A scheduled scaling action is configured (for example, scaling up during business hours).
+- Scaling behavior is reproducible on demand (ability to trigger scale-out and scale-in under controlled test conditions).
+- Documentation explains metric thresholds, scaling logic, and differences between policy types.
+- Scaling actions must be based on real metrics or realistic simulated load; placeholder or no-op triggers are not permitted.
+
+**Non-Functional Requirements**
+
+- Scaling policies include mechanisms to prevent excessive scaling, such as cooldown periods or equivalent protections.
+- Health checks ensure that only healthy instances are added to or remain in service.
+- All scaling actions are logged and auditable.
+- Cost optimization principles are followed through appropriate instance sizing and limits.
+- Scaling behavior is predictable, documented, and aligned with defined requirements.
+
+**Outcome Artifacts**
+
+- Launch template or AMI/image configuration
+- Autoscaling group configuration (screenshots or code)
+- Dynamic scaling policies configuration showing metrics and thresholds
+- Scheduled scaling action configuration
+- Documentation explaining differences between scaling policy types
+- Demonstration of scale-out (screenshots showing instance count increase)
+- Demonstration of scale-in (screenshots showing instance count decrease)
+- Monitoring graphs showing metrics and scaling events
+- Short README documenting: scaling strategy, metric thresholds, policy types, and how to trigger scaling for testing
+
+**Vendor Annex**
+
+**AWS Auto Scaling Example**
+
+Typical Tools: AWS Auto Scaling, EC2, CloudWatch, Launch Templates
+
+References:
+
+[AWS Auto Scaling documentation](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)
+
+[Dynamic scaling policies](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html)
+
+[Step vs Simple scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html)
+
+[Scheduled scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html)
+
+Key Commands:
+
+- aws autoscaling create-auto-scaling-group ...
+- aws autoscaling put-scaling-policy ...
+- aws cloudwatch set-alarm-state ...
+
+**Azure VM Scale Sets Example**
+
+Typical Tools: Azure VMSS, Azure Monitor, Azure CLI
+
+References:
+
+[Azure VMSS autoscale](https://docs.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview)
+
+[Autoscale portal](https://docs.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-portal)
+
+Key Commands:
+
+- az vmss create ...
+- az monitor autoscale create ...
+- az monitor autoscale rule create ...
+
+**GCP Managed Instance Groups Example**
+
+Typical Tools: GCP MIG, Cloud Monitoring, gcloud CLI
+
+References:
+
+[GCP Autoscaling](https://cloud.google.com/compute/docs/autoscaler)
+
+[Scaling schedules](https://cloud.google.com/compute/docs/autoscaler/scaling-schedules)
+
+Key Commands:
+
+- gcloud compute instance-templates create app-template ...
+- gcloud compute instance-groups managed create app-mig ...
+- gcloud compute instance-groups managed set-autoscaling app-mig ...

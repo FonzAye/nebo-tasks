@@ -1,0 +1,78 @@
+## DevOps - Maintain and troubleshoot containerized infrastructure
+
+**Task Description**
+
+The task covers performing regular maintenance and troubleshooting activities within containerized infrastructure, including container runtimes and orchestration platforms. The work includes identifying, diagnosing, and resolving issues using log analysis, resource monitoring, and debugging tools. A set of real troubleshooting cases must be completed and documented with analysis and preventive recommendations in a work tracking system. The task confirms competence in maintaining and troubleshooting containerized infrastructure.
+
+**Prerequisites**
+
+- Access to Kubernetes cluster or container platform
+- kubectl and docker CLI tools
+- Understanding of container and Kubernetes concepts
+- Access to monitoring and logging tools
+- Sample applications deployed in containers
+- Work tracking system (Jira, GitHub Issues, etc.)
+
+**Guidance and Tips**
+
+- Environment: Use existing Kubernetes cluster with deployed applications or create test scenarios
+- Time Planning: Plan around 8-12 hours for troubleshooting scenarios, documentation, and remediation
+- Scope: Complete 2-3 different troubleshooting cases covering various issue types (networking, resource, configuration)
+- Tips: Document symptoms, investigation steps, and root cause for each issue. Use kubectl describe, logs, and events extensively. Create runbooks for common issues. Track issues in ticketing system. Implement preventive measures
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A minimum of 2–3 troubleshooting cases are fully documented and resolved.
+- Each troubleshooting case includes:
+- Problem description and observed symptoms.
+- Detailed investigation steps taken (for example: inspecting container logs, checking events from orchestration platform, verifying network paths).
+- A root cause analysis (RCA) is documented for each issue, describing what caused the failure and why.
+- Container logs and system-level logs are analyzed, with relevant excerpts included (for example: stdout/stderr output, runtime logs, orchestrator events).
+- Resource usage patterns (CPU, memory, disk, I/O) are reviewed and interpreted for each case using monitoring or runtime tools.
+- Each issue is tracked in a work tracking system with complete documentation (for example: ticket description, steps taken, resolution notes).
+- Preventive measures or improvements are documented for each case (for example: updating resource limits, refining readiness/liveness checks, correcting configuration).
+
+**Non-Functional Requirements**
+
+- Documentation for each case is clear, reproducible, and includes all steps needed to follow the investigation.
+- Troubleshooting follows a systematic methodology, such as checking logs, validating configuration, verifying resource usage, and isolating failing components.
+- Preventive recommendations are specific and actionable rather than generic statements.
+- Knowledge gained from troubleshooting is shared through internal documentation or summaries.
+- Resolution time is reasonable relative to the severity and complexity of the issue.
+- Superficial or incomplete investigations are not permitted.
+
+**Outcome Artifacts**
+
+- Work tracking tickets (Jira, GitHub Issues) for each troubleshooting case
+- Problem descriptions with symptoms and impact
+- Investigation process documentation (commands used, findings)
+- Log excerpts showing relevant error messages
+- Resource usage analysis (kubectl top, monitoring dashboards)
+- Root cause analysis documentation
+- Remediation steps and outcomes
+- Preventive recommendations with implementation plans
+- Short README documenting: troubleshooting methodology, common issues encountered, lessons learned, and preventive measures implemented
+
+**Vendor Annex**
+
+**Kubernetes Troubleshooting Tools**
+
+Typical Tools: kubectl, k9s, stern, kubetail, kubectl-debug
+
+References:
+
+[Kubernetes troubleshooting](https://kubernetes.io/docs/tasks/debug/)
+
+[Debugging pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
+
+[Application introspection](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
+
+Key Commands:
+
+- kubectl describe pod <pod>
+- kubectl logs <pod>
+- kubectl get events --sort-by=.lastTimestamp
+- kubectl exec -it <pod> -- /bin/sh
+- kubectl top pods

@@ -1,0 +1,125 @@
+# DevOps - Implement and manage data archiving and backup strategies
+
+**Task Description**
+
+This task covers configuring and maintaining data archiving, backup, and versioning solutions aligned with retention policies and recovery requirements. It includes implementing lifecycle policies, configuring automated backups, setting up snapshot schedules, and validating recovery procedures. The solution must demonstrate comprehensive data protection practices including automated retention, archive transitions, restore validation, and operational readiness
+
+**Prerequisites**
+
+- Access to cloud provider account (AWS, Azure, GCP) or on-premise infrastructure
+- Existing storage resources (S3 buckets, EBS volumes, Azure Storage, GCP buckets)
+- Understanding of backup concepts (RPO, RTO, retention policies)
+- CLI tools for chosen platform
+- Test data for backup/restore validation
+
+Understanding of storage tiers and lifecycle management
+
+- Guidance and Tips
+- Environment: Use cloud provider free tier with lifecycle policies and backup services
+- Time Planning: Plan around 10-12 hours for backup configuration, lifecycle setup, and recovery testing
+- Scope: Implement automated backups for at least 2 resource types (e.g., S3 and EBS, or Blob and VM)
+- Tips: Test restore procedures thoroughly. Document RPO/RTO requirements. Automate backup scheduling. Use lifecycle policies for cost optimization. Verify backup integrity. Document recovery procedures clearly
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- An automated backup solution is configured for at least two different resource types (for example, storage, databases, file shares).
+- Backup schedules follow a defined retention policy specifying frequency and duration.
+- Lifecycle policies automatically transition data into archival or lower-cost tiers based on retention rules.
+- Successful backup creation is verified for each protected resource type.
+- A successful restore from backup is demonstrated, validating data integrity and completeness.
+- Backup monitoring or alerting is configured to detect failures or anomalies.
+- Recovery procedures are fully documented and tested end-to-end
+
+**Non-Functional Requirements**
+
+- Backup configurations align with RPO (Recovery Point Objective) and RTO (Recovery Time Objective) requirements.
+- Cost optimization is applied through appropriate selection of storage tiers and retention periods.
+- Backup integrity verification is enabled, ensuring backups are usable before retention expiration.
+- Retention policies adhere to compliance or organizational requirements.
+- Recovery procedures are documented in a clear and reproducible manner.
+- Automation minimizes manual intervention in both backup and retention workflows.
+
+**Outcome Artifacts**
+
+- Backup plan/policy configuration showing schedule and retention
+- Lifecycle policy configuration for archive transitions
+- Screenshots of successful backup creation
+- Screenshots showing data in archive storage tier
+- Terminal output or screenshots of successful restore operation
+- Backup monitoring dashboard or alerts configuration
+- Test results showing recovered data integrity
+- Documentation of RPO/RTO targets and how they're met
+- Short README documenting: backup strategy, retention policies, recovery procedures, and testing results
+
+**Vendor Annex**
+
+**AWS Backup & S3 Lifecycle**
+
+Typical Tools: AWS Backup, S3 Lifecycle, EBS Snapshots, AWS CLI
+
+References:
+
+[AWS Backup Documentation](https://docs.aws.amazon.com/aws-backup/latest/devguide/)
+
+[S3 Lifecycle Policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
+
+[EBS Snapshots](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSSnapshots.html)
+
+Key Commands:
+
+- aws s3api put-bucket-lifecycle-configuration ...
+- aws s3api get-bucket-lifecycle-configuration ...
+- aws ec2 create-snapshot --volume-id <id>
+- aws backup create-backup-plan --backup-plan ...
+- aws ec2 copy-snapshot ...
+
+**Azure Backup**
+
+Typical Tools: Azure Backup, Azure Storage Lifecycle, Azure CLI
+
+References:
+
+[Azure Backup Documentation](https://learn.microsoft.com/azure/backup/)
+
+[Blob Lifecycle Management](https://learn.microsoft.com/azure/storage/blobs/lifecycle-management-overview)
+
+Key Commands:
+
+- az backup vault create ...
+- az backup protection enable-for-vm ...
+- az backup protection backup-now ...
+
+**GCP Backup & Archive**
+
+Typical Tools: GCP Cloud Storage, Persistent Disk Snapshots, gcloud CLI
+
+References:
+
+[GCP Storage Lifecycle](https://cloud.google.com/storage/docs/lifecycle)
+
+[Compute Engine Snapshots](https://cloud.google.com/compute/docs/disks/snapshots)
+
+Key Commands:
+
+- gsutil lifecycle set lifecycle.json gs://<bucket>
+- gcloud compute disks snapshot <disk> --zone <zone>
+- gcloud compute resource-policies create snapshot-schedule <name>
+
+**On-Prem / Generic Backup**
+
+Typical Tools: BorgBackup, Restic, Veeam, rsync, cron
+
+References:
+
+[Restic Documentation](https://restic.readthedocs.io/)
+
+[BorgBackup Documentation](https://borgbackup.readthedocs.io/)
+
+Key Commands:
+
+- restic backup <path>
+- restic snapshots
+- rsync -avh <src> <dest>
+- crontab -e

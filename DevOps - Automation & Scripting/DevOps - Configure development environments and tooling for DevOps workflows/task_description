@@ -1,0 +1,83 @@
+# DevOps - Configure development environments and tooling for DevOps workflows
+
+**Task Description**
+
+This task covers setting up and configuring development environments, IDEs, and supporting tools required for DevOps scripting and automation workflows. The setup includes configuring interpreters, enabling syntax highlighting and code formatting, integrating debugging capabilities, and preparing Python virtual environments for isolated development. The configuration must enhance productivity, support maintainable code, and provide a consistent environment that can be replicated across machines for team usage
+
+**Prerequisites**
+
+- Visual Studio Code or preferred IDE installed
+- Python 3.x installed locally
+- Basic understanding of IDE features and extensions
+- Git client for version control
+- Access to install IDE extensions and plugins
+
+**Guidance and Tips**
+
+- Environment: Use Visual Studio Code with Python extension or similar IDE (PyCharm, IntelliJ)
+- Time Planning: Plan around 2 hours for IDE setup, configuration, and testing
+- Scope: Focus on setting up one IDE completely with debugging, IntelliSense, linting, and virtual environment support
+- Tips: Follow official IDE setup guides. Test each feature after configuration. Create a sample project to validate all tools work together. Document your setup for reproducibility across team members
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- The Python interpreter is correctly configured and recognized by the IDE for all project files.
+- IntelliSense or autocomplete functionality works reliably for Python code within the environment.
+- The debugger is functional, and breakpoints operate correctly for stepping through script execution.
+- A Python virtual environment is created, activated, and used as the primary execution environment for development tasks.
+- A sample application such as a simple script or visualization runs successfully from the IDE terminal.
+- Code can be executed both from the integrated terminal and through debugger-driven execution.
+- Syntax highlighting and automatic code formatting features are enabled and applied consistently.
+- The IDE is configured to support linting and style checking where applicable.
+- The environment supports installation and management of project dependencies within the virtual environment.
+- Configuration settings demonstrate proper integration with source control features such as SCM panels or Git integrations
+
+**Non-Functional Requirements**
+
+- IDE configuration is documented so it can be shared and replicated by team members.
+- The virtual environment is fully isolated from the system Python installation to prevent dependency conflicts.
+- All IDE extensions or plugins originate from trusted sources and follow security best practices.
+- IDE performance remains acceptable during typical development workflows.
+- The entire configuration is reproducible on another machine using the provided documentation.
+- Editor settings such as formatting rules, indentation, and linting follow language best practices.
+- No sensitive information or credentials are stored in IDE settings or configuration files.
+- The configured environment supports long-term maintainability and remains compatible with future project updates
+
+**Outcome Artifacts**
+
+- Screenshots of IDE with Python extension installed
+- Screenshot showing IntelliSense/autocomplete in action
+- Screenshot of debugger with breakpoints set and variables visible
+- Screenshot of virtual environment activated in IDE terminal
+- Terminal output showing successful execution of sample application
+- Screenshot showing syntax highlighting and formatting features
+- IDE configuration files (settings.json, workspace config)
+- Short README documenting: IDE setup steps, required extensions, virtual environment setup, and how to run sample code
+
+**Vendor Annex**
+
+**Visual Studio Code**
+
+Typical Tools: VS Code, Python extension, Pylint, Black formatter
+
+References:
+
+[VS Code Python tutorial](https://code.visualstudio.com/docs/python/python-tutorial)
+
+[Python environments in VS Code](https://code.visualstudio.com/docs/python/environments)
+
+[Debugging Python in VS Code](https://code.visualstudio.com/docs/python/debugging)
+
+**PyCharm**
+
+Typical Tools: PyCharm Community/Professional, built-in debugger and interpreter
+
+References:
+
+[PyCharm Python tutorial](https://www.jetbrains.com/help/pycharm/quick-start-guide.html)
+
+[PyCharm virtual environments](https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html)
+
+[PyCharm debugging](https://www.jetbrains.com/help/pycharm/debugging-code.html)

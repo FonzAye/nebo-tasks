@@ -1,0 +1,129 @@
+# DevOps - Implement and maintain custom metrics for monitoring and logging
+
+**Task Description**
+
+This task covers defining, configuring, and managing custom metrics that capture application-specific performance and operational data beyond standard system monitoring. It includes instrumenting applications to expose custom metrics, configuring their collection and storage, visualizing metric trends, and creating alerts based on business-relevant indicators. The solution must demonstrate the ability to implement custom observability aligned with application requirements.
+
+**Prerequisites**
+
+- Existing monitoring infrastructure (Prometheus, CloudWatch, Azure Monitor)
+- Application with source code access for instrumentation
+- Understanding of application architecture and business metrics
+- Knowledge of metric types (counters, gauges, histograms)
+- Programming language SDK for metrics (prometheus\_client, boto3, Application Insights SDK)
+
+**Guidance and Tips**
+
+- Environment: Use existing monitoring system with sample application
+- Time Planning: Plan around 6-8 hours for metric definition, instrumentation, configuration, and visualization
+- Scope: Implement 3-5 custom metrics relevant to application or business needs
+- Tips: Choose meaningful business metrics (order rate, user signups, processing time). Instrument code properly. Use appropriate metric types. Create dashboard for custom metrics. Test metric collection thoroughly
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- At least three to five custom metrics are defined and clearly documented, describing what each metric measures and why it matters.
+- The application is instrumented to expose custom metrics through a supported interface (for example, HTTP endpoint, SDK-based exporter).
+- Custom metrics are successfully collected by the monitoring system.
+- Custom metric data is visible in dashboards with appropriate visualizations (for example, gauges, time series, histograms).
+- Time-series data shows metric trends over an appropriate observation period.
+- Alerts are configured based on at least one custom metric.
+- Custom metrics correlate with business or application events (for example, request volume, error rates, queue lengths).
+
+**Non-Functional Requirements**
+
+- Metric names follow consistent naming conventions and avoid ambiguity or duplication.
+- Instrumentation must not impose significant performance overhead on the application.
+- Metrics must be meaningful, actionable, and directly relevant to application behavior or business logic.
+- Data retention is appropriate for the metric type, ensuring sufficient history for trend analysis.
+- Documentation clearly explains metric purpose, calculation logic, expected ranges, and how to interpret anomalies.
+
+**Outcome Artifacts**
+
+- Code showing metric instrumentation
+- Custom metric definitions and purposes
+- Configuration for metric collection
+- Dashboard showing custom metrics
+- Time-series graphs of custom metrics
+- Alert rules based on custom metrics
+- Documentation explaining business context of metrics
+- Short README documenting: custom metrics defined, implementation approach, collection mechanism, and dashboard usage
+
+**Vendor Annex**
+
+**AWS CloudWatch Custom Metrics**
+
+Typical Tools: CloudWatch Metrics, boto3 SDK, CloudWatch Agent
+
+References:
+
+[Publishing Custom Metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html)
+
+Key Commands:
+
+- aws cloudwatch put-metric-data ...
+- aws logs put-log-events ...
+- sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl ...
+- aws cloudwatch put-metric-alarm ...
+
+**Azure Application Insights / Azure Monitor Metrics**
+
+Typical Tools: Application Insights SDK, Azure Monitor, Azure CLI
+
+References:
+
+[Azure Custom Metrics](https://learn.microsoft.com/azure/azure-monitor/app/api-custom-events-metrics)
+
+Key Commands:
+
+- az monitor metrics alert create ...
+- az monitor app-insights component create ...
+- az monitor metrics list ...
+- tc.track\_metric(...) (SDK)
+
+**GCP Cloud Monitoring Custom Metrics**
+
+Typical Tools: Cloud Monitoring API, Ops Agent, Google Cloud SDK
+
+References:
+
+[GCP Custom Metrics](https://cloud.google.com/monitoring/custom-metrics)
+
+Key Commands:
+
+- gcloud monitoring metrics describe ...
+- gcloud monitoring policies create ...
+- gcloud logging read ...
+- client.create\_time\_series(...) (Python SDK)
+
+**On-Prem / Generic (StatsD, Telegraf, ELK)**
+
+Typical Tools: StatsD, Telegraf, Elasticsearch/Kibana
+
+References:
+
+[StatsD Documentation](https://github.com/statsd/statsd)
+
+[Telegraf Plugins](https://docs.influxdata.com/telegraf/)
+
+Key Commands:
+
+- telegraf --test --config telegraf.conf
+- systemctl restart telegraf
+- curl localhost:8125
+
+**Prometheus Custom Metrics**
+
+Typical Tools: Prometheus, Grafana, Node Exporter, prometheus\_client SDK
+
+References:
+
+[Prometheus Client Libraries](https://prometheus.io/docs/instrumenting/clientlibs/)
+
+Key Commands:
+
+- prometheus --config.file=prometheus.yml
+- curl localhost:8000/metrics
+- docker-compose up -d
+- grafana-cli plugins install ...

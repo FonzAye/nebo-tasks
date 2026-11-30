@@ -1,0 +1,134 @@
+# DevOps - Apply observability practices to containerized infrastructure
+
+**Task Description**
+
+The task covers configuring and maintaining observability for containerized infrastructure through monitoring, logging, alerting, and trigger mechanisms. This includes deploying and configuring at least two monitoring components, implementing log aggregation, collecting container and application level metrics, creating dashboards, and defining alerts for anomalous or unhealthy conditions. The solution must demonstrate proactive detection and visibility into containerized workloads. The task confirms competence in implementing production-grade observability for containerized infrastructure.
+
+**Prerequisites**
+
+- Kubernetes cluster or container runtime environment
+- Understanding of observability concepts (metrics, logs, traces)
+- kubectl and docker CLI tools
+- Access to monitoring tools (Prometheus, Grafana, cloud provider monitoring)
+- Sample applications deployed in containers
+- Basic understanding of query languages (PromQL, KQL)
+
+**Guidance and Tips**
+
+- Environment: Use Kubernetes cluster with Prometheus/Grafana stack or cloud provider monitoring (CloudWatch Container Insights, Azure Monitor, Cloud Monitoring)
+- Time Planning: Plan around 8-12 h for monitoring setup, dashboard creation, alert configuration, and testing
+- Scope: Implement complete observability stack with metrics collection, visualization, and alerting for containerized workloads
+- Tips: Start with metrics collection (Prometheus or cloud-native). Create meaningful dashboards. Set actionable alerts. Test alerting thoroughly. Document monitoring architecture and runbooks
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- At least two monitoring components are deployed and configured (for example: Prometheus, Grafana, CloudWatch Container Insights, Azure Monitor, Cloud Monitoring).
+- Metrics are collected from all containers and/or pods, including CPU, memory, network, and disk metrics.
+- Application-level metrics are exposed and collected when applicable (for example: HTTP request counts, latency, queue lengths).
+- Centralized logging is configured using log aggregation (e.g., Fluent Bit, Loki, Elasticsearch, cloud-native log services).
+- Dashboards are created that visualize key infrastructure and application metrics.
+- Alerts are configured for critical conditions such as:
+- High CPU or memory usage
+- Pod/container restarts or failures
+- Unhealthy readiness/liveness probe states
+- Alert notifications are delivered to defined channels (for example: email, messaging system, alerting platform).
+
+**Non-Functional Requirements**
+
+- Monitoring overhead is acceptable, typically below 5 percent of resource usage for monitored workloads.
+- Metrics retention settings follow operational requirements and avoid unnecessary cost or storage consumption.
+- Dashboards are intuitive, actionable, and clearly labeled.
+- Alert thresholds are calibrated to avoid excessive false positives or false negatives.
+- Logging configuration must prevent exposure of sensitive information (for example: credentials, tokens, PII).
+- Observability components must remain stable under expected workload levels.
+
+**Outcome Artifacts**
+
+- Monitoring stack deployment configuration (Prometheus, Grafana, or cloud-native)
+- Screenshots of monitoring dashboards showing container metrics
+- Screenshots of log aggregation showing centralized logs
+- Alert rule configurations with thresholds
+- Screenshots of triggered alerts and notifications
+- Example queries for metrics and logs
+- Documentation of monitoring architecture
+- Short README documenting: monitoring components, key dashboards, alert definitions, and troubleshooting guides
+
+**Vendor Annex**
+
+**Prometheus & Grafana Stack**
+
+Typical Tools: Prometheus, Grafana, Node Exporter, cAdvisor, AlertManager
+
+[Prometheus documentation](https://prometheus.io/docs/)
+
+[Grafana documentation](https://grafana.com/docs/)
+
+[Prometheus Operator](https://prometheus-operator.dev/)
+
+Key Commands:
+
+- helm install prometheus prometheus-community/kube-prometheus-stack
+- kubectl port-forward svc/prometheus-grafana 3000:80 -n monitoring
+- kubectl apply -f servicemonitor.yaml
+
+**AWS CloudWatch Container Insights**
+
+Typical Tools: CloudWatch Container Insights, FluentBit, CloudWatch Logs
+
+References:
+
+[Container Insights documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html)
+
+[Container Insights on EKS](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-setup-EKS-quickstart.html)
+
+Key Commands:
+
+- kubectl apply -f cwagent-fluent-bit.yaml
+- aws logs tail /aws/containerinsights/<cluster>/performance
+- CloudWatch Logs Insights queries via console
+
+**Azure Monitor for Containers**
+
+Typical Tools: Azure Monitor, Container Insights, Log Analytics, KQL
+
+References:
+
+[Azure Monitor for containers](https://docs.microsoft.com/en-us/azure/azure-monitor/containers/container-insights-overview)
+
+[KQL queries](https://docs.microsoft.com/en-us/azure/azure-monitor/containers/container-insights-log-query)
+
+Key Commands:
+
+- az aks enable-addons --addons monitoring --name <cluster> --resource-group <rg>
+- kubectl get ds omsagent -n kube-system
+- Execute KQL queries in Logs workspace
+
+**GCP Cloud Monitoring for GKE**
+
+Typical Tools: Cloud Monitoring, Cloud Logging, GKE Metrics
+
+[GKE observability](https://cloud.google.com/stackdriver/docs/solutions/gke/observing)
+
+[GKE metrics](https://cloud.google.com/stackdriver/docs/solutions/gke/managing-metrics)
+
+Key Commands:
+
+- gcloud container clusters update <cluster> --enable-cloud-monitoring
+- gcloud logging read "resource.type=k8s\_container"
+- gcloud monitoring policies create ...
+
+**Docker Compose Monitoring Stack**
+
+Tools: Prometheus, Grafana, Node Exporter, cAdvisor
+
+[Prometheus Docker monitoring](https://prometheus.io/docs/guides/cadvisor/)
+
+[cAdvisor](https://github.com/google/cadvisor)
+
+Key Commands:
+
+- docker-compose up -d
+- docker ps | grep cadvisor
+- Configure scrape targets in prometheus.yml

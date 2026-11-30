@@ -1,0 +1,121 @@
+## DevOps - Optimize and accelerate Internet Content Delivery (CDN)
+
+**Task Description**
+
+This task covers configuring and optimizing content delivery networks (CDNs) to accelerate the distribution of high-bandwidth content to users worldwide. The work includes provisioning CDN services, configuring the origin, enabling caching policies, setting up SSL/TLS for secure delivery, configuring custom domains, and validating performance improvements. The solution must demonstrate a production-ready CDN configuration capable of improving latency, offloading origin traffic, and providing reliable global content delivery.
+
+**Prerequisites**
+
+- Access to cloud provider CDN service (AWS CloudFront, Azure CDN, GCP Cloud CDN)
+- Origin server with content (S3 bucket, web server, or application)
+- Domain name for custom CDN endpoint
+- SSL certificate for HTTPS delivery
+- Understanding of HTTP caching and CDN concepts
+- Sample static content for testing
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider free tier CDN with S3/Blob storage as origin
+- Time Planning: Plan around 6-8 hours for CDN setup, caching configuration, testing, and optimization
+- Scope: Deploy CDN distribution with custom domain, SSL, and caching policies
+- Tips: Start with simple static content origin. - Test caching behavior with different TTLs. Verify global distribution. Monitor cache hit ratios. Configure SSL properly
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A CDN distribution is created and configured for content delivery.
+- An origin is configured, such as object storage, a web server, or another content host.
+- Content is accessible through the CDN endpoint and loads successfully.
+- A custom domain is configured to route traffic through the CDN.
+- An SSL or TLS certificate is configured to enable secure HTTPS content delivery.
+- Caching policies with appropriate TTL values are implemented and verified.
+- Cache invalidation is tested to confirm updated content propagates correctly.
+- Performance testing demonstrates improvement in response time when accessing CDN versus origin.
+- Monitoring is enabled to observe cache metrics and CDN performance.
+
+**Non-Functional Requirements**
+
+- Content delivery latency is measurably faster when served through the CDN compared to direct origin access.
+- Caching reduces load on the origin server and improves overall efficiency.
+- The SSL/TLS certificate used for delivery is valid, properly configured, and enforces secure access.
+- The cache hit ratio meets defined expectations, such as exceeding 70 percent during testing.
+- Global distribution is verified by testing access from multiple geographic regions.
+- Documentation provides clear explanation of CDN architecture, caching strategy, and invalidation procedures.
+- CDN configuration follows security best practices and avoids exposing the origin directly to the public when not required.
+- Cache settings are maintainable and designed to support future content updates without downtime.
+
+**Outcome Artifacts**
+
+- CDN distribution configuration
+- Origin configuration details
+- Custom domain and SSL certificate setup
+- Caching policy configurations
+- Cache behavior rules
+- Performance comparison (origin vs CDN response times)
+- Cache hit ratio metrics
+- Testing from multiple geographic locations
+- Short README documenting: CDN architecture, caching strategy, invalidation procedures, and performance optimization
+
+**Vendor Annex**
+
+**AWS CloudFront**
+
+Typical Tools: AWS CloudFront, S3, ACM, Route 53
+
+References:
+
+[AWS CloudFront Documentation](https://docs.aws.amazon.com/cloudfront/)
+
+Key Commands:
+
+- aws cloudfront create-distribution ...
+- aws cloudfront create-invalidation ...
+- aws s3 cp ...
+- aws acm request-certificate ...
+
+**Azure CDN**
+
+Typical Tools: Azure CDN (Standard/Premium), Azure Blob Storage, Azure CLI
+
+References:
+
+[Azure CDN Documentation](https://learn.microsoft.com/azure/cdn/)
+
+Key Commands:
+
+- az cdn profile create ...
+- az cdn endpoint create ...
+- az cdn custom-domain create ...
+- az cdn endpoint purge ...
+
+**GCP Cloud CDN**
+
+Typical Tools: Google Cloud CDN, Backend Buckets, Load Balancer, gcloud CLI
+
+References:
+
+[GCP Cloud CDN Documentation](https://cloud.google.com/cdn/docs)
+
+Key Commands:
+
+- gcloud compute backend-buckets create ...
+- gcloud compute url-maps create ...
+- gcloud compute target-https-proxies create ...
+- gcloud compute forwarding-rules create ...
+
+**Non-Cloud / On-Prem CDN (Reverse Proxy Caching)**
+
+Typical Tools: Nginx, Varnish, HAProxy
+
+References:
+
+[Nginx Caching Guide](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
+
+[Varnish Cache Documentation](https://varnish-cache.org/docs/)
+
+Key Commands:
+
+- nginx -s reload
+- varnishadm ban ...
+- systemctl restart varnish

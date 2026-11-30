@@ -1,0 +1,115 @@
+# DevOps - Apply secure data encryption and access controls
+
+**Task Description**
+
+This task covers implementing security best practices for data protection by enabling encryption at rest and in transit, enforcing authentication and authorization mechanisms, applying role-based access controls, and using secure secret management patterns. It includes protecting sensitive data through managed identities or equivalent identity mechanisms, storing secrets in secure vaults, and applying network access controls to limit exposure. The solution must demonstrate comprehensive data security practices across cloud or on-premise environments.
+
+**Prerequisites**
+
+- Access to cloud provider account (AWS, Azure, GCP) or on-premise infrastructure
+- Understanding of encryption concepts (at-rest, in-transit, symmetric/asymmetric)
+- Basic knowledge of IAM, RBAC, and access control models
+- Familiarity with key management services (KMS, Key Vault)
+- Sample application or service requiring secure data access
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider's free tier services (Azure Key Vault, AWS KMS, GCP Secret Manager) with sample storage and compute resources
+- Time Planning: Plan around 6-8 hours for implementing encryption, configuring access controls, and validating security measures
+- Scope: Focus on one complete scenario: encrypt storage, store secrets in vault, configure RBAC, and validate access from an application
+- Tips: Understand the principle of least privilege. Use managed identities where possible instead of hardcoded credentials. Test both positive (authorized) and negative (unauthorized) access scenarios.
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- Data storage services (for example, blob/object storage or database) are configured with encryption at rest using provider-managed or system-managed keys.
+- A key vault or secrets manager is provisioned with appropriate network restrictions and strict access controls.
+- Secrets such as connection strings, API keys, or certificates are stored securely in the key vault and not embedded in application code or configuration files.
+- RBAC roles are configured following the principle of least privilege for all identities accessing secrets and data.
+- The application successfully retrieves secrets from the key vault using a managed identity, service principal, or equivalent identity mechanism.
+- Network policies restrict direct access to storage and the key vault so that only authorized networks, applications, or identities can connect.
+- Unauthorized access attempts are denied, and corresponding events are visible in logs.
+
+**Non-Functional Requirements**
+
+- All sensitive data is encrypted both at rest and in transit using TLS/HTTPS.
+- No plaintext secrets or credentials appear in source code, configuration files, environment variables, or logs.
+- Access control policies follow organizational security standards and are documented clearly.
+- Security configuration is reproducible through Infrastructure as Code or detailed documentation.
+- Audit logs are enabled for storage and key vault access events.
+- Security settings must not degrade application stability or performance beyond acceptable levels
+
+**Outcome Artifacts**
+
+- Infrastructure diagrams showing security architecture (encryption, network boundaries, access flows)
+- Screenshots of encryption configuration for storage services
+- Screenshots of key vault configuration showing secrets and access policies
+- RBAC role assignments showing least-privilege permissions
+- Application code or configuration demonstrating key vault integration (using managed identity)
+- Screenshots of successful secret retrieval by authorized application
+- Screenshots of denied access attempts by unauthorized users/applications
+- Network security rules restricting access to storage and key vault
+- Short README documenting: security architecture, encryption methods, and testing procedures
+
+**Vendor Annex**
+
+**AWS Example**
+
+Typical Tools: AWS KMS, AWS Secrets Manager, IAM Roles, S3, RDS, EC2
+
+References:
+
+[AWS KMS concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html)
+
+[S3 encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html)
+
+Key Commands:
+
+- aws kms create-key ...
+- aws secretsmanager create-secret ...'
+
+**Azure Example**
+
+Typical Tools: Azure Key Vault, Azure Storage, Managed Identity, Azure RBAC, Azure SQL
+
+References:
+
+[Azure Key Vault overview](https://docs.microsoft.com/en-us/azure/key-vault/general/overview)
+
+[Assign Azure Role Based Access Control (RBAC)](https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal)
+
+Key Commands:
+
+- az keyvault create ...
+- az keyvault secret set ..."
+
+**GCP Example**
+
+Typical Tools: Cloud KMS, Secret Manager, IAM, Cloud Storage, Cloud SQL, Service Accounts
+
+References:
+
+[Cloud KMS overview](https://cloud.google.com/kms/docs)
+
+[IAM best practices](https://cloud.google.com/iam/docs/using-iam-securely)
+
+Key Commands:
+
+- gcloud kms keyrings create ...
+- gcloud kms keys create ...
+
+**Non-Cloud / On-Prem Example**
+
+Typical Tools: HashiCorp Vault, OpenSSL, LUKS, GPG, LDAP/Active Directory
+
+References:
+
+[HashiCorp Vault getting started](https://learn.hashicorp.com/collections/vault/getting-started)
+
+[Vault secrets engines](https://www.vaultproject.io/docs/secrets)
+
+Key Commands:
+
+- vault server ...
+- vault kv put ..."

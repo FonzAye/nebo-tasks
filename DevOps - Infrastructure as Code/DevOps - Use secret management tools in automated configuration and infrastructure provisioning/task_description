@@ -1,0 +1,117 @@
+# DevOps - Use secret management tools in automated configuration and infrastructure provisioning
+
+**Task Description**
+
+This task covers integrating secret management tools into infrastructure-as-code workflows to ensure passwords, API keys, certificates, and other sensitive values are stored, retrieved, and used securely. It includes encrypting secrets, enforcing least-privilege access controls, retrieving secrets automatically during IaC execution, and validating that secrets are never exposed during automation. The solution must demonstrate the ability to implement secure secret management practices across automated infrastructure provisioning.
+
+**Prerequisites**
+
+- Infrastructure as Code setup (Terraform, Ansible, or equivalent)
+- Access to secret management tool (Ansible Vault, HashiCorp Vault, cloud provider secret service)
+- Existing IaC code that requires secrets (database passwords, API keys)
+- CLI tools for chosen secret management solution
+- Understanding of encryption and access control concepts
+
+**Guidance and Tips**
+
+- Environment: Use Ansible Vault for simplest setup, or cloud provider's secret manager (AWS Secrets Manager, Azure Key Vault) for cloud-native approach
+- Time Planning: Plan around 6-8 hours for secret management setup, IaC integration, and testing
+- Scope: Implement secrets management for at least 2-3 different types of secrets (database password, API key, SSH key)
+- Tips: Never commit unencrypted secrets to Git. Use separate encryption keys per environment. Implement RBAC to restrict secret access. Test secret rotation. Document secret management procedures clearly
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- Secrets are encrypted and stored securely in a supported secret management tool rather than in plaintext.
+- The IaC code retrieves secrets from the secret management tool during execution without exposing their values.
+- At least two to three different types of secrets are managed, such as passwords, API keys, or certificates.
+- Secrets are never displayed in logs, console output, or error messages during execution or testing.
+- Access to secrets is controlled using RBAC or IAM policies that limit access to authorized identities only.
+- IaC automation runs end-to-end with secure secret retrieval and completes successfully.
+- Secret encryption keys, passwords, or unseal credentials are stored separately from application code and repositories.
+- Secret retrieval is tested across multiple environments or runs to validate consistency and reliability.
+
+**Non-Functional Requirements**
+
+- The principle of least privilege is applied consistently to all secret access mechanisms.
+- Secrets can be rotated without requiring modifications to IaC code or automation logic.
+- Audit logging is enabled for secret access when supported by the chosen secret management tool.
+- No plaintext secrets appear anywhere in Git history, including previous commits.
+- Documentation explains the overall secret management approach, including how to add, update, and rotate secrets.
+- Secret storage and encryption methods follow best practices for the chosen tool.
+- Access control policies and encryption strategies are maintainable, scalable, and aligned with security standards.
+- Automation performance remains reasonable and is not significantly affected by secure secret retrieval.
+
+**Outcome Artifacts**
+
+- IaC code showing secret retrieval from secret management tool
+- Screenshots of secrets stored in secret management system (values redacted)
+- Configuration showing RBAC/IAM policies for secret access
+- Execution logs demonstrating successful secret retrieval (secrets not exposed)
+- Documentation of encryption approach and key management
+- Git repository showing no plaintext secrets (verified with git log search)
+- Access control configuration limiting secret permissions
+- Short README documenting: secret types managed, how to add new secrets, access control model, and rotation procedures
+
+**Vendor Annex**
+
+**Terraform with AWS Secrets Manager**
+
+Typical Tools: Terraform, AWS CLI, AWS Secrets Manager
+
+References:
+
+[AWS Secrets Manager Terraform Resource](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/secretsmanager_secret)
+
+[AWS Secrets Manager Documentation](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html)
+
+Key Commands:
+
+- aws secretsmanager create-secret ...
+- terraform apply
+
+**Terraform with Azure Key Vault**
+
+Typical Tools: Terraform, Azure CLI, Azure Key Vault
+
+References:
+
+[Azure Key Vault Terraform Resource](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault)
+
+[Azure Key Vault Documentation](https://learn.microsoft.com/azure/key-vault/)
+
+Key Commands:
+
+- az keyvault secret set --vault-name <vault> --name <secret> --value <value>
+- terraform apply
+
+**GCP Secret Manager with Terraform**
+
+Typical Tools: Terraform, gcloud CLI, GCP Secret Manager
+
+References:
+
+[GCP Secret Manager Terraform Resource](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/secret_manager_secret)
+
+[GCP Secret Manager Documentation](https://cloud.google.com/secret-manager/docs)
+
+Key Commands:
+
+- gcloud secrets create <name> --replication-policy="automatic"
+- terraform apply
+
+**Ansible Vault Example**
+
+Typical Tools: Ansible, Ansible Vault
+
+References:
+
+[Ansible Vault Documentation](https://docs.ansible.com/ansible/latest/user_guide/vault.html)
+
+[Ansible Vault Best Practices](https://docs.ansible.com/ansible/latest/user_guide/playbooks_best_practices.html#variables-and-vaults)
+
+Key Commands:
+
+- ansible-vault create file.yml
+- ansible-vault encrypt file.yml

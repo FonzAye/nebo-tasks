@@ -1,0 +1,102 @@
+## DevOps - Integrate feedback loop into continuous integration and deployment
+
+**Task Description**
+
+This task covers configuring automated feedback mechanisms within CI/CD pipelines to provide real-time visibility into build, test, and deployment processes. It includes implementing status indicators, enabling notifications through messaging systems, and providing automated updates that help teams quickly understand pipeline health, failures, and deployment outcomes. The solution must demonstrate effective, timely, and actionable communication for CI/CD workflows
+
+**Prerequisites**
+
+- Configured CI/CD pipeline (from previous tasks or existing)
+- Access to notification services (email, Slack, Microsoft Teams)
+- Git repository with README file
+- API tokens for notification services
+- Understanding of webhook and notification mechanisms
+
+**Guidance and Tips**
+
+- Environment: Use existing CI/CD platform with notification integrations (GitHub Actions, GitLab CI, Jenkins)
+- Time Planning: Plan around 6-8 hours for notification setup, badge configuration, and testing
+- Scope: Implement status badge in README and configure notifications to at least one channel (email or chat)
+- Tips: Start with status badge first, then add notifications. Test both success and failure scenarios.
+- Configure different notifications for different events (build failure vs. deployment success).
+- Document notification setup for team members
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A sample application repository is cloned from a public source and hosted in a personal or organizational SCM system. (https://github.com/edonosotti/ci-cd-tutorial-sample-app).
+- A build status badge is visible in the repository README and displays the current pipeline status.
+- The status badge updates automatically based on the latest build or pipeline execution.
+- Notifications are sent to a configured communication channel (for example, email, chat platform) upon build or deployment completion.
+- Notifications contain relevant contextual details such as build status, branch, commit reference, and a link to logs.
+- Different notification types or message formats are used for success and failure events.
+- Notifications are enabled for both CI and CD stages, not only for builds
+
+**Non-Functional Requirements**
+
+- Notifications are delivered in a timely manner, generally within minutes of the triggering event.
+- Notification content is clear, concise, and actionable, enabling quick follow-up.
+- Notification frequency is balanced to avoid excessive or spam-like messaging.
+- Status badge rendering is reliable and loads consistently.
+- Sensitive information (such as secrets, tokens, or environment details) must never be included in notifications.
+- Configuration must be documented for reproducibility and maintainability
+
+**Outcome Artifacts**
+
+- README file with build status badge displaying current status
+- Screenshots of badge showing different states (passing, failing)
+- Screenshots of notifications received in email/Slack/Teams
+- Notification examples for both successful and failed builds
+- CI/CD configuration showing notification setup
+- Screenshots of notification configuration in chat platform
+- Test results demonstrating notifications for different scenarios
+- Short README documenting: how to interpret badge, notification channels configured, and how to subscribe/manage notifications
+
+**Vendor Annex**
+
+**GitHub Actions**
+
+Typical Tools: GitHub Actions, Shields.io, Slack/Teams integrations
+
+References:
+
+[GitHub status badges](https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/adding-a-workflow-status-badge)
+
+[Slack GitHub Action](https://github.com/marketplace/actions/slack-notify)
+
+[Microsoft Teams notification](https://github.com/marketplace/actions/microsoft-teams-notification)
+
+**GitLab CI**
+
+Typical Tools: GitLab CI/CD, GitLab badges, Slack/Teams webhooks
+
+References:
+
+[GitLab status badges](https://docs.gitlab.com/ee/user/project/badges.html)
+
+[GitLab pipeline status](https://docs.gitlab.com/ee/api/pipelines.html)
+
+[Slack integration](https://docs.gitlab.com/ee/user/project/integrations/slack.html)
+
+**Azure DevOps**
+
+Typical Tools: Azure Pipelines, status badges, email notifications, Teams integration
+
+References:
+
+[Azure Pipeline status badge](https://docs.microsoft.com/en-us/azure/devops/pipelines/create-first-pipeline#add-a-status-badge-to-your-repository)
+
+[Azure DevOps notifications](https://docs.microsoft.com/en-us/azure/devops/notifications/)
+
+**Jenkins**
+
+Typical Tools: Jenkins, Embeddable Build Status Plugin, Slack Plugin, Email Extension
+
+References:
+
+[Jenkins Build Status Badge](https://plugins.jenkins.io/embeddable-build-status/)
+
+[Jenkins Slack Plugin](https://plugins.jenkins.io/slack/)
+
+[Email Extension Plugin](https://plugins.jenkins.io/email-ext/)

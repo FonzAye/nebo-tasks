@@ -1,0 +1,132 @@
+## DevOps - Implement secure coding practices in automation and scripting
+
+**Task Description**
+
+This task covers applying secure coding practices when developing automation scripts or application code to protect the confidentiality, integrity, and availability of information. It includes secure handling of secrets, enforcing access controls, implementing input validation, using secure error-handling patterns, applying cryptographic best practices where applicable, ensuring safe file handling, and integrating automated security scanning into development workflows. The solution must demonstrate secure development aligned with recognized best practices.
+
+**Prerequisites**
+
+- Programming/scripting language knowledge (Python, Bash, PowerShell)
+- Understanding of common security vulnerabilities (OWASP Top 10)
+- Access to secret management tools
+- Code security scanning tools (Bandit, SonarQube, Snyk)
+- Version control system
+- IDE with security linting plugins
+
+**Guidance and Tips**
+
+- Environment: Local development with security scanning tools
+- Time Planning: Plan around 8-10 hours for secure code development, scanning, remediation, and testing
+- Scope: Create script implementing at least 3-4 secure coding practices with security scanning
+- Tips: Never hardcode secrets. Validate all inputs. Handle errors without exposing sensitive data. Use secure libraries. Scan code before commit. Document security considerations
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- The script implements at least two secure coding practices from the expected competency or job outcome list (for example, input validation, secure file handling, encrypted communication).
+- No hardcoded passwords, API keys, tokens, or secrets exist anywhere in the code or configuration.
+- Secrets are retrieved securely from an approved source such as a secret vault, environment variables, or configuration provider.
+- Input validation is applied to all user-supplied or external input to prevent injection or unsafe execution.
+- Error handling avoids exposing sensitive information and returns only sanitized messages.
+- Temporary files, if used, are handled securely and cleaned up properly after execution.
+- Security scanning is integrated using a SAST tool, linter, or equivalent mechanism.
+- All security findings identified by the scanning tool are remediated.
+
+**Non-Functional Requirements**
+
+- Code follows security best practices associated with the chosen language or framework.
+- Dependencies must originate from trusted and verified sources.
+- Sensitive data must never be logged, printed, or written to insecure storage.
+- Secure defaults are applied for configurations, permissions, and data handling.
+- Code undergoes a security-focused review to ensure issues are identified and resolved.
+- Code must remain maintainable and readable even after applying security controls.
+
+**Outcome Artifacts**
+
+- Script source code demonstrating secure practices
+- Secret management implementation (no plaintext secrets)
+- Input validation examples
+- Secure error handling examples
+- Security scan results showing no critical issues
+- -Remediation of identified security issues
+- .gitignore preventing secret commitment
+- Short README documenting: security practices implemented, how to run securely, and security considerations
+
+**Vendor Annex**
+
+**Python Secure Coding Example**
+
+Typical Tools: Python, python-dotenv, cryptography, Bandit
+
+References:
+
+[Python Security Considerations](https://docs.python.org/3/library/secrets.html)
+
+[OWASP Python Security Cheat Sheet](https://cheatsheetseries.owasp.org/)
+
+[Bandit Security Linter](https://bandit.readthedocs.io/)
+
+Key Commands:
+
+- python3 -m venv .venv
+- source .venv/bin/activate
+- pip install python-dotenv cryptography bandit
+- bandit -r .
+
+**Bash Secure Scripting Example**
+
+Typical Tools: Bash, ShellCheck, GNU Coreutils
+
+References:
+
+[Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
+
+[ShellCheck Documentation](https://www.shellcheck.net/)
+
+[Bash Pitfalls](https://mywiki.wooledge.org/BashPitfalls)
+
+Key Commands:
+
+- set -euo pipefail
+- mktemp
+- chmod 600 <file>
+- shellcheck script.sh
+
+**PowerShell Secure Scripting Example**
+
+Typical Tools: PowerShell, PSScriptAnalyzer, Secret Management
+
+References:
+
+[PowerShell Security Best Practices](https://learn.microsoft.com/powershell/scripting)
+
+[PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer)
+
+[PowerShell Secret Management](https://learn.microsoft.com/powershell/module/microsoft.powershell.secretmanagement/)
+
+Key Commands:
+
+- Install-Module PSScriptAnalyzer
+- Invoke-ScriptAnalyzer -Path .
+- Get-Secret -Name <secretName>
+- ConvertTo-SecureString
+
+**Security Scanning & Dependency Management**
+
+Typical Tools: Bandit, SonarQube Scanner, Snyk, pip-audit
+
+References:
+
+[SonarQube Documentation](https://docs.sonarsource.com/sonarqube/latest/)
+
+[Snyk CLI Documentation](https://docs.snyk.io/snyk-cli)
+
+[pip-audit Project](https://pypi.org/project/pip-audit/)
+
+Key Commands:
+
+- bandit -r . -f json -o bandit-report.json
+- sonar-scanner
+- snyk test
+- pip install pip-audit && pip-audit

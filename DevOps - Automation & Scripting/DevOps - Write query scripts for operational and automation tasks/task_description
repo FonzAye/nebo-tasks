@@ -1,0 +1,129 @@
+## DevOps - Write query scripts for operational and automation tasks
+
+**Task Description**
+
+This task covers developing query scripts to retrieve, analyze, and manage data across different data sources such as SQL/NoSQL databases, analytics platforms, logging systems, or message queues. The scripts must integrate into operational or automation workflows to support data-driven decisions, reporting, or system visibility. The solution must demonstrate the ability to interact with diverse data sources using appropriate query languages and produce usable, reliable outputs
+
+**Prerequisites**
+
+- Access to databases (SQL/NoSQL), logging systems, or message queues
+- Database client tools (psql, mysql, mongosh, or cloud-specific CLIs)
+- Scripting language interpreter (Python, Bash, PowerShell)
+- Understanding of SQL and/or NoSQL query syntax
+- Basic knowledge of log analytics and query languages (KQL, LogQL, CloudWatch Insights)
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider's free-tier databases and logging services or local installations (PostgreSQL, MongoDB, ELK stack)
+- Time Planning: Plan around 6-8 hours for script development, query optimization, and integration testing
+- Scope: Create scripts for 2-3 different data sources (e.g., SQL database, logging system, message queue)
+- Tips: Start with simple SELECT queries, then progress to aggregations and joins. Use parameterized queries to prevent SQL injection. Consider query performance and add appropriate indexes. Integrate scripts into automation workflows using cron or CI/CD pipelines
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- Query scripts successfully connect to target data sources using proper authentication mechanisms.
+- Scripts retrieve data using the appropriate query language for the system (for example, SQL, NoSQL queries, KQL, API queries).
+- Retrieved data is processed and formatted for operational use (for example: JSON documents, CSV output, human-readable reports).
+- Scripts are integrated into at least one automation workflow or scheduled task (for example: cron, CI pipeline job, automation runner).
+- Query results are validated and confirmed to be accurate and aligned with expected data.
+- Scripts handle connection issues, authentication failures, and query errors gracefully without crashing
+
+**Non-Functional Requirements**
+
+- Credentials are securely managed via environment variables, secret managers, or equivalent secure mechanisms.
+- Queries are optimized for performance, minimizing unnecessary scans or overly expensive operations.
+- Scripts are parameterized safely to avoid injection vulnerabilities or insecure string concatenation.
+- Query logic is documented using comments or inline explanations for maintainability.
+- Scripts can be reused across multiple environments by externalizing configuration values.
+- Outputs must be formatted cleanly—either human-readable (reports) or machine-parseable (JSON/CSV) depending on workflow needs.
+- Sensitive data must not be logged or printed during script execution
+
+**Outcome Artifacts**
+
+- Query scripts stored in version control with documentation
+- Example queries for each data source type (SQL, logs, NoSQL)
+- Terminal output showing successful query execution
+- Screenshots of query results or generated reports
+- Integration example (cron job, CI/CD pipeline, or monitoring dashboard)
+- Performance metrics or execution time for complex queries
+- Error handling demonstration (connection failure, invalid query)
+- Short README documenting: data sources used, query purposes, how to run scripts, and integration methods
+
+**Vendor Annex**
+
+**SQL Databases**
+
+Typical Tools: PostgreSQL, MySQL, MSSQL, psql, mysql CLI, Python psycopg2/pymysql
+
+References:
+
+[PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)
+
+[MySQL documentation](https://dev.mysql.com/doc/)
+
+[SQLAlchemy ORM](https://www.sqlalchemy.org/)
+
+Key Commands:
+
+- psql -h hostname -U username -d database -c "SELECT \* FROM table LIMIT 10"
+
+**NoSQL Databases**
+
+Typical Tools: MongoDB, DynamoDB, Cosmos DB, mongosh, aws dynamodb CLI
+
+References:
+
+[MongoDB query documentation](https://docs.mongodb.com/manual/tutorial/query-documents/)
+
+[DynamoDB query examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html)
+
+[PyMongo tutorial](https://pymongo.readthedocs.io/en/stable/tutorial.html)
+
+Key Commands:
+
+- mongosh --eval ...
+- aws dynamodb query ...
+
+**Log Analytics (Azure Monitor/KQL)**
+
+Typical Tools: Azure Monitor, Log Analytics, Kusto Query Language (KQL), Azure CLI
+
+References:
+
+[KQL tutorial](https://docs.microsoft.com/en-us/azure/data-explorer/kusto/query/)
+
+[Azure Monitor Logs](https://docs.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview)
+
+Key Commands:
+
+- az monitor log-analytics query ...
+
+**CloudWatch Logs (AWS)**
+
+Typical Tools: AWS CloudWatch Logs Insights, AWS CLI, boto3
+
+References:
+
+[CloudWatch Logs Insights query syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html)
+
+[Boto3 CloudWatch Logs](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/logs.html)
+
+Key Commands:
+
+- aws logs start-query ...
+
+Message Queue Example
+
+Typical Tools: RabbitMQ, AWS SQS, Azure Service Bus, kafka-python
+
+References:
+
+[AWS SQS documentation](https://docs.aws.amazon.com/sqs/)
+
+[RabbitMQ tutorials](https://www.rabbitmq.com/getstarted.html)
+
+Key Commands:
+
+- aws sqs receive-message ...

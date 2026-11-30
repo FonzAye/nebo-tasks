@@ -1,0 +1,120 @@
+## DevOps - Create and maintain serverless infrastructure in the cloud
+
+**Task Description**
+
+The task covers provisioning, configuring, and managing serverless infrastructure using cloud-provider serverless compute services. This includes deploying functions with an appropriate runtime, implementing meaningful business logic, configuring event triggers, setting permissions according to least privilege, and enabling logging and monitoring. The solution must demonstrate end-to-end serverless application deployment, including execution, validation, and observability. The task confirms competence in building and maintaining serverless infrastructure.
+
+**Prerequisites**
+
+- Access to cloud provider account (AWS, Azure, GCP)
+- Understanding of serverless concepts and FaaS (Function as a Service)
+- Basic programming knowledge (Python, Node.js, PowerShell, or Go)
+- CLI tools for chosen cloud provider
+- Understanding of event-driven architecture
+- Basic knowledge of IAM/permissions
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider free tier (AWS Lambda 1M free requests/month, Azure Functions 1M/month, GCP Cloud Functions 2M/month)
+- Time Planning: Plan around 8-12 hours for function development, event trigger setup, and monitoring integration
+- Scope: Create serverless function with scheduled trigger, implement monitoring, and demonstrate working automation
+- Tips: Start with simple function, test locally first. Use managed identities for authentication. Enable CloudWatch/Application Insights logging. Use Lambda Layers/shared libraries for reusability. Document trigger configuration and permissions model
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A serverless function is created using an appropriate runtime (for example, Python, Node.js, .NET).
+- The function implements meaningful business logic such as:
+- Metrics collection (e.g., gathering system or application metrics).
+- File processing (e.g., parsing or transforming uploaded files).
+- Data transformation or event handling.
+- An event trigger is configured, such as:
+- Scheduled execution (for example, cron-style schedule).
+- Event-driven execution (for example, file upload, queue message, HTTP request).
+- The function is assigned permissions with least privilege, enabling access only to required resources (for example, storage bucket, queue, database).
+- Logging is enabled using the platform's native logging mechanism, and logs are accessible for troubleshooting.
+- Custom metrics or monitoring is implemented (for example, emitting metrics to cloud monitoring services).
+- The function executes successfully when triggered and produces expected output.
+
+**Non-Functional Requirements**
+
+- The function is stateless and idempotent, following serverless best practices.
+- Least-privilege access control is enforced; overly broad permissions are not permitted.
+- Code is organized, maintainable, and includes configuration for dependencies.
+- Timeout and memory settings are configured appropriately for the workload, avoiding excessive resource allocation.
+- Cost-optimization principles are applied (for example, selecting minimal required memory, avoiding unnecessary invocations).
+- Error handling is implemented, including retries or dead-letter mechanisms as supported by the platform.
+- Logging, metrics, and monitoring configurations must support troubleshooting and operational visibility.
+
+**Outcome Artifacts**
+
+- Function code in Git repository
+- Configuration showing function runtime and settings
+- Event trigger configuration (cron schedule or event source)
+- IAM role/permissions configuration demonstrating least privilege
+- Screenshots of successful function execution
+- CloudWatch/Application Insights logs showing function invocations
+- Custom metrics or monitoring dashboard
+- Short README documenting: function purpose, trigger configuration, required permissions, and testing procedures
+
+**Vendor Annex**
+
+**AWS Lambda Example**
+
+Typical Tools: AWS Lambda, EventBridge, CloudWatch, IAM, Boto3
+
+References:
+
+[AWS Lambda documentation](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
+
+[Lambda best practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html)
+
+[EventBridge scheduling](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-run-lambda-schedule.html)
+
+[Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+
+Key Commands:
+
+- aws lambda create-function ...
+- aws events put-rule --schedule-expression "cron(0 9 \* \* ? \*)"
+- aws lambda update-function-code ...
+- aws logs tail /aws/lambda/<function-name>
+
+**Azure Functions Example**
+
+Typical Tools: Azure Functions, Azure Storage, Managed Identity, Application Insights
+
+References:
+
+[Azure Functions documentation](https://docs.microsoft.com/en-us/azure/azure-functions/)
+
+[Timer trigger](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-timer)
+
+[Managed identities](https://docs.microsoft.com/en-us/azure/azure-functions/functions-identity-based-connections-tutorial-2)
+
+Key Commands:
+
+- az functionapp create ...
+- az functionapp deployment source config-zip ...
+- az storage account create ...
+- az monitor app-insights component create ...
+
+**Google Cloud Functions Example**
+
+Typical Tools: Cloud Functions, Cloud Scheduler, Cloud Storage, Cloud Monitoring
+
+References:
+
+[Cloud Functions documentation](https://cloud.google.com/functions/docs)
+
+[Cloud Scheduler](https://cloud.google.com/scheduler/docs)
+
+[Cloud Storage triggers](https://cloud.google.com/functions/docs/calling/storage)
+
+Key Commands:
+
+- gcloud functions deploy <name> --runtime python39 --trigger-http
+- gcloud scheduler jobs create http <job> --schedule "\* \* \* \* \*"
+- gcloud functions logs read <name>
+- gsutil cp file.txt gs://<bucket>

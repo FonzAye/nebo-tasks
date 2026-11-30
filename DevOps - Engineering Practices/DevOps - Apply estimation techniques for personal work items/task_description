@@ -1,0 +1,102 @@
+# DevOps - Apply estimation techniques for personal work items
+
+**Task Description**
+
+This task covers estimating the effort and time required to complete DevOps-related work items using recognized estimation techniques. It includes breaking larger tasks into smaller estimable units, applying methods such as story points, time-based estimation, or T-shirt sizing, and documenting assumptions, dependencies, and justification for each estimate. The solution must demonstrate the ability to provide consistent, defensible estimates that support planning, forecasting, and delivery commitments in project environments.
+
+**Prerequisites**
+
+- Access to work tracking system (Jira, Azure DevOps, GitHub Projects)
+- Understanding of estimation techniques
+- Historical data from previous tasks (for reference)
+- Knowledge of DevOps task types and complexity factors
+- Sample work items to estimate
+
+**Guidance and Tips**
+
+- Environment: Use team's project tracking tool
+- Time Planning: Plan around 4-6 hours for learning estimation techniques, practicing on sample tasks, and documenting
+- Scope: Estimate 5-10 different work items using appropriate techniques
+- Tips: Consider unknowns and dependencies. Break large tasks into smaller ones. Use historical data for calibration. Provide range estimates for uncertainty. Document assumptions
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- At least five to ten work items are estimated using appropriate estimation techniques.
+- Estimates are recorded in the project tracking system along with clear justification and supporting notes.
+- Large or complex tasks are broken into smaller sub-tasks to enable accurate estimation.
+- The estimation approach is documented, including whether story points, time-based estimates, or T-shirt sizes were used.
+- Assumptions and dependencies are documented for each estimate to clarify uncertainty and constraints.
+- Historical comparison is included when available to calibrate estimates against previous work.
+- A confidence level is indicated for each estimate to show expected variability or uncertainty.
+- Work items are categorized to distinguish complexity, effort, and risk factors.
+
+**Non-Functional Requirements**
+
+- Estimates are reasonable, defensible, and supported by clear justification.
+- Complexity factors such as technical debt, unknowns, and cross-team dependencies are considered in the estimation process.
+- The chosen estimation approach is applied consistently across similar types of work items.
+- Documentation is clear, repeatable, and provides enough detail for another team member to understand how the estimates were produced.
+- Estimates are used in planning discussions and support commitment-making for upcoming work cycles.
+- Estimation records do not contain sensitive or confidential project information beyond what is required.
+
+**Outcome Artifacts**
+
+- Work items in tracking system with estimates
+- Estimation justifications and breakdown
+- Documentation of estimation approach used
+- Comparison with actual time spent (if tasks completed)
+- Breakdown of large tasks into sub-tasks
+- Assumptions documented for each estimate
+- Short README documenting: estimation technique used, how to apply it, lessons learned, and calibration approach
+
+**Vendor Annex**
+
+**Jira (Atlassian)**
+
+Typical Tools: Jira Software, Jira Work Management
+
+References:
+
+[Jira Software Cloud Documentation (Estimation, Backlog, Issues)](https://peex.softserveinc.com/Jira Software Cloud Documentation (Estimation, Backlog, Issues))
+
+[Estimate and track work in Jira](https://support.atlassian.com/jira-software-cloud/docs/estimate-an-issue/)
+
+Key Actions:
+
+- Add estimates using Story Points or Time Estimate fields
+- Use Jira issues (Task/Story/Sub-task) for breakdown
+- Use Jira backlog view to compare estimates
+
+**Azure DevOps Boards**
+
+Typical Tools: Azure Boards, Backlogs, Tasks
+
+References:
+
+[Azure DevOps Boards Documentation](https://learn.microsoft.com/azure/devops/boards/)
+
+[Configure Fields (Story Points, Effort, Remaining Work)](https://learn.microsoft.com/azure/devops/organizations/settings/work/customize-process)
+
+Key Actions:
+
+- Add Story Points or Effort to Product Backlog Items
+- Use Task breakdown under PBIs
+- View estimates in Boards → Backlogs
+
+**GitHub Projects**
+
+Typical Tools: GitHub Projects, GitHub Issues
+
+References:
+
+[GitHub Projects Documentation](https://docs.github.com/issues/planning-and-tracking-with-projects)
+
+[Understanding fields (how fields work + managing custom fields)](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields)
+
+Key Actions:
+
+- Create custom “Estimate” field
+- Assign estimates per issue
+- Track breakdown via linked issues/sub-issues

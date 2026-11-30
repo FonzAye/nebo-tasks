@@ -1,0 +1,121 @@
+# DevOps - Administer and maintain public DNS names
+
+**Task Description**
+
+This task covers configuring and managing public DNS services that route internet traffic by translating domain names into IP addresses. The work includes creating DNS zones, configuring multiple record types, applying routing policies, managing TTL values, and validating DNS resolution from the public internet. The solution must demonstrate the ability to manage DNS infrastructure using cloud-native DNS services while ensuring correct propagation, proper delegation, and secure, maintainable DNS configuration.
+
+**Prerequisites**
+
+- Access to cloud DNS service (AWS Route 53, Azure DNS, GCP Cloud DNS)
+- Registered domain name or ability to use test domain
+- Understanding of DNS concepts and record types
+- CLI tools for chosen cloud provider
+- Application endpoints or IP addresses to map
+- Tools for DNS testing (dig, nslookup)
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider DNS service with test domain or subdomain
+- Time Planning: Plan around 4-6 hours for DNS zone creation, record configuration, and testing
+- Scope: Create DNS zone, configure multiple record types, test resolution
+- Tips: Understand different record types and their uses. Start with low TTL for testing. Verify DNS propagation. Use dig/nslookup for validation. Document DNS architecture
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A DNS hosted zone is created for the selected domain.
+- At least four different DNS record types are configured, including A, CNAME, MX, and TXT records.
+- The A record resolves to a valid and reachable IP address.
+- The CNAME record creates a valid alias that resolves correctly through the DNS chain.
+- The MX record is configured correctly to route email through the appropriate mail servers.
+- The TXT record is created for purposes such as SPF, DKIM, or domain verification.
+- DNS resolution for all created records is verified successfully from the public internet.
+- Nameserver delegation is validated to ensure queries are directed to the correct authoritative DNS zone.
+- DNS propagation is checked to confirm updates are visible globally.
+
+**Non-Functional Requirements**
+
+- TTL values are chosen appropriately based on record type and expected update frequency.
+- The DNS zone is properly delegated with correct nameserver configuration.
+- Records are organized logically and follow consistent naming conventions.
+- Documentation describes the DNS structure, purpose of each record, and TTL strategy.
+- All changes are tracked and auditable through version control or DNS change logs.
+- No unnecessary or overly permissive DNS records are created.
+- DNS configuration remains maintainable and clear for long-term operations.
+
+**Outcome Artifacts**
+
+- Screenshots of DNS zone configuration
+- DNS record configurations for each type
+- Terminal output from dig/nslookup showing successful resolution
+- NS record showing proper nameserver delegation
+- SOA record configuration
+- DNS propagation check results
+- Documentation of DNS architecture and routing logic
+- Short README documenting: DNS structure, record purposes, TTL strategy, and troubleshooting procedures
+
+**Vendor Annex**
+
+**AWS Route 53 Example**
+
+Typical Tools: AWS Route 53, AWS CLI, dig, nslookup
+
+References:
+
+[Route 53 Documentation](https://docs.aws.amazon.com/route53/)
+
+[Route 53 Developer Guide](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/)
+
+Key Commands:
+
+- aws route53 create-hosted-zone ...
+- aws route53 change-resource-record-sets ...
+- aws route53 list-resource-record-sets ...
+- dig <record>
+
+**Azure DNS Example**
+
+Typical Tools: Azure DNS, Azure CLI
+
+References:
+
+[Azure DNS Documentation](https://learn.microsoft.com/azure/dns/)
+
+Key Commands:
+
+- az network dns zone create ...
+- az network dns record-set a add-record ...
+- az network dns record-set cname set-record ...
+- az network dns record-set mx add-record ...
+
+**GCP Cloud DNS Example**
+
+Typical Tools: Cloud DNS, gcloud CLI
+
+References:
+
+[GCP Cloud DNS Documentation](https://cloud.google.com/dns/docs)
+
+Key Commands:
+
+- gcloud dns managed-zones create ...
+- gcloud dns record-sets transaction start ...
+- gcloud dns record-sets transaction add ...
+- gcloud dns record-sets list ...
+
+**Non-Cloud / On-Prem Example**
+
+Typical Tools: BIND, PowerDNS, nsupdate, dig
+
+References:
+
+[BIND Documentation](https://bind9.readthedocs.io/)
+
+[nsupdate Manual](https://bind9.readthedocs.io/en/latest/manpages.html#nsupdate-manpage)
+
+Key Commands:
+
+- nsupdate ...
+- dig <record>
+- rndc reload

@@ -1,0 +1,128 @@
+## DevOps - Configure and maintain SQL-based database solutions
+
+**Task Description**
+
+This task covers provisioning and configuring relational database instances with appropriate network and service settings. It includes creating and securing database users, configuring connection parameters, enabling secure remote access, and performing essential SQL operations such as queries, joins, and backups. The solution must demonstrate proper deployment, secure access, and functional operation of a SQL-based database for application workloads
+
+**Prerequisites**
+
+- Access to cloud provider account or local infrastructure
+- Understanding of relational database concepts
+- SQL client tools (psql, mysql CLI, SSMS, Azure Data Studio)
+- Basic SQL knowledge (SELECT, JOIN, INSERT, CREATE USER)
+- Sample database schema and data
+- Network configuration knowledge
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider free-tier databases (AWS RDS, Azure SQL, Cloud SQL) or local installation (PostgreSQL, MySQL)
+- Time Planning: Plan around 6-8 hours for database provisioning, configuration, user management, and testing
+- Scope: Provision one database, configure network access, create application users, load sample data, perform queries
+- Tips: Follow principle of least privilege for users. Test remote connectivity. Use SSL/TLS for connections. Practice backup/restore. Document connection strings (without passwords)
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A SQL database instance is provisioned with appropriate sizing (CPU, memory, storage).
+- Database network access is configured using private endpoints or restricted access rules (for example, IP allow lists, VPC/VNet restrictions).
+- An admin user and at least one application user are created.
+- The application user has limited permissions (for example, read/write access to a specific database or schema, no admin privileges).
+- A successful remote connection from a workstation or authorized client tool (for example, psql, mysql, sqlcmd) is established.
+- Sample data is loaded into the database using SQL INSERT or equivalent operations.
+- SQL queries execute successfully, including basic queries and joins (for example, SELECT, JOIN, WHERE, ORDER BY).
+- A connection string is documented (excluding the password), with placeholders for credentials.
+- Basic backup or export capability is demonstrated (for example, using pg\_dump, mysqldump, SQL export)
+
+**Non-Functional Requirements**
+
+- The database follows security best practices, including encryption at rest and restricted access.
+- User permissions adhere to the principle of least privilege.
+- All client connections use SSL/TLS encryption where supported.
+- Backup/export steps are documented and reproducible.
+- Overall configuration is documented clearly, including access rules, connection parameters, and user roles
+- Outcome Artifacts
+- Screenshots of provisioned database showing configuration
+- Network configuration showing restricted access
+- SQL commands showing user creation with specific permissions
+- Terminal output of successful remote connection
+- SQL query results demonstrating joins and data retrieval
+- Sample connection string (password redacted)
+- Database export file (.sql, .bacpac, or dump file)
+- Screenshots showing data in database client tool
+- Short README documenting: database architecture, user permissions model, connection details, and sample queries
+
+**Vendor Annex**
+
+**AWS RDS (MySQL/PostgreSQL)**
+
+Typical Tools: AWS RDS, MySQL/PostgreSQL client, AWS CLI
+
+References:
+
+[RDS User Guide](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)
+
+[RDS MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_MySQL.html)
+
+[RDS PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html)
+
+Key Commands:
+
+- aws rds create-db-instance ...
+- aws rds describe-db-instances ...
+- mysql -h <endpoint> -u <user> -p
+
+**Azure SQL Database Example**
+
+Typical Tools: Azure SQL, SSMS, Azure Data Studio, Azure CLI
+
+References:
+
+[Azure SQL documentation](https://docs.microsoft.com/en-us/azure/azure-sql/)
+
+[SSMS download](https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms)
+
+[Azure Data Studio](https://docs.microsoft.com/en-us/sql/azure-data-studio/)
+
+Key Commands:
+
+- az sql server create ...
+- az sql db create ...
+- az sql server firewall-rule create ...
+- Connect using SSMS/ADS: myserver.database.windows.net
+
+**GCP Cloud SQL**
+
+Typical Tools: Cloud SQL, gcloud CLI, psql/mysql client
+
+References:
+
+[Cloud SQL documentation](https://cloud.google.com/sql/docs)
+
+[Cloud SQL for MySQL](https://cloud.google.com/sql/docs/mysql)
+
+[Cloud SQL for PostgreSQL](https://cloud.google.com/sql/docs/postgres)
+
+Key Commands:
+
+- gcloud sql instances create <name> ...
+- gcloud sql users create <user> ...
+- Use SQL Proxy:
+- cloud-sql-proxy <INSTANCE\_CONNECTION\_NAME>
+- mysql -h 127.0.0.1 -u <user> -p
+
+**PostgreSQL (On-Premise)**
+
+Typical Tools: PostgreSQL, psql, pgAdmin
+
+References:
+
+[PostgreSQL documentation](https://www.postgresql.org/docs/)
+
+[PostgreSQL tutorial](https://www.postgresqltutorial.com/)
+
+Key Commands:
+
+- sudo apt install postgresql
+- sudo systemctl start postgresql
+- psql -U <user> -d <database>

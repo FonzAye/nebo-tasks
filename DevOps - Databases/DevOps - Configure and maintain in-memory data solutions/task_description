@@ -1,0 +1,100 @@
+# DevOps - Configure and maintain in-memory data solutions
+
+**Task Description**
+
+This task covers provisioning and configuring in-memory data services such as Redis, Memcached, or cloud-native caching solutions. It includes configuring network access restrictions, authentication, persistence options (where applicable), security controls, and application integration for high-performance caching and data processing needs. The solution must demonstrate correct deployment, secure access, and successful operation of an in-memory data service
+
+**Prerequisites**
+
+- Access to cloud provider account or local infrastructure
+- Understanding of caching concepts and in-memory databases
+- Redis CLI or equivalent client tools
+- Basic understanding of key-value operations
+- Sample application for cache integration (optional)
+- Network configuration knowledge
+
+**Guidance and Tips**
+
+- Environment: Use cloud provider free-tier or trial (Azure Cache for Redis, AWS ElastiCache, GCP Memorystore) or local Redis installation
+- Time Planning: Plan around 6-8 hours for provisioning, configuration, testing, and connection validation
+- Scope: Deploy Redis or Memcached, configure authentication, test basic operations, configure network access
+- Tips: Understand difference between Redis and Memcached. Enable authentication/TLS for Redis. Test connection from application. Monitor cache hit rates. Document use cases and configuration
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- In-memory database instance provisioned (Redis, Memcached, or equivalent)
+- Database accessible only from authorized sources (VPC/VNet restriction)
+- Authentication configured and tested
+- Successful connection from authorized client
+- Basic operations verified (SET, GET, DEL, INCR)
+- Data persistence configured (if using Redis)
+- Connection tested from application or CLI client
+- Non-Functional Requirements
+- Network access properly restricted
+- Authentication required for connections
+- TLS/SSL enabled for data in transit
+- Appropriate instance sizing for workload
+- Monitoring enabled for performance metrics
+
+**Outcome Artifacts**
+
+- Screenshots of provisioned in-memory database showing configuration
+- Network configuration showing restricted access
+- Authentication/security configuration
+- Terminal output showing successful connection
+- Commands demonstrating basic operations (SET, GET, etc.)
+- Connection string documentation (credentials redacted)
+- Performance metrics or monitoring configuration
+- Short README documenting: database type, use cases, connection details, and operational procedures
+
+**Vendor Annex**
+
+**AWS ElastiCache (Redis)**
+
+Typical Tools: AWS ElastiCache, Redis CLI, AWS CLI
+
+References:
+
+[ElastiCache for Redis](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/)
+
+[ElastiCache for Redis](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/)
+
+Key Commands:
+
+- aws elasticache create-cache-cluster ...
+- redis-cli -h <endpoint> --tls -a <auth-token>
+- redis-cli INFO memory
+
+**Azure Cache for Redis**
+
+Typical Tools: Azure Cache for Redis, Redis CLI, Azure CLI
+
+References:
+
+[Azure Cache for Redis documentation](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/)
+
+[Quickstart guide](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-python-get-started)
+
+Key Commands:
+
+- az redis create ...
+- az redis list-keys ...
+- redis-cli -h <host> -p 6380 --tls -a <key>
+
+**GCP Memorystore for Redis**
+
+Typical Tools: GCP Memorystore, Redis CLI, gcloud
+
+References:
+
+[Memorystore for Redis](https://cloud.google.com/memorystore/docs/redis)
+
+[Quickstart](https://cloud.google.com/memorystore/docs/redis/quickstart-console)
+
+Key Commands:
+
+- gcloud redis instances create <name> ...
+- gcloud redis instances describe <name>
+- redis-cli -h <instance-ip> -p 6379

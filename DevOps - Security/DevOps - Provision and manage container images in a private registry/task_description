@@ -1,0 +1,125 @@
+## DevOps - Provision and manage container images in a private registry
+
+**Task Description**
+
+This task covers applying secure practices across the artifact lifecycle by storing source code, scripts, configuration files, and container images in secure repositories with proper access controls. It includes configuring RBAC, enforcing branch protection rules, enabling automated security scanning (code, secrets, dependencies), managing private container registries with restricted access, and ensuring artifacts remain protected from unauthorized access and vulnerabilities. The solution must demonstrate secure artifact and container image management aligned with best practices.
+
+**Prerequisites**
+
+- Access to source code repository (GitHub, GitLab, Bitbucket)
+- Access to artifact repository (ECR, ACR, GCR, - Artifactory, npm, Maven)
+- Understanding of security scanning tools
+- Sample application code with dependencies
+- Admin access to configure repository security settings
+- Understanding of supply chain security concepts
+
+**Guidance and Tips**
+
+- Environment: Use GitHub/GitLab with free security features or cloud container registry
+- Time Planning: Plan around 8-10 hours for repository security configuration, scanning setup, and testing
+- Scope: Configure complete repository security including RBAC, scanning, branch protection, and dependency management
+- Tips: Enable all available security features. - Fix identified vulnerabilities. Use .gitignore properly. Implement branch protection. Regular dependency updates. No secrets in code
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A source code repository is configured with RBAC-controlled roles and permissions.
+- Branch protection is enabled for main or production branches (for example: required reviews, blocked force-push, required status checks).
+- Code scanning is enabled and correctly detects issues.
+- Secret scanning is enabled and correctly identifies exposed or accidental secrets.
+- Dependency scanning is enabled (for example, through built-in dependency checks or external tooling).
+- A .gitignore file is configured to prevent committing sensitive files or artifacts.
+- A private container registry is provisioned and configured with strict access controls.
+- Container images are scanned for vulnerabilities using an integrated vulnerability scanner.
+
+**Non-Functional Requirements**
+
+- All security findings are reviewed and addressed according to severity.
+- Access to repositories and registries follows the principle of least privilege.
+- No secrets appear in repository history, commit logs, or configuration files.
+- Dependencies are regularly updated to reduce exposure to known vulnerabilities.
+- A documented vulnerability response process describes how issues are triaged and remediated.
+- Configuration is maintainable, reproducible, and consistent across environments.
+
+**Outcome Artifacts**
+
+- Repository security settings configuration
+- RBAC role assignments
+- Branch protection rules
+- Screenshots of security scanning results
+- Dependency update PRs or evidence
+- .gitignore file configured
+- Container registry access policies
+- Container image scan results
+- Short README documenting: security features enabled, vulnerability management process, and secure development practices
+
+**Vendor Annex**
+
+**AWS ECR & CodeArtifact**
+
+Typical Tools: AWS ECR, IAM, ECR Image Scanning, AWS CodeArtifact
+
+References:
+
+[ECR Security Best Practices](https://docs.aws.amazon.com/AmazonECR/latest/userguide/security.html)
+
+[Image Scanning](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html)
+
+Key Commands:
+
+- aws ecr create-repository ...
+- aws ecr start-image-scan ...
+- aws codeartifact create-domain ...
+- aws codeartifact get-repository-endpoint ...
+
+**Azure DevOps / ACR**
+
+Typical Tools: Azure Repos, Azure RBAC, Azure Container Registry, Microsoft Defender for Cloud
+
+References:
+
+[Azure Repos Security](https://learn.microsoft.com/azure/devops/organizations/security/about-security-identity)
+
+[Container Registry Security](https://learn.microsoft.com/azure/container-registry)
+
+Key Commands:
+
+- az repos policy approver-count create ...
+- az acr create ...
+- az acr login --name <registry>
+- az acr repository show-manifests ...
+
+**GCP Artifact Registry / Cloud Source Repositories**
+
+Typical Tools: Artifact Registry, Container Analysis (Scanning), IAM, Cloud Source Repositories
+
+References:
+
+[Artifact Registry Security](https://cloud.google.com/artifact-registry/docs/access-control)
+
+[Container Analysis](https://cloud.google.com/container-analysis/docs)
+
+Key Commands:
+
+- gcloud artifacts repositories create ...
+- gcloud artifacts docker images list ...
+- gcloud container images describe ...
+- gcloud artifacts repositories add-iam-policy-binding ...
+
+**On-Prem / Enterprise (GitLab, Artifactory, Nexus)**
+
+Typical Tools: GitLab Security Scanners, JFrog Artifactory, Sonatype Nexus
+
+References:
+
+[GitLab Security](https://docs.gitlab.com/ee/user/application_security/)
+
+[Artifactory Security](https://jfrog.com/help/r/jfrog-security-documentation)
+
+Key Commands:
+
+- gitlab-runner exec sast
+- jf rt scan ...
+- nexus3 repository create docker-hosted ...
+- curl -u admin:pass http://nexus/service/rest/v1/security/roles

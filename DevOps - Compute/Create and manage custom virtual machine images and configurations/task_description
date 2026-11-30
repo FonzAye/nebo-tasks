@@ -1,0 +1,9 @@
+## Create and manage custom virtual machine images and configurations 
+
+**Description**
+
+Build and manage custom virtual machine images tailored to project requirements, with necessary configurations, software, and security settings. Maintain and update these images for use across individual virtual machines or scaling groups to support consistent infrastructure deployment.
+
+**Outcomes**
+
+Created custom machine image which covers the project needs and its demonstrated usage in a project infrastructure. Reconfigured existing images based on the project needs

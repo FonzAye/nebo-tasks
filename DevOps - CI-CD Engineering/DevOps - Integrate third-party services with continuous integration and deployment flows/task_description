@@ -1,0 +1,96 @@
+## DevOps - Integrate third-party services with continuous integration and deployment flows
+
+**Task Description**
+
+This task covers extending CI/CD pipelines by integrating third-party services that enhance quality, security, and artifact management. This includes adding automated code quality analysis, security scanning, artifact publishing, and issue-tracking integrations. The solution must demonstrate enforcement of quality gates, secure authentication, and clear visibility of integration results within the CI/CD workflow.
+
+**Prerequisites**
+
+- Configured CI/CD pipeline (GitHub Actions, GitLab CI, Azure DevOps, or Jenkins)
+- Access to third-party services (SonarQube/SonarCloud, Docker registry, Jira/GitHub Issues)
+- Sample application repository with code to analyze
+- API tokens or credentials for third-party services
+- Understanding of code quality metrics and security scanning concepts
+
+**Guidance and Tips**
+
+- Environment: Use free-tier services like SonarCloud (free for public repos) and GitHub/Docker Hub as artifact repository
+- Time Planning: Plan around 6-8 hours for service integration, configuration, and validation
+- Scope: Integrate at least two services: code quality analyzer (SonarQube/SonarCloud) and artifact repository (Docker registry)
+- Tips: Start with SonarCloud as it's easiest to set up. Configure quality gates to fail builds on issues. Test both passing and failing scenarios. Document integration setup for team reference
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A sample application repository is cloned from a public source and hosted in a personal or organizational SCM system. (https://github.com/edonosotti/ci-cd-tutorial-sample-app).
+- A third-party code quality analyzer runs automatically on every pull request or equivalent workflow trigger.
+- Code quality results are displayed in pull request checks or pipeline summaries.
+- A quality gate is configured and enforced, causing the pipeline to fail when quality thresholds are not met.
+- Build artifacts are published to an artifact repository (for example: container registry, package registry).
+- Artifacts are versioned, accessible, and linked to pipeline executions.
+- Integration results from third-party services are linked directly within the CI/CD pipeline interface.
+- Pipeline status clearly reflects third-party service results (pass/fail conditions)
+
+**Non-Functional Requirements**
+
+- Third-party integrations must not expose sensitive credentials; authentication is securely configured.
+- Failed checks from external tools provide clear and actionable feedback.
+- Additional pipeline execution time introduced by integrations remains reasonable (generally less than five minutes for analysis).
+- Authentication tokens, API keys, and service accounts are securely stored and rotated as needed.
+- Integration configuration is documented, including required permissions, setup steps, and troubleshooting guidance.
+
+**Outcome Artifacts**
+
+- CI/CD configuration showing third-party service integrations
+- Screenshots of SonarQube/SonarCloud analysis results in PR
+- Screenshots of quality gate pass/fail scenarios
+- Docker registry or artifact repository showing published artifacts with versions
+- Pipeline execution logs showing third-party service calls
+- Screenshots of PR status checks including third-party services
+- Configuration files for third-party services (sonar-project.properties)
+- Short README documenting: integrated services, their purpose, how to interpret results, and troubleshooting common issues
+
+**Vendor Annex**
+
+**GitHub Actions with SonarCloud**
+
+Typical Tools: GitHub Actions, SonarCloud, Docker Hub/GHCR
+
+References:
+
+[SonarQube integration](https://docs.sonarqube.org/latest/analysis/gitlab-cicd/)
+
+[GitLab Container Registry](https://docs.gitlab.com/ee/user/packages/container_registry/)
+
+[Docker Registry](https://docs.docker.com/registry/)
+
+**GitLab CI with SonarQube**
+
+Typical Tools: GitLab CI/CD, SonarQube, GitLab Container Registry
+
+References:
+
+[SonarQube integration](https://docs.sonarqube.org/latest/analysis/gitlab-cicd/)
+
+[GitLab Container Registry](https://docs.gitlab.com/ee/user/packages/container_registry/)
+
+**Azure DevOps with SonarCloud**
+
+Typical Tools: Azure Pipelines, SonarCloud, Azure Container Registry
+
+References:
+
+[SonarCloud Azure extension](https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarcloud)
+
+[Azure Container Registry](https://docs.microsoft.com/en-us/azure/container-registry/)
+
+**Jenkins with SonarQube and Artifactory**
+
+Typical Tools: Jenkins, SonarQube Scanner, Artifactory
+
+References:
+
+[Jenkins SonarQube Scanner](https://plugins.jenkins.io/sonar/)
+
+[Jenkins Artifactory Plugin](https://plugins.jenkins.io/artifactory/)

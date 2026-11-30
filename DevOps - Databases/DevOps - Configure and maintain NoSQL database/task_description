@@ -1,0 +1,119 @@
+## DevOps - Configure and maintain NoSQL database
+
+**Task Description**
+
+This task covers provisioning and configuring NoSQL databases with appropriate network settings, authentication, access control, secure connectivity, and application-level permissions. It includes deploying document stores (for example, MongoDB, CosmosDB) or key-value stores (for example, DynamoDB), configuring secure remote access, and performing basic CRUD and query operations. The solution must demonstrate that the database is properly deployed, securely accessible, and functional for modern application workloads
+
+**Prerequisites**
+
+- Access to cloud provider account or local infrastructure
+- Understanding of NoSQL concepts and data models
+- NoSQL client tools (mongosh, aws dynamodb CLI, Azure CLI)
+- Basic knowledge of NoSQL query syntax
+- Sample data for testing
+- Network configuration knowledge
+- Guidance and Tips
+- Environment: Use cloud provider free-tier NoSQL services (DynamoDB, MongoDB Atlas on Azure, Firestore) or local MongoDB
+- Time Planning: Plan around 6-8 hours for database provisioning, configuration, data operations, and testing
+- Scope: Provision one NoSQL database, configure access, perform CRUD operations, test queries
+- Tips: Understand NoSQL data modeling differences from SQL. Use appropriate indexes. Test both read and write operations. - Configure authentication properly. Document schema design decisions
+
+**Acceptance Criteria**
+
+**Functional Requirements**
+
+- A NoSQL database instance is provisioned and configured (document store or key-value store).
+- The database is accessible only with proper authentication.
+- An application user is created with appropriate permissions (for example: read, write, CRUD, collection/table-level access).
+- A secure remote connection to the database is successfully established (CLI, SDK, or GUI tool).
+- Data can be successfully written to the database (for example, INSERT/PUT operations).
+- Data can be successfully read from the database (for example, SELECT/GET operations).
+- Basic query operations work, such as filters, projections, aggregations, or key lookups (depending on database type).
+- Basic security is configured, including authentication and network restrictions (for example, IP allow-lists, VPC/subnet rules).
+
+**Non-Functional Requirements**
+
+- Access control follows the principle of least privilege.
+- All connections are secured (for example, TLS/SSL) where supported by the chosen database.
+- Network access is appropriately restricted using firewall rules, subnet controls, or security groups.
+- Performance considerations for the chosen data model are documented (for example, indexing, partitioning, read/write patterns).
+- The data model is appropriate for the intended use case (document schema, key structure, partition key selection).
+- Configuration and setup details are documented in a clear, reproducible format.
+
+**Outcome Artifacts**
+
+- Screenshots of provisioned NoSQL database
+- Network configuration showing access restrictions
+- User/IAM configuration showing permissions
+- Terminal output of successful connection
+- Code/commands showing CRUD operations
+- Query examples with results
+- Sample data in database
+- Connection string documentation (credentials redacted)
+- Short README documenting: database type chosen, data model, access control, and query examples
+
+**Vendor Annex**
+
+**AWS DynamoDB**
+
+Typical Tools: AWS DynamoDB, AWS CLI, boto3
+
+References:
+
+- aws dynamodb create-table ...
+- aws dynamodb put-item ...
+- aws dynamodb query ...
+- aws dynamodb create-table ...
+- aws dynamodb put-item ...
+- aws dynamodb query ...
+
+**Azure Cosmos DB (Core API / Mongo API)**
+
+Typical Tools: Azure CLI, Cosmos DB Data Explorer, mongosh (for Mongo API)
+
+References:
+
+[Azure Cosmos DB documentation](https://learn.microsoft.com/azure/cosmos-db/)
+
+[Cosmos DB MongoDB API](https://learn.microsoft.com/azure/cosmos-db/mongodb/)
+
+[Azure Cosmos DB CLI guide](https://learn.microsoft.com/azure/cosmos-db/cli-samples)
+
+Key Commands:
+
+- az cosmosdb create --name <account> --resource-group <rg>
+- az cosmosdb sql database create --account-name <account> --resource-group <rg> --name <dbname>
+- mongosh "<cosmos-mongo-connection-string>"
+
+**GCP Firestore (Native GCP NoSQL Database)**
+
+Typical Tools: gcloud CLI, Firestore SDK (Python/Node/Go), Firebase console
+
+References:
+
+[Firestore documentation](https://cloud.google.com/firestore/docs)
+
+[Firestore CRUD examples](https://cloud.google.com/firestore/docs/manage-data/add-data)
+
+[gcloud Firestore CLI reference](https://cloud.google.com/sdk/gcloud/reference/firestore)
+
+Key Commands:
+
+- gcloud firestore databases create --location=<region>
+- Firestore CRUD via SDK:
+- db.collection('users').doc('id').set({...})
+- gcloud firestore documents list /users
+
+**Local MongoDB Installation**
+
+Typical Tools: MongoDB, mongod, mongosh
+
+References:
+
+[MongoDB installation](https://docs.mongodb.com/manual/installation/)
+
+Key Commands:
+
+- sudo systemctl start mongod
+- mongosh
+- db.collection.createIndex({field: 1})
