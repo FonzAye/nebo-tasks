@@ -27,3 +27,8 @@ variable "schedule_expression" {
   type    = string
   default = "rate(1 minute)"
 }
+
+variable "alarm_email" {
+  type    = string
+  default = ""
+}

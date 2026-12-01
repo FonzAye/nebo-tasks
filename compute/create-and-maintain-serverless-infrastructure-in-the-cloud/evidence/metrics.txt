@@ -1,8 +1,18 @@
-$ aws cloudwatch describe-alarms --alarm-names nebo-endpoint-monitor-errors nebo-endpoint-monitor-unhealthy --region eu-central-1
+$ aws cloudwatch describe-alarms --alarm-names nebo-endpoint-monitor-errors nebo-endpoint-monitor-unhealthy nebo-endpoint-monitor-dlq-messages --region eu-central-1 --query "MetricAlarms[*].{AlarmName:AlarmName,StateValue:StateValue,MetricName:MetricName,Namespace:Namespace,Threshold:Threshold,AlarmActions:AlarmActions}"
 [
     {
-        "AlarmName": "nebo-endpoint-monitor-errors",
+        "AlarmName": "nebo-endpoint-monitor-dlq-messages",
         "StateValue": "OK",
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Namespace": "AWS/SQS",
+        "Threshold": 0.0,
+        "AlarmActions": [
+            "arn:aws:sns:eu-central-1:123456789012:nebo-endpoint-monitor-alerts"
+        ]
+    },
+    {
+        "AlarmName": "nebo-endpoint-monitor-errors",
+        "StateValue": "ALARM",
         "MetricName": "Errors",
         "Namespace": "AWS/Lambda",
         "Threshold": 0.0,
@@ -27,32 +37,17 @@ $ aws cloudwatch get-metric-statistics --namespace Nebo/ServerlessMonitor --metr
     "Label": "EndpointsChecked",
     "Datapoints": [
         {
-            "Timestamp": "2026-12-01T14:59:00+00:00",
-            "Sum": 2.0,
+            "Timestamp": "2026-12-01T15:14:00+00:00",
+            "Sum": 6.0,
             "Unit": "Count"
         },
         {
-            "Timestamp": "2026-12-01T15:00:00+00:00",
-            "Sum": 2.0,
-            "Unit": "Count"
-        },
-        {
-            "Timestamp": "2026-12-01T15:05:00+00:00",
-            "Sum": 2.0,
-            "Unit": "Count"
-        },
-        {
-            "Timestamp": "2026-12-01T15:06:00+00:00",
-            "Sum": 2.0,
-            "Unit": "Count"
-        },
-        {
-            "Timestamp": "2026-12-01T14:58:00+00:00",
+            "Timestamp": "2026-12-01T15:15:00+00:00",
             "Sum": 4.0,
             "Unit": "Count"
         },
         {
-            "Timestamp": "2026-12-01T15:07:00+00:00",
+            "Timestamp": "2026-12-01T15:16:00+00:00",
             "Sum": 2.0,
             "Unit": "Count"
         }
@@ -64,17 +59,17 @@ $ aws cloudwatch get-metric-statistics --namespace Nebo/ServerlessMonitor --metr
     "Label": "EndpointsUnhealthy",
     "Datapoints": [
         {
-            "Timestamp": "2026-12-01T15:05:00+00:00",
+            "Timestamp": "2026-12-01T15:14:00+00:00",
+            "Sum": 1.0,
+            "Unit": "Count"
+        },
+        {
+            "Timestamp": "2026-12-01T15:15:00+00:00",
             "Sum": 0.0,
             "Unit": "Count"
         },
         {
-            "Timestamp": "2026-12-01T15:06:00+00:00",
-            "Sum": 0.0,
-            "Unit": "Count"
-        },
-        {
-            "Timestamp": "2026-12-01T15:07:00+00:00",
+            "Timestamp": "2026-12-01T15:16:00+00:00",
             "Sum": 0.0,
             "Unit": "Count"
         }
@@ -86,32 +81,17 @@ $ aws cloudwatch get-metric-statistics --namespace Nebo/ServerlessMonitor --metr
     "Label": "EndpointHealthy",
     "Datapoints": [
         {
-            "Timestamp": "2026-12-01T14:59:00+00:00",
+            "Timestamp": "2026-12-01T15:14:00+00:00",
             "Average": 1.0,
             "Unit": "Count"
         },
         {
-            "Timestamp": "2026-12-01T15:00:00+00:00",
+            "Timestamp": "2026-12-01T15:15:00+00:00",
             "Average": 1.0,
             "Unit": "Count"
         },
         {
-            "Timestamp": "2026-12-01T15:05:00+00:00",
-            "Average": 1.0,
-            "Unit": "Count"
-        },
-        {
-            "Timestamp": "2026-12-01T15:06:00+00:00",
-            "Average": 1.0,
-            "Unit": "Count"
-        },
-        {
-            "Timestamp": "2026-12-01T14:58:00+00:00",
-            "Average": 1.0,
-            "Unit": "Count"
-        },
-        {
-            "Timestamp": "2026-12-01T15:07:00+00:00",
+            "Timestamp": "2026-12-01T15:16:00+00:00",
             "Average": 1.0,
             "Unit": "Count"
         }
@@ -123,33 +103,18 @@ $ aws cloudwatch get-metric-statistics --namespace Nebo/ServerlessMonitor --metr
     "Label": "EndpointLatencyMs",
     "Datapoints": [
         {
-            "Timestamp": "2026-12-01T15:05:00+00:00",
-            "Average": 680.24,
+            "Timestamp": "2026-12-01T15:14:00+00:00",
+            "Average": 283.3566666666666,
             "Unit": "Milliseconds"
         },
         {
-            "Timestamp": "2026-12-01T15:00:00+00:00",
-            "Average": 59.63,
+            "Timestamp": "2026-12-01T15:16:00+00:00",
+            "Average": 119.76,
             "Unit": "Milliseconds"
         },
         {
-            "Timestamp": "2026-12-01T14:59:00+00:00",
-            "Average": 59.53,
-            "Unit": "Milliseconds"
-        },
-        {
-            "Timestamp": "2026-12-01T14:58:00+00:00",
-            "Average": 203.495,
-            "Unit": "Milliseconds"
-        },
-        {
-            "Timestamp": "2026-12-01T15:07:00+00:00",
-            "Average": 118.81,
-            "Unit": "Milliseconds"
-        },
-        {
-            "Timestamp": "2026-12-01T15:06:00+00:00",
-            "Average": 89.66,
+            "Timestamp": "2026-12-01T15:15:00+00:00",
+            "Average": 97.765,
             "Unit": "Milliseconds"
         }
     ]

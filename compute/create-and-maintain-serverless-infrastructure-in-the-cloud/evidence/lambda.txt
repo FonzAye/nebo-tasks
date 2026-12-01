@@ -1,4 +1,4 @@
-$ aws lambda get-function --function-name nebo-endpoint-monitor --region eu-central-1
+$ aws lambda get-function-configuration --function-name nebo-endpoint-monitor --region eu-central-1 --query "{FunctionName:FunctionName,Runtime:Runtime,MemorySize:MemorySize,Timeout:Timeout,State:State,DeadLetterConfig:DeadLetterConfig,Environment:Environment}"
 {
     "FunctionName": "nebo-endpoint-monitor",
     "Runtime": "python3.12",
@@ -18,7 +18,7 @@ $ aws lambda get-function --function-name nebo-endpoint-monitor --region eu-cent
 
 $ aws lambda get-function-event-invoke-config --function-name nebo-endpoint-monitor --region eu-central-1
 {
-    "LastModified": "2026-12-01T15:05:16.454000+00:00",
+    "LastModified": "2026-12-01T15:14:20.738000+00:00",
     "FunctionArn": "arn:aws:lambda:eu-central-1:123456789012:function:nebo-endpoint-monitor:$LATEST",
     "MaximumRetryAttempts": 1,
     "DestinationConfig": {
@@ -76,18 +76,45 @@ $ aws sqs get-queue-attributes --queue-url https://sqs.eu-central-1.amazonaws.co
 {
     "Attributes": {
         "QueueArn": "arn:aws:sqs:eu-central-1:123456789012:nebo-endpoint-monitor-dlq",
-        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessages": "2",
         "ApproximateNumberOfMessagesNotVisible": "0",
         "ApproximateNumberOfMessagesDelayed": "0",
-        "CreatedTimestamp": "1796137476",
-        "LastModifiedTimestamp": "1796137476",
+        "CreatedTimestamp": "1796138012",
+        "LastModifiedTimestamp": "1796138012",
         "VisibilityTimeout": "30",
         "MaximumMessageSize": "262144",
-        "MessageRetentionPeriod": "86400",
+        "MessageRetentionPeriod": "1209600",
         "DelaySeconds": "0",
         "ReceiveMessageWaitTimeSeconds": "0",
         "SqsManagedSseEnabled": "true"
     }
+}
+
+$ aws sqs receive-message --queue-url https://sqs.eu-central-1.amazonaws.com/123456789012/nebo-endpoint-monitor-dlq --max-number-of-messages 1 --message-attribute-names All --region eu-central-1
+{
+    "Messages": [
+        {
+            "MessageId": "ab465d6d-5f0a-4da3-806d-d9d38b2bdfe9",
+            "ReceiptHandle": "AQEBtLLnCPGFtoKO0Wt9LY4alZzsCF/5Zf5JbVhSdHomWQJLYKvj8Be0JdxxRC2341daWGFeGsOY33Tkhzy+S2Cke6SKouv3L3msHSxELOVZX7y7VsI7gvcXu4/GqfPHX9LqtwnsQrbV9G9hLGFBYknuLrEbAw66VnZNPJKrpld8MSXQO06E+C3MzX0eD5JBoLwGEcyiRIyAKQXUw12XiluW1pLbMIMv8StEog/HEfXXvcOZmic4lMABufmz8PtmfhsTfjo52wvkNAFwZxQFqL4bRAj0FrWI8363lzeIIxZySm5SBqPL7bPwgCNs6IOwezqSqpdKcbdrEbjuqysq8MysVKh5ZCK2j4J/LzCJxrB+o8o/29YFtGTY5ipvKwTPCI5lKLp6wHCTefZoNs1ieOrMEAzZRawrSUlPZLp4m8QzBAU=",
+            "MD5OfBody": "997f50e766c032d4710554d67ca6e13e",
+            "Body": "{\"version\":\"0\",\"id\":\"c8521205-c862-cd6c-10c9-fe133e5fd926\",\"detail-type\":\"Scheduled Event\",\"source\":\"aws.events\",\"account\":\"123456789012\",\"time\":\"2026-12-01T15:17:33Z\",\"region\":\"eu-central-1\",\"resources\":[\"arn:aws:events:eu-central-1:123456789012:rule/nebo-endpoint-monitor-schedule\"],\"detail\":{}}",
+            "MD5OfMessageAttributes": "0beaa83e84ea38310701b723e155b16b",
+            "MessageAttributes": {
+                "ErrorCode": {
+                    "StringValue": "200",
+                    "DataType": "Number"
+                },
+                "ErrorMessage": {
+                    "StringValue": "Expecting value: line 1 column 1 (char 0)",
+                    "DataType": "String"
+                },
+                "RequestID": {
+                    "StringValue": "48e3cfd5-7866-4062-b9cd-1bbb8f63c5a1",
+                    "DataType": "String"
+                }
+            }
+        }
+    ]
 }
 
 $ aws sns list-topics --region eu-central-1
@@ -99,7 +126,12 @@ $ aws sns list-topics --region eu-central-1
     ]
 }
 
-$ aws lambda invoke --function-name nebo-endpoint-monitor --region eu-central-1 /tmp/lambda-out.json && cat /tmp/lambda-out.json
+$ aws sns list-subscriptions-by-topic --topic-arn arn:aws:sns:eu-central-1:123456789012:nebo-endpoint-monitor-alerts --region eu-central-1
+{
+    "Subscriptions": []
+}
+
+$ aws lambda invoke --function-name nebo-endpoint-monitor --region eu-central-1 /tmp/lambda-ok.json && cat /tmp/lambda-ok.json
 {
     "StatusCode": 200,
     "ExecutedVersion": "$LATEST"

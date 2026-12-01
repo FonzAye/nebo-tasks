@@ -27,15 +27,26 @@ resource "aws_ssm_parameter" "endpoints" {
   name  = var.endpoints_param_name
   type  = "String"
   value = jsonencode(var.endpoints)
+
+  lifecycle {
+    ignore_changes = [value]
+  }
 }
 
 resource "aws_sqs_queue" "dlq" {
   name                      = "${var.function_name}-dlq"
-  message_retention_seconds = 86400
+  message_retention_seconds = 1209600
 }
 
 resource "aws_sns_topic" "alerts" {
   name = "${var.function_name}-alerts"
+}
+
+resource "aws_sns_topic_subscription" "email" {
+  count     = var.alarm_email != "" ? 1 : 0
+  topic_arn = aws_sns_topic.alerts.arn
+  protocol  = "email"
+  endpoint  = var.alarm_email
 }
 
 resource "aws_cloudwatch_log_group" "lambda" {
@@ -174,4 +185,21 @@ resource "aws_cloudwatch_metric_alarm" "endpoints_unhealthy" {
   threshold           = 0
   treat_missing_data  = "notBreaching"
   alarm_actions       = [aws_sns_topic.alerts.arn]
+}
+
+resource "aws_cloudwatch_metric_alarm" "dlq_messages" {
+  alarm_name          = "${var.function_name}-dlq-messages"
+  comparison_operator = "GreaterThanThreshold"
+  evaluation_periods  = 1
+  metric_name         = "ApproximateNumberOfMessagesVisible"
+  namespace           = "AWS/SQS"
+  period              = 60
+  statistic           = "Sum"
+  threshold           = 0
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alerts.arn]
+
+  dimensions = {
+    QueueName = aws_sqs_queue.dlq.name
+  }
 }

@@ -1,6 +1,6 @@
 $ terraform plan -no-color
 data.archive_file.lambda_zip: Reading...
-data.archive_file.lambda_zip: Read complete after 0s [id=55d6b07f85dfaf39cd38c047d6ca069a57732c28]
+data.archive_file.lambda_zip: Read complete after 0s [id=ae137fb9507f586561a3fac620bc589a5d38617d]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -41,6 +41,28 @@ Terraform will perform the following actions:
       + retention_in_days = 7
       + skip_destroy      = false
       + tags_all          = (known after apply)
+    }
+
+  # aws_cloudwatch_metric_alarm.dlq_messages will be created
+  + resource "aws_cloudwatch_metric_alarm" "dlq_messages" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "nebo-endpoint-monitor-dlq-messages"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "QueueName" = "nebo-endpoint-monitor-dlq"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "ApproximateNumberOfMessagesVisible"
+      + namespace                             = "AWS/SQS"
+      + period                                = 60
+      + statistic                             = "Sum"
+      + tags_all                              = (known after apply)
+      + threshold                             = 0
+      + treat_missing_data                    = "notBreaching"
     }
 
   # aws_cloudwatch_metric_alarm.endpoints_unhealthy will be created
@@ -146,7 +168,7 @@ Terraform will perform the following actions:
       + signing_job_arn                = (known after apply)
       + signing_profile_version_arn    = (known after apply)
       + skip_destroy                   = false
-      + source_code_hash               = "ekJOYRy2cmgg9WGvtZ5UAEb23N6Nbuijc8l+9CM1x4U="
+      + source_code_hash               = "62yJwMGITkhO2nXnwH/WaiuDTVFt2ayEhOKCfrh/B6s="
       + source_code_size               = (known after apply)
       + tags_all                       = (known after apply)
       + timeout                        = 15
@@ -216,7 +238,7 @@ Terraform will perform the following actions:
       + id                                = (known after apply)
       + kms_data_key_reuse_period_seconds = (known after apply)
       + max_message_size                  = 262144
-      + message_retention_seconds         = 86400
+      + message_retention_seconds         = 1209600
       + name                              = "nebo-endpoint-monitor-dlq"
       + name_prefix                       = (known after apply)
       + policy                            = (known after apply)
@@ -246,7 +268,7 @@ Terraform will perform the following actions:
       + version        = (known after apply)
     }
 
-Plan: 13 to add, 0 to change, 0 to destroy.
+Plan: 14 to add, 0 to change, 0 to destroy.
 
 Changes to Outputs:
   + function_name      = "nebo-endpoint-monitor"

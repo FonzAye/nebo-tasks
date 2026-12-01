@@ -3,6 +3,7 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import boto3
@@ -17,8 +18,11 @@ METRIC_NAMESPACE = os.environ.get("METRIC_NAMESPACE", "Nebo/ServerlessMonitor")
 
 def check_endpoint(url, timeout=5):
     start = time.monotonic()
-    req = urllib.request.Request(url, method="GET", headers={"User-Agent": "nebo-monitor/1.0"})
     try:
+        parsed = urllib.parse.urlsplit(url)
+        if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            raise ValueError(f"invalid URL: {url}")
+        req = urllib.request.Request(url, method="GET", headers={"User-Agent": "nebo-monitor/1.0"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             latency_ms = round((time.monotonic() - start) * 1000, 2)
             return {"url": url, "status": resp.status, "latency_ms": latency_ms, "healthy": True}
@@ -37,7 +41,7 @@ def publish_metrics(results):
         {"MetricName": "EndpointsUnhealthy", "Value": unhealthy_count, "Unit": "Count"},
     ]
     for item in results:
-        dims = [{"Name": "Endpoint", "Value": item["url"]}]
+        dims = [{"Name": "Endpoint", "Value": item["url"][:250]}]
         metric_data.append({
             "MetricName": "EndpointHealthy",
             "Dimensions": dims,
