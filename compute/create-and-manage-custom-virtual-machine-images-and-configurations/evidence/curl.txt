@@ -1,13 +1,14 @@
+$ terraform output -no-color
 ami_id = "ami-08c971270362190ba"
 public_ip = "<ip>"
-vpc_id = "vpc-03a3410db62a6a19b"
---- GET / ---
+vpc_id = "vpc-04072554717b9809d"
+$ curl -i http://<ip>/
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   203  100   203    0     0  37186      0 --:--:-- --:--:-- --:--:-- 40600
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   203  100   203    0     0  43939      0 --:--:-- --:--:-- --:--:-- 50750
 HTTP/1.1 200 OK
 Server: nginx
-Date: Tue, 01 Dec 2026 12:54:39 GMT
+Date: Tue, 01 Dec 2026 13:43:18 GMT
 Content-Type: text/html
 Content-Length: 203
 Last-Modified: Tue, 01 Dec 2026 12:17:53 GMT
@@ -29,13 +30,13 @@ Accept-Ranges: bytes
   <p>Built with Packer and Ansible on Amazon Linux 2023.</p>
 </body>
 </html>
---- GET /health ---
+$ curl -i http://<ip>/health
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     3  100     3    0     0   1022      0 --:--:-- --:--:-- --:--:--  1500
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     3  100     3    0     0   1061      0 --:--:-- --:--:-- --:--:--  1500
 HTTP/1.1 200 OK
 Server: nginx
-Date: Tue, 01 Dec 2026 12:54:39 GMT
+Date: Tue, 01 Dec 2026 13:43:18 GMT
 Content-Type: text/plain
 Content-Length: 3
 Connection: keep-alive

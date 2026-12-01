@@ -5,7 +5,7 @@
 [1;32m==> nginx-ami.amazon-ebs.nginx: Found Image ID: ami-046da0840ae116b87[0m
 [1;32m==> nginx-ami.amazon-ebs.nginx: Creating temporary keypair: packer_6b0eb8e8-654c-b2ee-9b26-12afbf5a6d61[0m
 [1;32m==> nginx-ami.amazon-ebs.nginx: Creating temporary security group for this instance: packer_6b0eb8e9-470d-8f08-f819-39079af63df6[0m
-[1;32m==> nginx-ami.amazon-ebs.nginx: Authorizing access to port 22 from [<ip>/0] in the temporary security groups...[0m
+[1;32m==> nginx-ami.amazon-ebs.nginx: Authorizing access to port 22 from [0.0.0.0/0] in the temporary security groups...[0m
 [1;32m==> nginx-ami.amazon-ebs.nginx: Launching a source AWS instance...[0m
 [1;32m==> nginx-ami.amazon-ebs.nginx: Instance ID: i-0da05f4981ad6a15d[0m
 [1;32m==> nginx-ami.amazon-ebs.nginx: Waiting for instance (i-0da05f4981ad6a15d) to become ready...[0m

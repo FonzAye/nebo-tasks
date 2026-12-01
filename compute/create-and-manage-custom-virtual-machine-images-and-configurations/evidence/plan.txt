@@ -1,3 +1,4 @@
+$ terraform plan -no-color -var="allowed_cidr=<my-ip>/32" -var="ssh_public_key_path=~/.ssh/nebo_task1.pub"
 data.aws_ami.nginx: Reading...
 data.aws_ami.nginx: Read complete after 0s [id=ami-08c971270362190ba]
 
@@ -236,7 +237,7 @@ Terraform will perform the following actions:
       + key_name_prefix = (known after apply)
       + key_pair_id     = (known after apply)
       + key_type        = (known after apply)
-      + public_key      = "ssh-ed25519 <redacted-pubkey>"
+      + public_key      = "ssh-ed25519 <redacted-pubkey> ubuntu@ai-stack-cloud"
       + tags_all        = (known after apply)
     }
 

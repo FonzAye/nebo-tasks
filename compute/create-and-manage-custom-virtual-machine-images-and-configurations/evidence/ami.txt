@@ -1,9 +1,20 @@
+$ packer version
 Packer v1.16.3
+$ terraform version | head -n1
 Terraform v1.17.2
+$ aws configure get region
 eu-central-1
+$ aws ec2 describe-images --owners self --filters "Name=name,Values=packer-nginx-*" --query 'Images[*].[ImageId,Name,State,CreationDate]' --output table
 --------------------------------------------------------------------------------------------------
 |                                         DescribeImages                                         |
 +-----------------------+------------------------------+------------+----------------------------+
 |  ami-08c971270362190ba|  packer-nginx-v2-1796127346  |  available |  2026-12-01T12:19:05.000Z  |
 +-----------------------+------------------------------+------------+----------------------------+
+$ aws ec2 describe-snapshots --owner-ids self --query 'Snapshots[*].[SnapshotId,VolumeSize,State,StartTime]' --output table
+----------------------------------------------------------------------------------
+|                                DescribeSnapshots                               |
++-------------------------+----+------------+------------------------------------+
+|  snap-0039016a4e5dc19a1 |  8 |  completed |  2026-12-01T12:19:06.150000+00:00  |
++-------------------------+----+------------+------------------------------------+
+$ aws ec2 describe-instances --filters Name=tag:Name,Values=web Name=instance-state-name,Values=running --query 'Reservations[0].Instances[0].[ImageId,InstanceType,State.Name]' --output text
 ami-08c971270362190ba	t3.micro	running
