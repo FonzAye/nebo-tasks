@@ -21,19 +21,31 @@ variable "instance_type" {
   default = "t3.micro"
 }
 
+variable "source_ami_name" {
+  type    = string
+  default = "al2023-ami-2023.*-kernel-*-x86_64"
+}
+
+variable "source_ami_owner" {
+  type    = string
+  default = "137112412989"
+}
+
 source "amazon-ebs" "nginx" {
-  region        = "eu-central-1"
-  instance_type = var.instance_type
-  ami_name      = "packer-nginx-${var.app_version}-{{timestamp}}"
-  ssh_username  = "ec2-user"
+  region                                    = "eu-central-1"
+  instance_type                             = var.instance_type
+  ami_name                                  = "packer-nginx-${var.app_version}-{{timestamp}}"
+  ssh_username                              = "ec2-user"
+  encrypt_boot                              = true
+  temporary_security_group_source_public_ip = true
 
   source_ami_filter {
     filters = {
-      name                = "al2023-ami-2023.*-x86_64"
+      name                = var.source_ami_name
       root-device-type    = "ebs"
       virtualization-type = "hvm"
     }
-    owners      = ["137112412989"]
+    owners      = [var.source_ami_owner]
     most_recent = true
   }
 

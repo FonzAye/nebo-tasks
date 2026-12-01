@@ -19,7 +19,7 @@ data "aws_ami" "nginx" {
 
   filter {
     name   = "name"
-    values = [local.config.vms[0].ami_prefix]
+    values = [local.config.ami_prefix]
   }
 
   filter {

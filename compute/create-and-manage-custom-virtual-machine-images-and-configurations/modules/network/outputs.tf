@@ -5,11 +5,3 @@ output "vpc_ids_by_name" {
 output "subnets" {
   value = { for name, subnet in aws_subnet.subnets : name => subnet.id }
 }
-
-output "public_subnets" {
-  value = {
-    for name, subnet in aws_subnet.subnets :
-    name => subnet.id
-    if can(regex("public", name))
-  }
-}
