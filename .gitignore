@@ -8,3 +8,4 @@ packer_cache/
 !**/evidence/*.log
 *.pem
 .env
+__pycache__/
