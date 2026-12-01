@@ -1,0 +1,18 @@
+$ aws logs filter-log-events --log-group-name /aws/lambda/nebo-endpoint-monitor --query 'events[*].message' --output text
+INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:eu-central-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+	START RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51 Version: $LATEST
+	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 334.01, "healthy": true}
+	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 179.27, "healthy": true}
+	END RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51
+	REPORT RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51	Duration: 1000.91 ms	Billed Duration: 1481 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	Init Duration: 479.57 ms	
+	START RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d Version: $LATEST
+	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 72.98, "healthy": true}
+	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 202.57, "healthy": true}
+	END RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d
+	REPORT RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d	Duration: 514.90 ms	Billed Duration: 515 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	
+	START RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b Version: $LATEST
+	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 59.53, "healthy": true}
+	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 219.14, "healthy": true}
+	END RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b
+	REPORT RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b	Duration: 688.70 ms	Billed Duration: 689 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	
+

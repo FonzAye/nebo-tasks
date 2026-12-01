@@ -1,0 +1,14 @@
+$ aws cloudwatch get-metric-statistics --namespace Nebo/ServerlessMonitor --metric-name EndpointLatencyMs --dimensions Name=Endpoint,Value=https://example.com --start-time 2026-12-01T14:50:08Z --end-time 2026-12-01T15:00:08Z --period 60 --statistics Average Maximum --query 'sort_by(Datapoints, &Timestamp)[*].[Timestamp,Average,Maximum]' --output table
+----------------------------------------------------
+|                GetMetricStatistics               |
++----------------------------+----------+----------+
+|  2026-12-01T14:58:00+00:00 |  203.495 |  334.01  |
+|  2026-12-01T14:59:00+00:00 |  59.53   |  59.53   |
++----------------------------+----------+----------+
+$ aws cloudwatch get-metric-statistics --namespace Nebo/ServerlessMonitor --metric-name EndpointsChecked --start-time 2026-12-01T14:50:08Z --end-time 2026-12-01T15:00:08Z --period 60 --statistics Sum --query 'sort_by(Datapoints, &Timestamp)[*].[Timestamp,Sum]' --output table
+--------------------------------------
+|         GetMetricStatistics        |
++-----------------------------+------+
+|  2026-12-01T14:58:00+00:00  |  4.0 |
+|  2026-12-01T14:59:00+00:00  |  2.0 |
++-----------------------------+------+
