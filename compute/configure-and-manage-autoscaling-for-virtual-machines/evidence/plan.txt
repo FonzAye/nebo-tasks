@@ -1,0 +1,386 @@
+$ terraform plan -no-color -var="allowed_cidr=<my-ip>/32" -var="ssh_public_key_path=<redacted-pubkey-path>"
+data.aws_ami.nginx: Reading...
+data.aws_ami.nginx: Read complete after 0s [id=ami-015983175c01f4db4]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.autoscaling_groups.aws_autoscaling_group.this["nginx-asg"] will be created
+  + resource "aws_autoscaling_group" "this" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = 60
+      + desired_capacity                 = 1
+      + enabled_metrics                  = [
+          + "GroupDesiredCapacity",
+          + "GroupInServiceInstances",
+          + "GroupTotalInstances",
+        ]
+      + force_delete                     = true
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 60
+      + health_check_type                = "EC2"
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 3
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 1
+      + name                             = "nginx-asg"
+      + name_prefix                      = (known after apply)
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = (known after apply)
+      + vpc_zone_identifier              = (known after apply)
+      + wait_for_capacity_timeout        = "10m"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = "$Latest"
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + traffic_source (known after apply)
+    }
+
+  # module.autoscaling_groups.aws_autoscaling_policy.scale_in["nginx-asg"] will be created
+  + resource "aws_autoscaling_policy" "scale_in" {
+      + adjustment_type         = "ChangeInCapacity"
+      + arn                     = (known after apply)
+      + autoscaling_group_name  = "nginx-asg"
+      + cooldown                = 120
+      + enabled                 = true
+      + id                      = (known after apply)
+      + metric_aggregation_type = (known after apply)
+      + name                    = "nginx-asg-scale-in"
+      + policy_type             = "SimpleScaling"
+      + scaling_adjustment      = -1
+    }
+
+  # module.autoscaling_groups.aws_autoscaling_policy.scale_out["nginx-asg"] will be created
+  + resource "aws_autoscaling_policy" "scale_out" {
+      + adjustment_type           = "ChangeInCapacity"
+      + arn                       = (known after apply)
+      + autoscaling_group_name    = "nginx-asg"
+      + enabled                   = true
+      + estimated_instance_warmup = 60
+      + id                        = (known after apply)
+      + metric_aggregation_type   = (known after apply)
+      + name                      = "nginx-asg-scale-out"
+      + policy_type               = "StepScaling"
+
+      + step_adjustment {
+          + metric_interval_lower_bound = "0"
+          + scaling_adjustment          = 1
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.autoscaling_groups.aws_autoscaling_schedule.business_hours["nginx-asg"] will be created
+  + resource "aws_autoscaling_schedule" "business_hours" {
+      + arn                    = (known after apply)
+      + autoscaling_group_name = "nginx-asg"
+      + desired_capacity       = 2
+      + end_time               = (known after apply)
+      + id                     = (known after apply)
+      + max_size               = 3
+      + min_size               = 2
+      + recurrence             = "0 9 * * 1-5"
+      + scheduled_action_name  = "nginx-asg-business-hours"
+      + start_time             = (known after apply)
+      + time_zone              = "UTC"
+    }
+
+  # module.autoscaling_groups.aws_cloudwatch_metric_alarm.high_cpu["nginx-asg"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "high_cpu" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "nginx-asg-high-cpu"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = {
+          + "AutoScalingGroupName" = "nginx-asg"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + period                                = 60
+      + statistic                             = "Average"
+      + tags_all                              = (known after apply)
+      + threshold                             = 70
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.autoscaling_groups.aws_cloudwatch_metric_alarm.low_cpu["nginx-asg"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "low_cpu" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_name                            = "nginx-asg-low-cpu"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanOrEqualToThreshold"
+      + dimensions                            = {
+          + "AutoScalingGroupName" = "nginx-asg"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + period                                = 60
+      + statistic                             = "Average"
+      + tags_all                              = (known after apply)
+      + threshold                             = 20
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.autoscaling_groups.aws_key_pair.asg_key will be created
+  + resource "aws_key_pair" "asg_key" {
+      + arn             = (known after apply)
+      + fingerprint     = (known after apply)
+      + id              = (known after apply)
+      + key_name        = "nebo-task2-key"
+      + key_name_prefix = (known after apply)
+      + key_pair_id     = (known after apply)
+      + key_type        = (known after apply)
+      + public_key      = "ssh-ed25519 <redacted-pubkey> ubuntu@ai-stack-cloud"
+      + tags_all        = (known after apply)
+    }
+
+  # module.autoscaling_groups.aws_launch_template.this["nginx-asg"] will be created
+  + resource "aws_launch_template" "this" {
+      + arn             = (known after apply)
+      + default_version = (known after apply)
+      + id              = (known after apply)
+      + image_id        = "ami-015983175c01f4db4"
+      + instance_type   = "t3.micro"
+      + key_name        = "nebo-task2-key"
+      + latest_version  = (known after apply)
+      + name            = (known after apply)
+      + name_prefix     = "nginx-lt-"
+      + tags_all        = (known after apply)
+
+      + metadata_options (known after apply)
+
+      + monitoring {
+          + enabled = true
+        }
+
+      + network_interfaces {
+          + associate_public_ip_address = "true"
+          + security_groups             = (known after apply)
+        }
+
+      + tag_specifications {
+          + resource_type = "instance"
+          + tags          = {
+              + "Name" = "nginx-asg"
+            }
+        }
+    }
+
+  # module.network.aws_internet_gateway.gw["asg-vpc"] will be created
+  + resource "aws_internet_gateway" "gw" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + tags     = {
+          + "Name" = "asg-vpc-igw"
+        }
+      + tags_all = {
+          + "Name" = "asg-vpc-igw"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.network.aws_route_table.public["asg-vpc"] will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (11 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "asg-vpc-public-rt"
+        }
+      + tags_all         = {
+          + "Name" = "asg-vpc-public-rt"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.public["public-subnet-a"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.public["public-subnet-b"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_subnet.subnets["public-subnet-a"] will be created
+  + resource "aws_subnet" "subnets" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "eu-central-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name" = "public-subnet-a"
+        }
+      + tags_all                                       = {
+          + "Name" = "public-subnet-a"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.subnets["public-subnet-b"] will be created
+  + resource "aws_subnet" "subnets" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "eu-central-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name" = "public-subnet-b"
+        }
+      + tags_all                                       = {
+          + "Name" = "public-subnet-b"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_vpc.terraform["asg-vpc"] will be created
+  + resource "aws_vpc" "terraform" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.0.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + tags                                 = {
+          + "Name" = "asg-vpc"
+        }
+      + tags_all                             = {
+          + "Name" = "asg-vpc"
+        }
+    }
+
+  # module.security_groups.aws_security_group.all["asg-web-sg"] will be created
+  + resource "aws_security_group" "all" {
+      + arn                    = (known after apply)
+      + description            = "http and ssh for asg instances"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "asg-web-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags_all               = (known after apply)
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security_groups.aws_vpc_security_group_egress_rule.all["asg-web-sg--1--public"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {}
+    }
+
+  # module.security_groups.aws_vpc_security_group_ingress_rule.all["asg-web-sg-tcp-22-admin"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "<my-ip>/32"
+      + from_port              = 22
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {}
+      + to_port                = 22
+    }
+
+  # module.security_groups.aws_vpc_security_group_ingress_rule.all["asg-web-sg-tcp-80-admin"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "<my-ip>/32"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {}
+      + to_port                = 80
+    }
+
+Plan: 19 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + ami_id    = "ami-015983175c01f4db4"
+  + asg_names = {
+      + nginx-asg = "nginx-asg"
+    }
+  + vpc_ids   = {
+      + asg-vpc = (known after apply)
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
