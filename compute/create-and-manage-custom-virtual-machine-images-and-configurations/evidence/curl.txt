@@ -1,12 +1,13 @@
 ami_id = "ami-08c971270362190ba"
 public_ip = "<ip>"
+vpc_id = "vpc-03a3410db62a6a19b"
 --- GET / ---
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   203  100   203    0     0  34665      0 --:--:-- --:--:-- --:--:-- 40600
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   203  100   203    0     0  37186      0 --:--:-- --:--:-- --:--:-- 40600
 HTTP/1.1 200 OK
 Server: nginx
-Date: Tue, 01 Dec 2026 12:23:34 GMT
+Date: Tue, 01 Dec 2026 12:54:39 GMT
 Content-Type: text/html
 Content-Length: 203
 Last-Modified: Tue, 01 Dec 2026 12:17:53 GMT
@@ -31,10 +32,10 @@ Accept-Ranges: bytes
 --- GET /health ---
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     3  100     3    0     0    769      0 --:--:-- --:--:-- --:--:--  1000
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     3  100     3    0     0   1022      0 --:--:-- --:--:-- --:--:--  1500
 HTTP/1.1 200 OK
 Server: nginx
-Date: Tue, 01 Dec 2026 12:23:34 GMT
+Date: Tue, 01 Dec 2026 12:54:39 GMT
 Content-Type: text/plain
 Content-Length: 3
 Connection: keep-alive
