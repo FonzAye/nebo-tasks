@@ -1,73 +1,31 @@
-$ aws logs filter-log-events --log-group-name /aws/lambda/nebo-endpoint-monitor --region eu-central-1 --query "events[*].[timestamp,message]" --output text
-1796137528364	INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:eu-central-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+$ aws logs filter-log-events --log-group-name /aws/lambda/nebo-endpoint-monitor --start-time 1796138565000 --region eu-central-1 --query "events[*].[timestamp,message]" --output text
+1796138614961	INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:eu-central-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
 
-1796137528850	START RequestId: 69fbf0ef-f25f-4d74-8902-5f805cdd469b Version: $LATEST
+1796138615358	START RequestId: 756d6649-b1dd-45ed-865c-a97f22abd3c0 Version: $LATEST
 
-1796137529881	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 680.24, "healthy": true}
+1796138616392	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 600.28, "healthy": true}
 
-1796137529881	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 753.2, "healthy": true}
+1796138616392	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 720.89, "healthy": true}
 
-1796137530088	END RequestId: 69fbf0ef-f25f-4d74-8902-5f805cdd469b
+1796138616594	END RequestId: 756d6649-b1dd-45ed-865c-a97f22abd3c0
 
-1796137530088	REPORT RequestId: 69fbf0ef-f25f-4d74-8902-5f805cdd469b	Duration: 1237.25 ms	Billed Duration: 1720 ms	Memory Size: 128 MB	Max Memory Used: 95 MB	Init Duration: 482.24 ms	
+1796138616594	REPORT RequestId: 756d6649-b1dd-45ed-865c-a97f22abd3c0	Duration: 1235.06 ms	Billed Duration: 1630 ms	Memory Size: 128 MB	Max Memory Used: 95 MB	Init Duration: 393.98 ms	
 
-1796137572901	START RequestId: 0167662e-444f-450e-ab58-53930b8dc27c Version: $LATEST
+1796138618305	START RequestId: 79cbbd3a-cd9e-4d16-97bb-fc9d430b9cda Version: $LATEST
 
-1796137573276	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 89.66, "healthy": true}
+1796138618452	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 97.36, "healthy": true}
 
-1796137573276	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 358.67, "healthy": true}
+1796138618452	{"level": "WARN", "url": "https://example.invalid", "status": 0, "latency_ms": 57.11, "healthy": false, "error": "<urlopen error [Errno 16] Device or resource busy>"}
 
-1796137573487	END RequestId: 0167662e-444f-450e-ab58-53930b8dc27c
+1796138618513	END RequestId: 79cbbd3a-cd9e-4d16-97bb-fc9d430b9cda
 
-1796137573487	REPORT RequestId: 0167662e-444f-450e-ab58-53930b8dc27c	Duration: 585.52 ms	Billed Duration: 586 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
+1796138618513	REPORT RequestId: 79cbbd3a-cd9e-4d16-97bb-fc9d430b9cda	Duration: 207.54 ms	Billed Duration: 208 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
 
-1796137632959	START RequestId: d62064b8-5d6e-48e0-b7d6-d66d8f1c4ddd Version: $LATEST
+1796138620325	START RequestId: 81f353ee-26d0-4d6e-86c9-e4a0e6d2684f Version: $LATEST
 
-1796137633386	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 118.81, "healthy": true}
+1796138620353	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
 
-1796137633386	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 199.1, "healthy": true}
-
-1796137633569	END RequestId: d62064b8-5d6e-48e0-b7d6-d66d8f1c4ddd
-
-1796137633569	REPORT RequestId: d62064b8-5d6e-48e0-b7d6-d66d8f1c4ddd	Duration: 609.14 ms	Billed Duration: 610 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
-
-1796137692854	START RequestId: 6b894811-1950-4452-bb52-f1aed8e60fa0 Version: $LATEST
-
-1796137693104	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 99.21, "healthy": true}
-
-1796137693104	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 197.07, "healthy": true}
-
-1796137693289	END RequestId: 6b894811-1950-4452-bb52-f1aed8e60fa0
-
-1796137693289	REPORT RequestId: 6b894811-1950-4452-bb52-f1aed8e60fa0	Duration: 434.08 ms	Billed Duration: 435 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
-
-1796138078155	INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:eu-central-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
-
-1796138078635	START RequestId: a5a848ed-c174-4d88-af04-e9c8e54a17db Version: $LATEST
-
-1796138079656	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 660.25, "healthy": true}
-
-1796138079656	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 753.21, "healthy": true}
-
-1796138079863	END RequestId: a5a848ed-c174-4d88-af04-e9c8e54a17db
-
-1796138079863	REPORT RequestId: a5a848ed-c174-4d88-af04-e9c8e54a17db	Duration: 1227.72 ms	Billed Duration: 1704 ms	Memory Size: 128 MB	Max Memory Used: 95 MB	Init Duration: 476.02 ms	
-
-1796138081654	START RequestId: d7c4598f-b3a7-422f-ac54-6d393226a295 Version: $LATEST
-
-1796138081782	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 97.07, "healthy": true}
-
-1796138081782	{"level": "WARN", "url": "https://example.invalid", "status": 0, "latency_ms": 76.93, "healthy": false, "error": "<urlopen error [Errno 16] Device or resource busy>"}
-
-1796138081822	END RequestId: d7c4598f-b3a7-422f-ac54-6d393226a295
-
-1796138081822	REPORT RequestId: d7c4598f-b3a7-422f-ac54-6d393226a295	Duration: 168.06 ms	Billed Duration: 169 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
-
-1796138083779	START RequestId: e997752b-4d46-498b-b330-767693e38203 Version: $LATEST
-
-1796138083803	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
-
-1796138083822	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+1796138620372	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 Traceback (most recent call last):
   File "/var/task/lambda_function.py", line 64, in lambda_handler
     endpoints = json.loads(param["Parameter"]["Value"])
@@ -77,55 +35,15 @@ Traceback (most recent call last):
     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
   File "/var/lang/lib/python3.12/json/decoder.py", line 356, in raw_decode
     raise JSONDecodeError("Expecting value", s, err.value) from None
-1796138083824	END RequestId: e997752b-4d46-498b-b330-767693e38203
+1796138620374	END RequestId: 81f353ee-26d0-4d6e-86c9-e4a0e6d2684f
 
-1796138083824	REPORT RequestId: e997752b-4d46-498b-b330-767693e38203	Duration: 44.51 ms	Billed Duration: 45 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
+1796138620374	REPORT RequestId: 81f353ee-26d0-4d6e-86c9-e4a0e6d2684f	Duration: 48.91 ms	Billed Duration: 49 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
 
-1796138086979	START RequestId: 30adb4bf-3930-4946-b8a5-a9c49a6aac78 Version: $LATEST
+1796138660295	START RequestId: 7c4f6cf3-13de-404d-9900-d114dd16a668 Version: $LATEST
 
-1796138087444	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 92.75, "healthy": true}
+1796138660316	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
 
-1796138087444	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 434.33, "healthy": true}
-
-1796138087483	END RequestId: 30adb4bf-3930-4946-b8a5-a9c49a6aac78
-
-1796138087484	REPORT RequestId: 30adb4bf-3930-4946-b8a5-a9c49a6aac78	Duration: 504.36 ms	Billed Duration: 505 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
-
-1796138140985	START RequestId: e997752b-4d46-498b-b330-767693e38203 Version: $LATEST
-
-1796138141247	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 99.4, "healthy": true}
-
-1796138141247	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 204.11, "healthy": true}
-
-1796138141464	END RequestId: e997752b-4d46-498b-b330-767693e38203
-
-1796138141464	REPORT RequestId: e997752b-4d46-498b-b330-767693e38203	Duration: 478.18 ms	Billed Duration: 479 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
-
-1796138147007	START RequestId: 7604a5d9-74df-4c7f-a3d5-da6ce4f38a9e Version: $LATEST
-
-1796138147295	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 96.13, "healthy": true}
-
-1796138147295	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 252.84, "healthy": true}
-
-1796138147323	END RequestId: 7604a5d9-74df-4c7f-a3d5-da6ce4f38a9e
-
-1796138147323	REPORT RequestId: 7604a5d9-74df-4c7f-a3d5-da6ce4f38a9e	Duration: 315.50 ms	Billed Duration: 316 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
-
-1796138206875	START RequestId: 23016cbd-d523-40a8-b37b-3bcf24ae07ce Version: $LATEST
-
-1796138207158	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 119.76, "healthy": true}
-
-1796138207158	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 236.07, "healthy": true}
-
-1796138207342	END RequestId: 23016cbd-d523-40a8-b37b-3bcf24ae07ce
-
-1796138207342	REPORT RequestId: 23016cbd-d523-40a8-b37b-3bcf24ae07ce	Duration: 466.67 ms	Billed Duration: 467 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
-
-1796138237728	START RequestId: 97419802-546d-4969-abb0-86f344ef790c Version: $LATEST
-
-1796138237750	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
-
-1796138237751	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+1796138660332	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 Traceback (most recent call last):
   File "/var/task/lambda_function.py", line 64, in lambda_handler
     endpoints = json.loads(param["Parameter"]["Value"])
@@ -135,15 +53,15 @@ Traceback (most recent call last):
     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
   File "/var/lang/lib/python3.12/json/decoder.py", line 356, in raw_decode
     raise JSONDecodeError("Expecting value", s, err.value) from None
-1796138237762	END RequestId: 97419802-546d-4969-abb0-86f344ef790c
+1796138660353	END RequestId: 7c4f6cf3-13de-404d-9900-d114dd16a668
 
-1796138237762	REPORT RequestId: 97419802-546d-4969-abb0-86f344ef790c	Duration: 33.94 ms	Billed Duration: 34 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
+1796138660353	REPORT RequestId: 7c4f6cf3-13de-404d-9900-d114dd16a668	Duration: 57.18 ms	Billed Duration: 58 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
 
-1796138267000	START RequestId: 48e3cfd5-7866-4062-b9cd-1bbb8f63c5a1 Version: $LATEST
+1796138685555	START RequestId: 81f353ee-26d0-4d6e-86c9-e4a0e6d2684f Version: $LATEST
 
-1796138267022	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
+1796138685632	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
 
-1796138267022	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+1796138685632	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 Traceback (most recent call last):
   File "/var/task/lambda_function.py", line 64, in lambda_handler
     endpoints = json.loads(param["Parameter"]["Value"])
@@ -153,15 +71,15 @@ Traceback (most recent call last):
     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
   File "/var/lang/lib/python3.12/json/decoder.py", line 356, in raw_decode
     raise JSONDecodeError("Expecting value", s, err.value) from None
-1796138267062	END RequestId: 48e3cfd5-7866-4062-b9cd-1bbb8f63c5a1
+1796138685634	END RequestId: 81f353ee-26d0-4d6e-86c9-e4a0e6d2684f
 
-1796138267062	REPORT RequestId: 48e3cfd5-7866-4062-b9cd-1bbb8f63c5a1	Duration: 61.36 ms	Billed Duration: 62 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
+1796138685634	REPORT RequestId: 81f353ee-26d0-4d6e-86c9-e4a0e6d2684f	Duration: 79.13 ms	Billed Duration: 80 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
 
-1796138296925	START RequestId: 97419802-546d-4969-abb0-86f344ef790c Version: $LATEST
+1796138720388	START RequestId: 85f85dab-dfcd-4655-bc24-246d3862efd3 Version: $LATEST
 
-1796138296947	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
+1796138720413	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
 
-1796138296961	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+1796138720413	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 Traceback (most recent call last):
   File "/var/task/lambda_function.py", line 64, in lambda_handler
     endpoints = json.loads(param["Parameter"]["Value"])
@@ -171,43 +89,7 @@ Traceback (most recent call last):
     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
   File "/var/lang/lib/python3.12/json/decoder.py", line 356, in raw_decode
     raise JSONDecodeError("Expecting value", s, err.value) from None
-1796138296963	END RequestId: 97419802-546d-4969-abb0-86f344ef790c
+1796138720433	END RequestId: 85f85dab-dfcd-4655-bc24-246d3862efd3
 
-1796138296963	REPORT RequestId: 97419802-546d-4969-abb0-86f344ef790c	Duration: 37.46 ms	Billed Duration: 38 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
-
-1796138327058	START RequestId: dc0f5bc1-324c-4bf6-bdb7-34502949da0d Version: $LATEST
-
-1796138327102	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
-
-1796138327121	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
-Traceback (most recent call last):
-  File "/var/task/lambda_function.py", line 64, in lambda_handler
-    endpoints = json.loads(param["Parameter"]["Value"])
-  File "/var/lang/lib/python3.12/json/__init__.py", line 346, in loads
-    return _default_decoder.decode(s)
-  File "/var/lang/lib/python3.12/json/decoder.py", line 338, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-  File "/var/lang/lib/python3.12/json/decoder.py", line 356, in raw_decode
-    raise JSONDecodeError("Expecting value", s, err.value) from None
-1796138327123	END RequestId: dc0f5bc1-324c-4bf6-bdb7-34502949da0d
-
-1796138327123	REPORT RequestId: dc0f5bc1-324c-4bf6-bdb7-34502949da0d	Duration: 64.98 ms	Billed Duration: 65 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
-
-1796138331174	START RequestId: 48e3cfd5-7866-4062-b9cd-1bbb8f63c5a1 Version: $LATEST
-
-1796138331342	{"level": "ERROR", "msg": "failed to load endpoints", "error": "Expecting value: line 1 column 1 (char 0)"}
-
-1796138331342	[ERROR] JSONDecodeError: Expecting value: line 1 column 1 (char 0)
-Traceback (most recent call last):
-  File "/var/task/lambda_function.py", line 64, in lambda_handler
-    endpoints = json.loads(param["Parameter"]["Value"])
-  File "/var/lang/lib/python3.12/json/__init__.py", line 346, in loads
-    return _default_decoder.decode(s)
-  File "/var/lang/lib/python3.12/json/decoder.py", line 338, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-  File "/var/lang/lib/python3.12/json/decoder.py", line 356, in raw_decode
-    raise JSONDecodeError("Expecting value", s, err.value) from None
-1796138331362	END RequestId: 48e3cfd5-7866-4062-b9cd-1bbb8f63c5a1
-
-1796138331362	REPORT RequestId: 48e3cfd5-7866-4062-b9cd-1bbb8f63c5a1	Duration: 187.31 ms	Billed Duration: 188 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
+1796138720433	REPORT RequestId: 85f85dab-dfcd-4655-bc24-246d3862efd3	Duration: 44.28 ms	Billed Duration: 45 ms	Memory Size: 128 MB	Max Memory Used: 96 MB	
 

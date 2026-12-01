@@ -17,7 +17,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.end_headers()
 
-    def log_message(self, format, *args):
+    def log_message(self, fmt, *args):
         return
 
 

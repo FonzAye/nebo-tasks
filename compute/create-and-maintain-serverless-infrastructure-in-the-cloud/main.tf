@@ -193,8 +193,8 @@ resource "aws_cloudwatch_metric_alarm" "dlq_messages" {
   evaluation_periods  = 1
   metric_name         = "ApproximateNumberOfMessagesVisible"
   namespace           = "AWS/SQS"
-  period              = 60
-  statistic           = "Sum"
+  period              = 300
+  statistic           = "Maximum"
   threshold           = 0
   treat_missing_data  = "notBreaching"
   alarm_actions       = [aws_sns_topic.alerts.arn]

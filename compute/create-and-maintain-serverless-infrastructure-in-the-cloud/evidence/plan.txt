@@ -58,8 +58,8 @@ Terraform will perform the following actions:
       + id                                    = (known after apply)
       + metric_name                           = "ApproximateNumberOfMessagesVisible"
       + namespace                             = "AWS/SQS"
-      + period                                = 60
-      + statistic                             = "Sum"
+      + period                                = 300
+      + statistic                             = "Maximum"
       + tags_all                              = (known after apply)
       + threshold                             = 0
       + treat_missing_data                    = "notBreaching"
