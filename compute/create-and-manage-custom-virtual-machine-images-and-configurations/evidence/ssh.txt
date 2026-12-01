@@ -1,0 +1,5 @@
+nginx version: nginx/1.30.7
+6.18.62-127.181.amzn2023.x86_64
+15:Include /etc/ssh/sshd_config.d/*.conf
+permitrootlogin no
+passwordauthentication no

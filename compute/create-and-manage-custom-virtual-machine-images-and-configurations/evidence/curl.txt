@@ -1,0 +1,45 @@
+ami_id = "ami-08c971270362190ba"
+public_ip = "<ip>"
+--- GET / ---
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   203  100   203    0     0  34665      0 --:--:-- --:--:-- --:--:-- 40600
+HTTP/1.1 200 OK
+Server: nginx
+Date: Tue, 01 Dec 2026 12:23:34 GMT
+Content-Type: text/html
+Content-Length: 203
+Last-Modified: Tue, 01 Dec 2026 12:17:53 GMT
+Connection: keep-alive
+ETag: "6b0ebaf1-cb"
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Accept-Ranges: bytes
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>nginx v2</title>
+</head>
+<body>
+  <h1>nginx v2</h1>
+  <p>Built with Packer and Ansible on Amazon Linux 2023.</p>
+</body>
+</html>
+--- GET /health ---
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     3  100     3    0     0    769      0 --:--:-- --:--:-- --:--:--  1000
+HTTP/1.1 200 OK
+Server: nginx
+Date: Tue, 01 Dec 2026 12:23:34 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+
+ok
