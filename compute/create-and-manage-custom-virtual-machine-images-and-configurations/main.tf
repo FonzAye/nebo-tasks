@@ -13,17 +13,6 @@ provider "aws" {
   region = "eu-central-1"
 }
 
-data "aws_vpc" "default" {
-  default = true
-}
-
-data "aws_subnets" "default" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.default.id]
-  }
-}
-
 data "aws_ami" "nginx" {
   most_recent = true
   owners      = ["self"]
@@ -34,53 +23,31 @@ data "aws_ami" "nginx" {
   }
 }
 
-# Security group for nginx and ssh
-resource "aws_security_group" "web" {
-  name_prefix = "packer-nginx-"
-  vpc_id      = data.aws_vpc.default.id
+module "network" {
+  source = "./modules/network"
 
-  ingress {
-    description = "http from allowed ip"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = [var.allowed_cidr]
-  }
-
-  ingress {
-    description = "ssh for verification"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = [var.allowed_cidr]
-  }
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = {
-    Name = "packer-nginx-sg"
-  }
+  region             = "eu-central-1"
+  vpcs               = local.config.network
+  create_nat_gateway = false
 }
 
-resource "aws_key_pair" "ssh_key" {
-  key_name   = "nebo-task1-key"
-  public_key = file(pathexpand(var.ssh_public_key_path))
+module "security_groups" {
+  source = "./modules/security-groups"
+
+  security_groups  = local.config.security_groups
+  networks_by_name = local.networks_by_name
+  vpc_ids_by_name  = module.network.vpc_ids_by_name
 }
 
-resource "aws_instance" "web" {
-  ami                         = data.aws_ami.nginx.id
-  instance_type               = var.instance_type
-  subnet_id                   = sort(data.aws_subnets.default.ids)[0]
-  vpc_security_group_ids      = [aws_security_group.web.id]
-  key_name                    = aws_key_pair.ssh_key.key_name
-  associate_public_ip_address = true
+module "vms" {
+  source = "./modules/vms"
 
-  tags = {
-    Name = "packer-nginx-v2"
-  }
+  vms                 = local.config.vms
+  subnets             = module.network.subnets
+  sg_ids_by_name      = module.security_groups.sg_ids_by_name
+  tg_arns_by_name     = {}
+  ami_override        = data.aws_ami.nginx.id
+  ssh_public_key_path = var.ssh_public_key_path
+
+  depends_on = [module.network, module.security_groups]
 }
