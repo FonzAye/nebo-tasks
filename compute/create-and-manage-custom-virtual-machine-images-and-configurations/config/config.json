@@ -32,13 +32,10 @@
   "vms": [
     {
       "name": "web",
-      "ami": "auto",
+      "ami_prefix": "packer-nginx-v2-*",
       "instance_type": "t3.micro",
       "subnet": "public-subnet-a",
-      "security_groups": ["web-sg"],
-      "user_data": "",
-      "target_group": "",
-      "port": 80
+      "security_groups": ["web-sg"]
     }
   ]
 }

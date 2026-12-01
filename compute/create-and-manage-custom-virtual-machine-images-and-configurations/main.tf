@@ -19,16 +19,19 @@ data "aws_ami" "nginx" {
 
   filter {
     name   = "name"
-    values = ["packer-nginx-v2-*"]
+    values = [local.config.vms[0].ami_prefix]
+  }
+
+  filter {
+    name   = "state"
+    values = ["available"]
   }
 }
 
 module "network" {
   source = "./modules/network"
 
-  region             = "eu-central-1"
-  vpcs               = local.config.network
-  create_nat_gateway = false
+  vpcs = local.config.network
 }
 
 module "security_groups" {
@@ -45,7 +48,6 @@ module "vms" {
   vms                 = local.config.vms
   subnets             = module.network.subnets
   sg_ids_by_name      = module.security_groups.sg_ids_by_name
-  tg_arns_by_name     = {}
   ami_override        = data.aws_ami.nginx.id
   ssh_public_key_path = var.ssh_public_key_path
 

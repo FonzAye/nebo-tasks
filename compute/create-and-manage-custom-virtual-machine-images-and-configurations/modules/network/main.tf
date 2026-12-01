@@ -16,12 +16,6 @@ locals {
     name => subnet
     if can(regex("public", name))
   }
-
-  private_subnets = {
-    for name, subnet in local.subnets :
-    name => subnet
-    if can(regex("private", name))
-  }
 }
 
 resource "aws_vpc" "terraform" {
@@ -43,30 +37,6 @@ resource "aws_internet_gateway" "gw" {
 
   tags = {
     Name = "${each.value.name}-igw"
-  }
-}
-
-resource "aws_eip" "nat" {
-  for_each = length(local.private_subnets) > 0 && var.create_nat_gateway ? local.vpcs : {}
-
-  domain = "vpc"
-
-  tags = {
-    Name = "${each.value.name}-eip"
-  }
-
-  depends_on = [aws_internet_gateway.gw]
-}
-
-resource "aws_nat_gateway" "nt" {
-  for_each = length(local.private_subnets) > 0 && var.create_nat_gateway ? local.vpcs : {}
-
-  allocation_id = aws_eip.nat[each.key].id
-  subnet_id     = aws_subnet.subnets[keys(local.public_subnets)[0]].id
-  depends_on    = [aws_internet_gateway.gw]
-
-  tags = {
-    Name = "${each.value.name}-nat-gateway"
   }
 }
 
