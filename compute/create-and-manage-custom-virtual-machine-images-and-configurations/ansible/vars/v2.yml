@@ -1,0 +1,3 @@
+---
+nginx_hardening: true
+ssh_hardening: true

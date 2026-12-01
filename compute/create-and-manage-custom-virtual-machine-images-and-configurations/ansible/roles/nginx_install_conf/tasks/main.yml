@@ -1,0 +1,36 @@
+---
+- name: Install nginx
+  ansible.builtin.dnf:
+    name: nginx
+    state: present
+
+- name: Deploy nginx config
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/conf.d/default.conf
+    mode: "0644"
+  notify: Restart nginx
+
+- name: Deploy index page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    mode: "0644"
+
+- name: Enable and start nginx
+  ansible.builtin.systemd:
+    name: nginx
+    enabled: true
+    state: started
+
+# 00- prefix overrides 50-cloud-init.conf under OpenSSH first-match rules
+- name: Apply sshd hardening drop-in
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/00-hardening.conf
+    mode: "0600"
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+    validate: /usr/sbin/sshd -t -f %s
+  when: ssh_hardening | bool
+  notify: Restart sshd
