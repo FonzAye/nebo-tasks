@@ -31,6 +31,14 @@ venv/
 # Node
 node_modules/
 
+# Packer
+packer_cache/
+
+# Logs and archives
+*.log
+!**/evidence/*.log
+*.zip
+
 # OS and editor
 .DS_Store
 Thumbs.db
