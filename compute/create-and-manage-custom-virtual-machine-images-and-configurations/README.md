@@ -1,6 +1,6 @@
 # Custom nginx AMI
 
-Builds an AL2023 + nginx `v1` AMI with Packer and Ansible, reconfigures `v1` into a hardened `v2` AMI (`nginx` headers, `server_tokens off`, `/health`, `00-hardening.conf` for sshd), and launches `t3.micro` from `v2` with Terraform modules (`network`, `security-groups`, `vms`).
+Builds an AL2023 + nginx `v1` AMI with Packer and Ansible, reconfigures `v1` into a hardened `v2` AMI (`source_ami_name=packer-nginx-v1-*`, `source_ami_owner=self`, `encrypt_boot = true`, nginx headers, `server_tokens off`, `/health`, `00-hardening.conf` for sshd), and boots a `t3.micro` instance from `v2` using Terraform modules (`network`, `security-groups`, `vms`).
 
 ## Build
 
@@ -25,4 +25,4 @@ terraform destroy \
   -var="ssh_public_key_path=$HOME/.ssh/nebo_task1.pub"
 ```
 
-Logs and command outputs from the run are in `evidence/`. `v1` was deregistered after `v2` was verified; `v2` is kept for the autoscaling task.
+Logs and command outputs from the run are in `evidence/` (public IP and local key path redacted). `v1` was deregistered after `v2` was verified; `v2` is kept for the autoscaling task.

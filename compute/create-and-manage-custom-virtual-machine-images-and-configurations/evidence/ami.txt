@@ -4,10 +4,9 @@ $ terraform version | head -n1
 Terraform v1.17.2
 $ aws configure get region
 eu-central-1
-bash: line 37: micro: command not found
-$ aws ec2 describe-instance-types --filters Name=free-tier-eligible,Values=true --query 'InstanceTypes[?contains(InstanceType, )].InstanceType' --output text
+$ aws ec2 describe-instance-types --filters Name=free-tier-eligible,Values=true --query "InstanceTypes[?contains(InstanceType, 'micro')].InstanceType" --output text
 t3.micro
-t9g.micro	t8i.micro	t4g.micro
+t8i.micro	t9g.micro	t4g.micro
 $ aws ec2 describe-images --owners self --filters "Name=name,Values=packer-nginx-*" --query 'Images[*].[ImageId,Name,State,CreationDate]' --output table
 --------------------------------------------------------------------------------------------------
 |                                         DescribeImages                                         |
