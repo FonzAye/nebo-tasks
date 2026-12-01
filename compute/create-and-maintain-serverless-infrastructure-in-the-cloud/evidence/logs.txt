@@ -1,18 +1,75 @@
-$ aws logs filter-log-events --log-group-name /aws/lambda/nebo-endpoint-monitor --query 'events[*].message' --output text
-INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:eu-central-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
-	START RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51 Version: $LATEST
-	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 334.01, "healthy": true}
-	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 179.27, "healthy": true}
-	END RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51
-	REPORT RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51	Duration: 1000.91 ms	Billed Duration: 1481 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	Init Duration: 479.57 ms	
-	START RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d Version: $LATEST
-	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 72.98, "healthy": true}
-	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 202.57, "healthy": true}
-	END RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d
-	REPORT RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d	Duration: 514.90 ms	Billed Duration: 515 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	
-	START RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b Version: $LATEST
-	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 59.53, "healthy": true}
-	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 219.14, "healthy": true}
-	END RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b
-	REPORT RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b	Duration: 688.70 ms	Billed Duration: 689 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	
+$ aws logs filter-log-events --log-group-name /aws/lambda/nebo-endpoint-monitor --region eu-central-1
+1796137087851	INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:eu-central-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+
+1796137088334	START RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51 Version: $LATEST
+
+1796137089315	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 334.01, "healthy": true}
+
+1796137089315	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 179.27, "healthy": true}
+
+1796137089335	END RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51
+
+1796137089335	REPORT RequestId: c8a71096-82db-4cb5-bbba-6be3740c8a51	Duration: 1000.91 ms	Billed Duration: 1481 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	Init Duration: 479.57 ms	
+
+1796137126140	START RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d Version: $LATEST
+
+1796137126641	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 72.98, "healthy": true}
+
+1796137126641	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 202.57, "healthy": true}
+
+1796137126655	END RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d
+
+1796137126655	REPORT RequestId: af8abdf8-3e6c-4dca-8309-b6e47b40887d	Duration: 514.90 ms	Billed Duration: 515 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	
+
+1796137186265	START RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b Version: $LATEST
+
+1796137186934	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 59.53, "healthy": true}
+
+1796137186934	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 219.14, "healthy": true}
+
+1796137186955	END RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b
+
+1796137186955	REPORT RequestId: 578f3bbf-bc66-42fe-b79a-2ced8b353b0b	Duration: 688.70 ms	Billed Duration: 689 ms	Memory Size: 128 MB	Max Memory Used: 94 MB	
+
+1796137212120	START RequestId: 01cbf8bd-bf85-4450-b71b-756ee383486a Version: $LATEST
+
+1796137212594	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 59.63, "healthy": true}
+
+1796137212594	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 175.97, "healthy": true}
+
+1796137212596	END RequestId: 01cbf8bd-bf85-4450-b71b-756ee383486a
+
+1796137212596	REPORT RequestId: 01cbf8bd-bf85-4450-b71b-756ee383486a	Duration: 475.08 ms	Billed Duration: 476 ms	Memory Size: 128 MB	Max Memory Used: 95 MB	
+
+1796137528364	INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:eu-central-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+
+1796137528850	START RequestId: 69fbf0ef-f25f-4d74-8902-5f805cdd469b Version: $LATEST
+
+1796137529881	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 680.24, "healthy": true}
+
+1796137529881	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 753.2, "healthy": true}
+
+1796137530088	END RequestId: 69fbf0ef-f25f-4d74-8902-5f805cdd469b
+
+1796137530088	REPORT RequestId: 69fbf0ef-f25f-4d74-8902-5f805cdd469b	Duration: 1237.25 ms	Billed Duration: 1720 ms	Memory Size: 128 MB	Max Memory Used: 95 MB	Init Duration: 482.24 ms	
+
+1796137572901	START RequestId: 0167662e-444f-450e-ab58-53930b8dc27c Version: $LATEST
+
+1796137573276	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 89.66, "healthy": true}
+
+1796137573276	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 358.67, "healthy": true}
+
+1796137573487	END RequestId: 0167662e-444f-450e-ab58-53930b8dc27c
+
+1796137573487	REPORT RequestId: 0167662e-444f-450e-ab58-53930b8dc27c	Duration: 585.52 ms	Billed Duration: 586 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
+
+1796137632959	START RequestId: d62064b8-5d6e-48e0-b7d6-d66d8f1c4ddd Version: $LATEST
+
+1796137633386	{"level": "INFO", "url": "https://example.com", "status": 200, "latency_ms": 118.81, "healthy": true}
+
+1796137633386	{"level": "INFO", "url": "https://aws.amazon.com", "status": 200, "latency_ms": 199.1, "healthy": true}
+
+1796137633569	END RequestId: d62064b8-5d6e-48e0-b7d6-d66d8f1c4ddd
+
+1796137633569	REPORT RequestId: d62064b8-5d6e-48e0-b7d6-d66d8f1c4ddd	Duration: 609.14 ms	Billed Duration: 610 ms	Memory Size: 128 MB	Max Memory Used: 97 MB	
 

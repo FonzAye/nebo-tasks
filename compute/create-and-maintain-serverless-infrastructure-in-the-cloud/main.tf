@@ -34,12 +34,15 @@ resource "aws_sqs_queue" "dlq" {
   message_retention_seconds = 86400
 }
 
+resource "aws_sns_topic" "alerts" {
+  name = "${var.function_name}-alerts"
+}
+
 resource "aws_cloudwatch_log_group" "lambda" {
   name              = "/aws/lambda/${var.function_name}"
   retention_in_days = 7
 }
 
-# Least-privilege IAM role for Lambda
 resource "aws_iam_role" "lambda" {
   name = "${var.function_name}-role"
 
@@ -124,7 +127,6 @@ resource "aws_lambda_function_event_invoke_config" "monitor" {
   maximum_retry_attempts = 1
 }
 
-# Scheduled EventBridge trigger
 resource "aws_cloudwatch_event_rule" "schedule" {
   name                = "${var.function_name}-schedule"
   description         = "Run endpoint monitor on schedule"
@@ -154,8 +156,22 @@ resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
   statistic           = "Sum"
   threshold           = 0
   treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alerts.arn]
 
   dimensions = {
     FunctionName = aws_lambda_function.monitor.function_name
   }
+}
+
+resource "aws_cloudwatch_metric_alarm" "endpoints_unhealthy" {
+  alarm_name          = "${var.function_name}-unhealthy"
+  comparison_operator = "GreaterThanThreshold"
+  evaluation_periods  = 1
+  metric_name         = "EndpointsUnhealthy"
+  namespace           = var.metric_namespace
+  period              = 60
+  statistic           = "Sum"
+  threshold           = 0
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alerts.arn]
 }

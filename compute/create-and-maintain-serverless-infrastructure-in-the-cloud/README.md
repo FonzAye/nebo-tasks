@@ -1,18 +1,8 @@
 # Scheduled Lambda endpoint monitor
 
-Deploys a Python 3.12 AWS Lambda (`nebo-endpoint-monitor`, `128 MB`, `15s` timeout) triggered every minute by EventBridge (`rate(1 minute)`). It reads target URLs from SSM Parameter Store (`/nebo-task3/endpoints`), checks HTTP status and latency, logs structured JSON to CloudWatch Logs (`/aws/lambda/nebo-endpoint-monitor`), and emits custom metrics (`EndpointsChecked`, `EndpointHealthy`, `EndpointLatencyMs`) under `Nebo/ServerlessMonitor`.
+Python 3.12 Lambda (`nebo-endpoint-monitor`, `128 MB`, `15s` timeout) triggered every minute by EventBridge (`rate(1 minute)`). Target URLs come from SSM Parameter Store (`/nebo-task3/endpoints`) and are checked concurrently; results go to CloudWatch Logs (`/aws/lambda/nebo-endpoint-monitor`) and custom metrics under `Nebo/ServerlessMonitor`.
 
-Failed async invocations retry once and route to an SQS dead-letter queue (`nebo-endpoint-monitor-dlq`). A CloudWatch alarm (`nebo-endpoint-monitor-errors`) watches `AWS/Lambda` `Errors > 0`.
-
-## Permissions
-
-The execution role is scoped to:
-- `logs:CreateLogStream`, `logs:PutLogEvents` on `/aws/lambda/nebo-endpoint-monitor:*`
-- `ssm:GetParameter` on `/nebo-task3/endpoints`
-- `cloudwatch:PutMetricData` conditioned on namespace `Nebo/ServerlessMonitor`
-- `sqs:SendMessage` on `nebo-endpoint-monitor-dlq`
-
-## Deploy, test, and clean up
+CloudWatch alarms watch `AWS/Lambda Errors > 0` and `Nebo/ServerlessMonitor EndpointsUnhealthy > 0`, both routed to an SNS topic (`nebo-endpoint-monitor-alerts`). Failed async invocations retry once and fall back to an SQS DLQ (`nebo-endpoint-monitor-dlq`). The IAM role is scoped to the specific log group, SSM parameter, DLQ, and metric namespace.
 
 ```bash
 terraform init
@@ -23,10 +13,4 @@ aws logs tail /aws/lambda/nebo-endpoint-monitor --since 5m
 terraform destroy
 ```
 
-## Evidence
-
-Captured outputs (account IDs replaced with `123456789012`) are in `evidence/`:
-- `plan.txt`: `terraform plan -no-color`
-- `lambda.txt`: function config, EventBridge rule, inline IAM policy, and `lambda invoke` response
-- `logs.txt`: CloudWatch log events from manual and scheduled runs
-- `metrics.txt`: `EndpointLatencyMs` and `EndpointsChecked` datapoints from `Nebo/ServerlessMonitor`
+Logs, plan output, IAM policy, and CloudWatch metrics from the run are in `evidence/` (account IDs replaced with `123456789012`).
