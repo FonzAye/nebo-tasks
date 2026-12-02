@@ -14,4 +14,4 @@ aws logs tail /aws/lambda/nebo-endpoint-monitor --since 5m
 terraform destroy
 ```
 
-Screenshots in `evidence/` show the Lambda configuration, EventBridge rule (`rate(1 minute)`), least-privilege IAM policy JSON, unit tests, `aws lambda invoke` + SQS DLQ `receive-message`, CloudWatch logs, CloudWatch alarms, and Lambda metrics.
+Terraform runs as `support-agent`; console screenshots are captured under the read-only federated `fonz-devops` session. Screenshots in `evidence/` show the Lambda configuration, EventBridge rule (`rate(1 minute)`) and target, least-privilege IAM policy JSON, unit tests, `aws lambda invoke` + SQS DLQ `receive-message`, CloudWatch logs, CloudWatch alarms, custom `Nebo/ServerlessMonitor` metrics, Lambda metrics, and SSM restore/green check.
