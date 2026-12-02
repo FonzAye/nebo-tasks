@@ -14,4 +14,4 @@ aws logs tail /aws/lambda/nebo-endpoint-monitor --since 5m
 terraform destroy
 ```
 
-Logs, plan output, IAM policy, and CloudWatch metrics from the run are in `evidence/` (account IDs replaced with `123456789012`).
+AWS Console screenshots of the Lambda function, EventBridge trigger, IAM role permissions, CloudWatch logs, and metrics are in `evidence/` (account IDs redacted to `123456789012`).

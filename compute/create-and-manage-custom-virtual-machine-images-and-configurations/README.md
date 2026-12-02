@@ -25,4 +25,4 @@ terraform destroy \
   -var="ssh_public_key_path=$HOME/.ssh/nebo_task1.pub"
 ```
 
-Logs and command outputs from the run are in `evidence/` (public IP and local key path redacted). `v1` was deregistered after `v2` was verified; `v2` is kept for the autoscaling task.
+Screenshots of the custom AMIs and running EC2 instance are in `evidence/` (account IDs redacted to `123456789012`). `v1` and `v2` were deregistered after Task 2 finished.

@@ -28,8 +28,10 @@ terraform destroy \
 
 ## Evidence
 
-Outputs in `evidence/` (captured on the initial single-step run before adding the `>= 85%` step and `off-hours` schedule; IP and SSH public key redacted):
-- `plan.txt`: `terraform plan -no-color`
-- `asg.txt`: free-tier check, ASG config, scaling policies, and scheduled action
-- `scaling-activities.txt`: `describe-scaling-activities` showing `0 -> 1`, `1 -> 2`, and `2 -> 1`
-- `metrics.txt`: CloudWatch alarm states and 1-minute `CPUUtilization` datapoints
+AWS Console screenshots in `evidence/` (account IDs redacted to `123456789012`):
+- `asg-config.png`: ASG overview and Launch Template (`ami-0c88536aa25d1a754`)
+- `asg-policies-schedule.png`: `StepScaling` scale-out and `SimpleScaling` scale-in policies
+- `asg-scheduled-actions.png`: policy thresholds and scheduled actions (`business-hours`, `off-hours`)
+- `asg-scale-out.png`: ASG at desired capacity `2` during scale-out
+- `asg-scale-in.png`: Activity history showing `0 -> 1`, `1 -> 2`, and `2 -> 1`
+- `asg-monitoring.png`: CloudWatch ASG metrics (`GroupDesiredCapacity`, `GroupInServiceInstances`, `GroupTotalInstances`)

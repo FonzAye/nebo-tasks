@@ -1,6 +1,0 @@
-$ ssh ec2-user@<ip> "nginx -v 2>&1 && uname -r && sudo grep -n 'Include' /etc/ssh/sshd_config && sudo sshd -T | grep -Ei 'passwordauthentication|permitrootlogin'"
-nginx version: nginx/1.30.7
-6.12.115-140.213.amzn2023.x86_64
-15:Include /etc/ssh/sshd_config.d/*.conf
-permitrootlogin no
-passwordauthentication no
