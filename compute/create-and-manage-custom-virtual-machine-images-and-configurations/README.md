@@ -25,4 +25,4 @@ terraform destroy \
   -var="ssh_public_key_path=$HOME/.ssh/nebo_task1.pub"
 ```
 
-Screenshots in `evidence/` show the `v1`/`v2` AMIs, `v2` image details (encrypted EBS snapshot, source AMI), running `t3.micro` instance, Packer `v2` build output, and `curl`/`ssh` verification (`v1` and `v2` are deregistered after Task 2 finishes).
+Packer and Terraform run as `support-agent`; console screenshots are captured under the read-only federated `fonz-devops` session. Screenshots in `evidence/` show the `v1`/`v2` AMIs, `v2` image details (encrypted EBS snapshot, source AMI), running `t3.micro` instance and its AMI link, Packer `v2` source/build output, `curl`/`ssh` verification, and final AMI/snapshot cleanup.
