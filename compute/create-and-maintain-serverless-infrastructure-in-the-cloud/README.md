@@ -14,4 +14,4 @@ aws logs tail /aws/lambda/nebo-endpoint-monitor --since 5m
 terraform destroy
 ```
 
-AWS Console screenshots of the Lambda function, EventBridge trigger, IAM role permissions, CloudWatch logs, and metrics are in `evidence/` (account IDs redacted to `123456789012`).
+Screenshots in `evidence/` show the Lambda configuration, EventBridge rule (`rate(1 minute)`), least-privilege IAM policy JSON, unit tests, `aws lambda invoke` + SQS DLQ `receive-message`, CloudWatch logs, CloudWatch alarms, and Lambda metrics.

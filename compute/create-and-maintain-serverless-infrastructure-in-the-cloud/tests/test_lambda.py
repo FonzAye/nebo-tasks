@@ -50,6 +50,20 @@ class TestEndpointMonitor(unittest.TestCase):
         self.assertEqual(res["status"], 0)
         self.assertIn("error", res)
 
+    def test_lambda_handler_and_metrics(self):
+        with (
+            patch.object(lambda_function.ssm, "get_parameter", return_value={
+                "Parameter": {"Value": f'["http://127.0.0.1:{self.port}/ok", "http://127.0.0.1:{self.port}/fail"]'}
+            }),
+            patch.object(lambda_function.cloudwatch, "put_metric_data") as mock_cw,
+        ):
+            out = lambda_function.lambda_handler({}, None)
+            self.assertEqual(out, {"checked": 2, "healthy": 1, "unhealthy": 1})
+            mock_cw.assert_called_once()
+            metric_names = [m["MetricName"] for m in mock_cw.call_args.kwargs["MetricData"]]
+            self.assertIn("EndpointsChecked", metric_names)
+            self.assertIn("EndpointsUnhealthy", metric_names)
+
 
 if __name__ == "__main__":
     unittest.main()
