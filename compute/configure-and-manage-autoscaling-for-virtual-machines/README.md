@@ -18,7 +18,7 @@ terraform apply \
   -var="ssh_public_key_path=$HOME/.ssh/id_ed25519.pub"
 ```
 
-To test scaling, SSH to the running instance and run CPU load (`yes > /dev/null &` for `+1` step at 70-85%, or two workers for `+2` up to `max=3`) for ~3 minutes, then stop it and watch `nginx-asg` scale back down to `1`.
+To test scaling, SSH to the running instance and run CPU load (`yes > /dev/null &` for `+1` step at 70-85%, or two workers for `+2` up to `max=3`), then stop it and watch `nginx-asg` scale back down. `lifecycle { ignore_changes = [desired_capacity, min_size] }` prevents `terraform apply` from resetting dynamic or scheduled capacity after deployment.
 
 ```bash
 terraform destroy \
@@ -28,7 +28,7 @@ terraform destroy \
 
 ## Evidence
 
-Screenshots in `evidence/`:
+Terraform runs as `support-agent`; console screenshots are captured under the read-only federated `fonz-devops` session. During verification, CPU load started at 16:20 (`t2-05`), re-triggered `nginx-asg-high-cpu` at 18:02 after the 18:00 `off-hours` schedule (`1 -> 3`), and scaled in (`3 -> 2`) at 19:29 after stopping load. Screenshots in `evidence/`:
 - `t2-01-asg-details.png`: ASG overview, Launch Template (`ami-080bdc939e492679a`), and subnets
 - `t2-02-launch-template.png`: Launch Template details
 - `t2-03-policies.png`: `StepScaling` scale-out and `SimpleScaling` scale-in policies
@@ -38,4 +38,4 @@ Screenshots in `evidence/`:
 - `t2-07-instances-3.png`: 3 running `t3.micro` instances across `eu-central-1a` and `1b`
 - `t2-08-alarm-low-cpu.png`: CloudWatch `nginx-asg-low-cpu` alarm (`In alarm`) and `CPUUtilization` graph
 - `t2-09-scale-in-activity.png`: Activity history showing `nginx-asg-low-cpu` triggering `3 -> 2`
-- `t2-10-monitoring.png`: CloudWatch ASG capacity metrics (`GroupDesiredCapacity`, `GroupInServiceInstances`, `GroupTotalInstances`)
+- `t2-10-monitoring.png`: CloudWatch ASG capacity metrics (`GroupDesiredCapacity`, `GroupInServiceInstances`, `GroupTotalInstances`; other panels show no data because only those three metrics are enabled)
