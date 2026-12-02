@@ -25,4 +25,4 @@ terraform destroy \
   -var="ssh_public_key_path=$HOME/.ssh/nebo_task1.pub"
 ```
 
-Screenshots of the custom AMIs and running EC2 instance are in `evidence/` (account IDs redacted to `123456789012`). `v1` and `v2` were deregistered after Task 2 finished.
+Screenshots in `evidence/` show the `v1`/`v2` AMIs, `v2` image details (encrypted EBS snapshot, source AMI), running `t3.micro` instance, Packer `v2` build output, and `curl`/`ssh` verification (`v1` and `v2` are deregistered after Task 2 finishes).
