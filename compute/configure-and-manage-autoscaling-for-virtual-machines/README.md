@@ -28,10 +28,14 @@ terraform destroy \
 
 ## Evidence
 
-AWS Console screenshots in `evidence/` (account IDs redacted to `123456789012`):
-- `asg-config.png`: ASG overview and Launch Template (`ami-0c88536aa25d1a754`)
-- `asg-policies-schedule.png`: `StepScaling` scale-out and `SimpleScaling` scale-in policies
-- `asg-scheduled-actions.png`: policy thresholds and scheduled actions (`business-hours`, `off-hours`)
-- `asg-scale-out.png`: ASG at desired capacity `2` during scale-out
-- `asg-scale-in.png`: Activity history showing `0 -> 1`, `1 -> 2`, and `2 -> 1`
-- `asg-monitoring.png`: CloudWatch ASG metrics (`GroupDesiredCapacity`, `GroupInServiceInstances`, `GroupTotalInstances`)
+Screenshots in `evidence/`:
+- `t2-01-asg-details.png`: ASG overview, Launch Template (`ami-080bdc939e492679a`), and subnets
+- `t2-02-launch-template.png`: Launch Template details
+- `t2-03-policies.png`: `StepScaling` scale-out and `SimpleScaling` scale-in policies
+- `t2-04-scheduled-actions.png`: policy thresholds and scheduled actions (`business-hours`, `off-hours`)
+- `t2-05-ssh-load.png`: SSH `top` output showing 100% CPU load (`yes > /dev/null`)
+- `t2-06-scale-out-activity.png`: Activity history showing `nginx-asg-high-cpu` triggering `1 -> 3`
+- `t2-07-instances-3.png`: 3 running `t3.micro` instances across `eu-central-1a` and `1b`
+- `t2-08-alarm-low-cpu.png`: CloudWatch `nginx-asg-low-cpu` alarm (`In alarm`) and `CPUUtilization` graph
+- `t2-09-scale-in-activity.png`: Activity history showing `nginx-asg-low-cpu` triggering `3 -> 2`
+- `t2-10-monitoring.png`: CloudWatch ASG capacity metrics (`GroupDesiredCapacity`, `GroupInServiceInstances`, `GroupTotalInstances`)

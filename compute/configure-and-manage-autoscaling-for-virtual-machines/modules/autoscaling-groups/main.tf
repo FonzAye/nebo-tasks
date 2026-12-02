@@ -50,6 +50,10 @@ resource "aws_autoscaling_group" "this" {
     id      = aws_launch_template.this[each.key].id
     version = "$Latest"
   }
+
+  lifecycle {
+    ignore_changes = [desired_capacity, min_size]
+  }
 }
 
 # Step scaling for fast scale-out on high CPU
