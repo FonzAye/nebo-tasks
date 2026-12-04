@@ -18,18 +18,21 @@ jobs:
     environment: prod
     steps:
       - uses: actions/checkout@v4
-      - name: Verify image manifest
-        env:
-          IMAGE: ghcr.io/fonzaye/menu-api:${{ inputs.version }}
-        run: docker manifest inspect "$IMAGE" >/dev/null
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: eu-central-1
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Verify image manifest in ECR
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/nebo-p2-08-menu-api:${{ inputs.version }}
+        run: docker manifest inspect "$IMAGE" >/dev/null
       - name: Deploy version to prod via SSM
         env:
-          IMAGE: ghcr.io/fonzaye/menu-api:${{ inputs.version }}
+          ECR_REG: ${{ steps.ecr.outputs.registry }}
+          IMAGE: ${{ steps.ecr.outputs.registry }}/nebo-p2-08-menu-api:${{ inputs.version }}
         run: |
           set -euo pipefail
           INSTANCE_ID=$(aws ec2 describe-instances \
@@ -49,7 +52,7 @@ jobs:
           CMD_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
             --document-name "AWS-RunShellScript" \
-            --parameters "commands=[\"docker pull $IMAGE\",\"docker rm -f menu-api || true\",\"docker run -d --name menu-api --restart unless-stopped -p 8000:8000 $IMAGE\"]" \
+            --parameters "commands=[\"aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin $ECR_REG\",\"docker pull $IMAGE\",\"docker rm -f menu-api || true\",\"docker run -d --name menu-api --restart unless-stopped -p 8000:8000 $IMAGE\"]" \
             --query "Command.CommandId" --output text)
           aws ssm wait command-executed --command-id "$CMD_ID" --instance-id "$INSTANCE_ID"
           curl -fsS --retry 6 --retry-delay 5 --retry-all-errors "http://${PUBLIC_IP}:8000/"
