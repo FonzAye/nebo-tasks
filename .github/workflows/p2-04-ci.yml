@@ -126,3 +126,29 @@ jobs:
           DIGEST: ${{ needs.build.outputs.digest }}
           VERSION: ${{ steps.semantic.outputs.new_release_version }}
         run: docker buildx imagetools create -t "ghcr.io/fonzaye/menu-api:${VERSION}" "ghcr.io/fonzaye/menu-api@${DIGEST}"
+
+  notify_pr_fail:
+    needs: [test, build]
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/notify
+        with:
+          stage: pr-ci
+          status: failed
+          resend_api_key: ${{ secrets.RESEND_API_KEY }}
+          notify_to: ${{ secrets.NOTIFY_TO }}
+
+  notify_dev:
+    needs: [test, build, deploy_dev]
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/notify
+        with:
+          stage: dev-deploy
+          status: ${{ needs.deploy_dev.result == 'success' && 'ok' || 'failed' }}
+          resend_api_key: ${{ secrets.RESEND_API_KEY }}
+          notify_to: ${{ secrets.NOTIFY_TO }}
