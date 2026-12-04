@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: prod
     steps:
+      - uses: actions/checkout@v4
       - name: Verify image manifest
         env:
           IMAGE: ghcr.io/fonzaye/menu-api:${{ inputs.version }}
@@ -54,3 +55,10 @@ jobs:
           curl -fsS --retry 6 --retry-delay 5 --retry-all-errors "http://${PUBLIC_IP}:8000/"
           echo ""
           curl -fsS --retry 3 --retry-delay 2 "http://${PUBLIC_IP}:8000/menu"
+      - if: always()
+        uses: ./.github/actions/notify
+        with:
+          stage: prod-deploy
+          status: ${{ job.status == 'success' && 'ok' || 'failed' }}
+          resend_api_key: ${{ secrets.RESEND_API_KEY }}
+          notify_to: ${{ secrets.NOTIFY_TO }}

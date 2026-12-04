@@ -1,5 +1,7 @@
 # nebo-tasks
 
+[![ci](https://github.com/FonzAye/nebo-tasks/actions/workflows/p2-04-ci.yml/badge.svg?branch=main)](https://github.com/FonzAye/nebo-tasks/actions/workflows/p2-04-ci.yml)
+
 DevOps practice tasks covering AWS infrastructure, CI/CD, containers, observability, and automation.
 
 ## Tasks
