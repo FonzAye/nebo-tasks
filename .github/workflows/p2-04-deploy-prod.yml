@@ -1,0 +1,56 @@
+name: deploy-prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Image tag (sha-<short> or X.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy_prod:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - name: Verify image manifest
+        env:
+          IMAGE: ghcr.io/fonzaye/menu-api:${{ inputs.version }}
+        run: docker manifest inspect "$IMAGE" >/dev/null
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-central-1
+      - name: Deploy version to prod via SSM
+        env:
+          IMAGE: ghcr.io/fonzaye/menu-api:${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          INSTANCE_ID=$(aws ec2 describe-instances \
+            --filters "Name=tag:Name,Values=nebo-p2-04-prod" "Name=instance-state-name,Values=running" \
+            --query "Reservations[0].Instances[0].InstanceId" --output text)
+          PUBLIC_IP=$(aws ec2 describe-instances \
+            --instance-ids "$INSTANCE_ID" \
+            --query "Reservations[0].Instances[0].PublicIpAddress" --output text)
+          for _ in $(seq 1 12); do
+            STATUS=$(aws ssm describe-instance-information \
+              --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
+              --query "InstanceInformationList[0].PingStatus" --output text)
+            [ "$STATUS" = "Online" ] && break
+            sleep 10
+          done
+          [ "$STATUS" = "Online" ] || { echo "SSM offline: $STATUS"; exit 1; }
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "AWS-RunShellScript" \
+            --parameters "commands=[\"docker pull $IMAGE\",\"docker rm -f menu-api || true\",\"docker run -d --name menu-api --restart unless-stopped -p 8000:8000 $IMAGE\"]" \
+            --query "Command.CommandId" --output text)
+          aws ssm wait command-executed --command-id "$CMD_ID" --instance-id "$INSTANCE_ID"
+          curl -fsS --retry 6 --retry-delay 5 --retry-all-errors "http://${PUBLIC_IP}:8000/"
+          echo ""
+          curl -fsS --retry 3 --retry-delay 2 "http://${PUBLIC_IP}:8000/menu"
