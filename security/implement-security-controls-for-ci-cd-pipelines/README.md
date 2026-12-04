@@ -9,7 +9,7 @@ Replaces static AWS CI keys with environment-separated GitHub OIDC roles (`nebo-
   - `nebo-p2-09-github-oidc-prod` (`StringEquals` on `repo:FonzAye@50902884/nebo-tasks@1478063647:environment:prod`): ECR pull-only, `ssm:SendCommand` only on `i-049010ea4dcb93a6d` (Prod), and `secretsmanager:GetSecretValue`.
 - Secret management: `oidc.tf` provisions only the `aws_secretsmanager_secret` container; the secret value is set out-of-band via `aws secretsmanager put-secret-value` so plaintext never enters Terraform state. `notify_pr_fail` keeps GitHub secret `RESEND_API_KEY` so PRs never request an AWS token; rotating the key updates both stores.
 - Static IAM user `nebo-p2-04-ci-deploy` is deleted from Task 4's `main.tf` and `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` are removed from GitHub Secrets.
-- Trivy (`aquasecurity/trivy-action@v0.36.0`) fails the `trivy` job on unfixed-filtered `CRITICAL` CVEs (`exit-code: "1"`). Baseline scan of `python:3.8-slim` fails with 9 `CRITICAL` findings, while Task 4's `python:3.11-slim` image passes.
+- Trivy (`aquasecurity/trivy-action@v0.36.0`) fails the `trivy` job on unfixed-filtered `CRITICAL` CVEs (`exit-code: "1"`). Baseline scan of `python:3.8-slim` fails with 9 `CRITICAL` findings, while Task 4's `python:3.11-slim` image passes. Third-party actions are pinned to release tags per repo conventions.
 
 ## Outcome Artifacts checklist
 
