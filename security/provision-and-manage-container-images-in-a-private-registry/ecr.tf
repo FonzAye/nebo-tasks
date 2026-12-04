@@ -103,34 +103,3 @@ resource "aws_iam_role_policy" "ec2_ecr_pull" {
     ]
   })
 }
-
-resource "aws_iam_user_policy" "ci_ecr_push" {
-  name = "nebo-p2-08-ci-ecr-push"
-  user = "nebo-p2-04-ci-deploy"
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect   = "Allow"
-        Action   = ["ecr:GetAuthorizationToken"]
-        Resource = "*"
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "ecr:BatchCheckLayerAvailability",
-          "ecr:GetDownloadUrlForLayer",
-          "ecr:BatchGetImage",
-          "ecr:InitiateLayerUpload",
-          "ecr:UploadLayerPart",
-          "ecr:CompleteLayerUpload",
-          "ecr:PutImage",
-          "ecr:DescribeImages",
-          "ecr:DescribeRepositories"
-        ]
-        Resource = aws_ecr_repository.menu_api.arn
-      }
-    ]
-  })
-}
