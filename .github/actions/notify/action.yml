@@ -4,21 +4,18 @@ description: Send CI/CD status email via Resend API
 inputs:
   stage:
     required: true
-    type: string
   status:
     required: true
-    type: string
   resend_api_key:
     required: true
-    type: string
   notify_to:
     required: true
-    type: string
 
 runs:
   using: composite
   steps:
     - name: Send Resend notification
+      continue-on-error: true
       shell: bash
       env:
         RESEND_API_KEY: ${{ inputs.resend_api_key }}
@@ -33,7 +30,7 @@ runs:
           "$GITHUB_REPOSITORY" "$STAGE" "$STATUS" "$GITHUB_REF_NAME" "$GITHUB_SHA" \
           "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
         PAYLOAD=$(SUBJECT="$SUBJECT" TEXT="$TEXT" python3 -c 'import json, os; print(json.dumps({"from": "onboarding@resend.dev", "to": [os.environ["NOTIFY_TO"]], "subject": os.environ["SUBJECT"], "text": os.environ["TEXT"]}))')
-        curl -fsS -X POST https://api.resend.com/emails \
+        curl -fsS --max-time 15 -X POST https://api.resend.com/emails \
           -H "Authorization: Bearer ${RESEND_API_KEY}" \
           -H "Content-Type: application/json" \
           -d "$PAYLOAD"

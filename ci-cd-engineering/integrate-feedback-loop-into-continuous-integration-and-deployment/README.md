@@ -2,12 +2,11 @@
 
 Adds a GitHub Actions status badge to the root [README](../../README.md) and email notifications via [notify](../../.github/actions/notify/action.yml) using the Resend API.
 
-## Notification policy
+## Badge and notification policy
 
-- PR CI: sends only on failure (`notify_pr_fail` in [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml)) to avoid noise on green PRs.
-- Dev deploy: sends on every `main` deploy (`notify_dev` success or failure).
-- Prod deploy: sends on every `workflow_dispatch` prod run ([p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml)).
-- Secrets: `RESEND_API_KEY` and `NOTIFY_TO` live in GitHub Actions Secrets (names shown via `gh secret list`; values never committed or logged).
+- **Badge interpretation**: reflects [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml) on `branch=main` (CI + Dev deploy workflow status). Green means the latest `main` run passed, red means it failed, and grey means no run or in progress. `evidence/badge-failing.png` was captured against `?branch=p2-06` during PR #7's failing test run.
+- **Channel and frequency**: plain-text emails sent via Resend (`onboarding@resend.dev`). PR CI notifies only on failure (`notify_pr_fail`); Dev deploys (`notify_dev`) and Prod deploys ([p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml)) notify on both success and failure. Success notification evidence (`evidence/cd-success-notify.png`) is shown for `deploy_dev` because green PRs do not send mail.
+- **Subscribe and manage**: update `NOTIFY_TO` or rotate `RESEND_API_KEY` with `gh secret set <NAME>`. Because `onboarding@resend.dev` is Resend's sandbox sender, it delivers only to the Resend account owner's verified email; adding external subscribers requires verifying a domain in Resend and updating `from` in `action.yml`.
 
 ## Outcome Artifacts checklist
 
