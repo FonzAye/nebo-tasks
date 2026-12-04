@@ -7,6 +7,20 @@ from app.models import Menu
 def home():
 	return jsonify({ "status": "ok" })
 
+@app.route('/health')
+def health():
+    count = Menu.query.count()
+    return jsonify({ "status": "ok", "menu_items": count }), 200
+
+@app.route('/menu/<int:item_id>')
+def menu_item(item_id):
+    if item_id <= 0:
+        return jsonify({ "error": "Invalid item id." }), 400
+    item = db.session.get(Menu, item_id)
+    if not item:
+        return jsonify({ "error": "Item not found." }), 404
+    return jsonify({ "id": item.id, "name": item.name }), 200
+
 @app.route('/menu')
 def menu():
     today = Menu.query.first()
