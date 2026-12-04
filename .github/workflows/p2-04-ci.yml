@@ -217,7 +217,7 @@ jobs:
 
   notify_pr_fail:
     needs: [test, sonar, trivy, build]
-    if: failure() && github.event_name == 'pull_request'
+    if: always() && failure() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
