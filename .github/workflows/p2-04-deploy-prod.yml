@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Image tag (sha-<short> or X.Y.Z)
+        description: Semver tag (e.g. 1.0.0) or sha-<short>
         required: true
         type: string
 
