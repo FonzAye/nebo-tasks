@@ -1,12 +1,15 @@
 # Task 9: CI/CD pipeline security controls
 
-Replaces static AWS CI keys with GitHub OIDC (`nebo-p2-09-github-oidc`), stores `RESEND_API_KEY` in AWS Secrets Manager for Dev/Prod notifications, and adds a blocking Trivy `CRITICAL` image scan to [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml).
+Replaces static AWS CI keys with environment-separated GitHub OIDC roles (`nebo-p2-09-github-oidc-dev` and `nebo-p2-09-github-oidc-prod`), stores `RESEND_API_KEY` in AWS Secrets Manager for Dev/Prod notifications, and adds a blocking Trivy `CRITICAL` image scan to [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml).
 
 ## Security controls
 
-- `oidc.tf`, `variables.tf`, `outputs.tf`: GitHub OIDC provider and `nebo-p2-09-github-oidc` role whose trust policy is scoped to `repo:FonzAye/nebo-tasks:ref:refs/heads/main`, `refs/tags/v*`, and `environment:prod`. Role permissions are scoped to `nebo-p2-08-menu-api` ECR, `ssm:SendCommand` on `i-0c92dd6c6b4ef831c`/`i-049010ea4dcb93a6d` (`AWS-RunShellScript`), and `secretsmanager:GetSecretValue` on `nebo-p2-09-resend-api-key`.
-- Static IAM user `nebo-p2-04-ci-deploy` is deleted from Task 4's `main.tf` and `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` are removed from GitHub Secrets (`notify_pr_fail` keeps GitHub secret `RESEND_API_KEY` so PRs never request an AWS token).
-- Trivy (`aquasecurity/trivy-action@v0.36.0`) fails the `trivy` job on unfixed-filtered `CRITICAL` CVEs (`exit-code: "1"`). Baseline scan of the fork's original `ubuntu:18.04` Dockerfile fails with `CRITICAL` findings, while Task 4's `python:3.11-slim` image passes.
+- `oidc.tf`, `variables.tf`, `outputs.tf`: GitHub OIDC provider plus two separate IAM roles:
+  - `nebo-p2-09-github-oidc-dev` (`StringEquals` on `repo:FonzAye@50902884/nebo-tasks@1478063647:ref:refs/heads/main`): ECR push/pull on `nebo-p2-08-menu-api`, `ssm:SendCommand` only on `i-0c92dd6c6b4ef831c` (Dev), and `secretsmanager:GetSecretValue` on `nebo-p2-09-resend-api-key`.
+  - `nebo-p2-09-github-oidc-prod` (`StringEquals` on `repo:FonzAye@50902884/nebo-tasks@1478063647:environment:prod`): ECR pull-only, `ssm:SendCommand` only on `i-049010ea4dcb93a6d` (Prod), and `secretsmanager:GetSecretValue`.
+- Secret management: `oidc.tf` provisions only the `aws_secretsmanager_secret` container; the secret value is set out-of-band via `aws secretsmanager put-secret-value` so plaintext never enters Terraform state. `notify_pr_fail` keeps GitHub secret `RESEND_API_KEY` so PRs never request an AWS token; rotating the key updates both stores.
+- Static IAM user `nebo-p2-04-ci-deploy` is deleted from Task 4's `main.tf` and `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` are removed from GitHub Secrets.
+- Trivy (`aquasecurity/trivy-action@v0.36.0`) fails the `trivy` job on unfixed-filtered `CRITICAL` CVEs (`exit-code: "1"`). Baseline scan of `python:3.8-slim` fails with 9 `CRITICAL` findings, while Task 4's `python:3.11-slim` image passes.
 
 ## Outcome Artifacts checklist
 
