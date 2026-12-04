@@ -21,11 +21,14 @@ class BasicTests(unittest.TestCase):
             os.environ.get('TEST_DATABASE_URL') or \
             'sqlite:///' + TEST_DB
         self.app = app.test_client()
+        self.ctx = app.app_context()
+        self.ctx.push()
         db.drop_all()
         db.create_all()
 
     def tearDown(self):
-        pass
+        db.session.remove()
+        self.ctx.pop()
 
     def test_home(self):
         response = self.app.get('/', follow_redirects=True)

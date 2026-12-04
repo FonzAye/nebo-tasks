@@ -1,121 +1,15 @@
-# CD/CI Tutorial Sample Application ⚙
+# menu-api
 
-**NOTE:** This code was written for an
-[article](https://medium.com/rockedscience/docker-ci-cd-pipeline-with-github-actions-6d4cd1731030)
-in the **RockedScience** publication on Medium.
+Vendored from [`edonosotti/ci-cd-tutorial-sample-app`](https://github.com/edonosotti/ci-cd-tutorial-sample-app) at commit `550f5f19a8492bdf0adac653c7cce2dc5d74428d` (forked at [`FonzAye/ci-cd-tutorial-sample-app`](https://github.com/FonzAye/ci-cd-tutorial-sample-app)).
 
-## Description
+The 2020 upstream dependencies (`Flask==1.1.2`, `ubuntu:18.04`) no longer resolve on modern Python, so dependencies are pinned to Flask 3.1 on `python:3.11-slim`, `seed.py` and `tests/test_routes.py` push an explicit `app_context()`, and container startup runs `flask db upgrade && python seed.py` before `gunicorn`.
 
-This sample Python REST API application was written for a tutorial on implementing Continuous Integration and Delivery pipelines.
+## Run and test
 
-It demonstrates how to:
-
- * Write a basic REST API using the [Flask](http://flask.pocoo.org) microframework
- * Basic database operations and migrations using the Flask wrappers around [Alembic](https://bitbucket.org/zzzeek/alembic) and [SQLAlchemy](https://www.sqlalchemy.org)
- * Write automated unit tests with [unittest](https://docs.python.org/2/library/unittest.html)
-
-Also:
-
- * How to use [GitHub Actions](https://github.com/features/actions)
-
-## Requirements
-
- * `Python 3.8`
- * `Pip`
- * `virtualenv`, or `conda`, or `miniconda`
-
-The `psycopg2` package does require `libpq-dev` and `gcc`.
-To install them (with `apt`), run:
-
-```sh
-$ sudo apt-get install libpq-dev gcc
+```bash
+docker build -t menu-api:local apps/menu-api
+docker run --rm -d --name menu-api-test -p 8000:8000 menu-api:local
+curl -s http://localhost:8000/
+curl -s http://localhost:8000/menu
+docker stop menu-api-test
 ```
-
-## Installation
-
-With `virtualenv`:
-
-```sh
-$ python -m venv venv
-$ source venv/bin/activate
-$ pip install -r requirements.txt
-```
-
-With `conda` or `miniconda`:
-
-```sh
-$ conda env create -n ci-cd-tutorial-sample-app python=3.8
-$ source activate ci-cd-tutorial-sample-app
-$ pip install -r requirements.txt
-```
-
-Optional: set the `DATABASE_URL` environment variable to a valid SQLAlchemy connection string. Otherwise, a local SQLite database will be created.
-
-Initalize and seed the database:
-
-```sh
-$ flask db upgrade
-$ python seed.py
-```
-
-## Running tests
-
-Run:
-
-```sh
-$ python -m unittest discover
-```
-
-## Running the application
-
-### Running locally
-
-Run the application using the built-in Flask server:
-
-```sh
-$ flask run
-```
-
-### Running on a production server
-
-Run the application using `gunicorn`:
-
-```sh
-$ pip install -r requirements-server.txt
-$ gunicorn app:app
-```
-
-To set the listening address and port, run:
-
-```
-$ gunicorn app:app -b 0.0.0.0:8000
-```
-
-## Running on Docker
-
-Run:
-
-```
-$ docker build -t ci-cd-tutorial-sample-app:latest .
-$ docker run -d -p 8000:8000 ci-cd-tutorial-sample-app:latest
-```
-
-## Deploying to Heroku
-
-Run:
-
-```sh
-$ heroku create
-$ git push heroku master
-$ heroku run flask db upgrade
-$ heroku run python seed.py
-$ heroku open
-```
-
-or use the automated deploy feature:
-
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy)
-
-For more information about using Python on Heroku, see these Dev Center articles:
-
- - [Python on Heroku](https://devcenter.heroku.com/categories/python)
