@@ -53,5 +53,28 @@ class BasicTests(unittest.TestCase):
         self.assertTrue('today_special' in body)
         self.assertEqual(body['today_special'], test_name)
 
+    def test_health(self):
+        response = self.app.get('/health', follow_redirects=True)
+        self.assertEqual(response.status_code, 200)
+        body = json.loads(response.data)
+        self.assertEqual(body['status'], 'ok')
+        self.assertEqual(body['menu_items'], 0)
+
+    def test_menu_item_lookup_and_search(self):
+        item = Menu(name="Baked potatoes")
+        db.session.add(item)
+        db.session.commit()
+        self.assertEqual(self.app.get('/menu/0').status_code, 400)
+        self.assertEqual(self.app.get('/menu/999').status_code, 404)
+        res = self.app.get(f'/menu/{item.id}')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(json.loads(res.data)['name'], 'Baked potatoes')
+        self.assertEqual(self.app.get('/menu/search').status_code, 400)
+        self.assertEqual(self.app.get('/menu/search?q=' + 'x' * 65).status_code, 400)
+        self.assertEqual(self.app.get('/menu/search?q=missing').status_code, 404)
+        sres = self.app.get('/menu/search?q=potato')
+        self.assertEqual(sres.status_code, 200)
+        self.assertEqual(json.loads(sres.data)['count'], 1)
+
 if __name__ == "__main__":
     unittest.main()
