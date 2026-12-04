@@ -1,5 +1,9 @@
-output "oidc_role_arn" {
-  value = aws_iam_role.ci_deploy.arn
+output "oidc_dev_role_arn" {
+  value = aws_iam_role.ci_dev.arn
+}
+
+output "oidc_prod_role_arn" {
+  value = aws_iam_role.ci_prod.arn
 }
 
 output "secret_arn" {
