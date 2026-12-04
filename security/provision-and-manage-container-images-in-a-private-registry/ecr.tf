@@ -46,23 +46,12 @@ resource "aws_ecr_lifecycle_policy" "menu_api" {
     rules = [
       {
         rulePriority = 1
-        description  = "Expire untagged images after 7 days"
+        description  = "Keep last 50 tagged images (preserves untagged child manifests)"
         selection = {
-          tagStatus   = "untagged"
-          countType   = "sinceImagePushed"
-          countUnit   = "days"
-          countNumber = 7
-        }
-        action = { type = "expire" }
-      },
-      {
-        rulePriority = 2
-        description  = "Keep last 10 tagged images"
-        selection = {
-          tagStatus     = "tagged"
-          tagPrefixList = ["1.", "sha-"]
-          countType     = "imageCountMoreThan"
-          countNumber   = 10
+          tagStatus      = "tagged"
+          tagPatternList = ["*"]
+          countType      = "imageCountMoreThan"
+          countNumber    = 50
         }
         action = { type = "expire" }
       }

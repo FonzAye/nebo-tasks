@@ -4,10 +4,10 @@ Provisions a private AWS ECR repository (`nebo-p2-08-menu-api`) with immutable t
 
 ## Configuration
 
-- `ecr.tf`, `variables.tf`, `outputs.tf`: private ECR repo (`IMMUTABLE`, `scan_on_push = true`), 7-day untagged / 10-image lifecycle policy, pull-only policy for `nebo-p2-04-ec2-role`, and push policy for CI.
-- [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml) mirrors the built GHCR digest into ECR via `docker buildx imagetools create` so GHCR and ECR share identical digests; [p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml) deploys Prod from ECR.
-- [dependabot.yml](../../.github/dependabot.yml) schedules weekly pip and GitHub Actions updates; CodeQL default setup, secret scanning, push protection, and `main` branch protection (`test`, `sonar`, CodeQL, `enforce_admins: true`, 0 approvals for solo maintainer) protect the repository.
-- Vulnerability response: scan-on-push and Dependabot findings are triaged in PRs; Critical/High findings block promotion until patched or mitigated.
+- `ecr.tf`, `variables.tf`, `outputs.tf`: private ECR repo (`IMMUTABLE`, `scan_on_push = true`), 50-image retention lifecycle rule (`tagStatus = "tagged"`, `tagPatternList = ["*"]`, keeping the last 50 tagged images while preserving untagged child manifests), pull-only policy for `nebo-p2-04-ec2-role`, and push policy for Task 4's `nebo-p2-04-ci-deploy` (retired in Task 9 OIDC migration, `Expires=2026-12-20`).
+- [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml) idempotently mirrors the GHCR digest to ECR via `docker buildx imagetools create` (failing on digest conflict); [p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml) deploys Prod from ECR.
+- [dependabot.yml](../../.github/dependabot.yml) covers `pip`, `docker`, `terraform`, and `github-actions` weekly with vulnerability alerts and automated security fixes enabled; CodeQL default setup, secret scanning, push protection, and `main` branch protection (`test`, `sonar`, `enforce_admins: true`, 0 approvals for solo maintainer) protect the repository.
+- Vulnerability response: ECR `scan_on_push` records baseline OS CVEs on `python:3.11-slim` (`13 HIGH, 6 MEDIUM, 1 LOW, 1 UNDEFINED` on child manifest `sha256:40b500df...` behind `1.4.0`); Critical/High pipeline gating is enforced in Task 9 via Trivy.
 
 ## Outcome Artifacts checklist
 
@@ -15,7 +15,7 @@ Provisions a private AWS ECR repository (`nebo-p2-08-menu-api`) with immutable t
 - RBAC role assignments: [evidence/rbac-roles.png](evidence/rbac-roles.png)
 - Branch protection rules: [evidence/branch-protection.png](evidence/branch-protection.png)
 - Screenshots of security scanning results: [evidence/codeql-dependabot.png](evidence/codeql-dependabot.png), [evidence/secret-push-protection.png](evidence/secret-push-protection.png)
-- Dependency update PRs or evidence: [dependabot.yml](../../.github/dependabot.yml), [evidence/ecr-config.png](evidence/ecr-config.png)
+- Dependency update PRs or evidence: [dependabot.yml](../../.github/dependabot.yml), [evidence/dependabot-evidence.png](evidence/dependabot-evidence.png)
 - `.gitignore` file configured: [../../.gitignore](../../.gitignore)
 - Container registry access policies: [ecr.tf](ecr.tf), [evidence/rbac-roles.png](evidence/rbac-roles.png)
 - Container image scan results: [evidence/ecr-scan-results.png](evidence/ecr-scan-results.png)

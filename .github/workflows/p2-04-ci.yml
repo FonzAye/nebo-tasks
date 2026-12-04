@@ -102,8 +102,17 @@ jobs:
           DIGEST: ${{ steps.push.outputs.digest }}
           ECR_REG: ${{ steps.ecr.outputs.registry }}
         run: |
-          SHORT_SHA="${GITHUB_SHA::7}"
-          docker buildx imagetools create -t "${ECR_REG}/nebo-p2-08-menu-api:sha-${SHORT_SHA}" "ghcr.io/fonzaye/menu-api@${DIGEST}"
+          TAG="sha-${GITHUB_SHA::7}"
+          EXISTING=$(aws ecr describe-images --repository-name nebo-p2-08-menu-api \
+            --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text 2>/dev/null || true)
+          if [ "$EXISTING" = "$DIGEST" ]; then
+            echo "Already mirrored $TAG ($DIGEST)"
+          elif [ -n "$EXISTING" ]; then
+            echo "Immutable tag conflict on $TAG: $EXISTING != $DIGEST" >&2
+            exit 1
+          else
+            docker buildx imagetools create -t "${ECR_REG}/nebo-p2-08-menu-api:${TAG}" "ghcr.io/fonzaye/menu-api@${DIGEST}"
+          fi
 
   deploy_dev:
     needs: build
