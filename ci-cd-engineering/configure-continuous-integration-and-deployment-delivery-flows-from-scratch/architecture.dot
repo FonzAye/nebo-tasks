@@ -1,0 +1,22 @@
+digraph pipeline {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  pr [label="PR to main\n(apps/menu-api)"];
+  ci_pr [label="p2-04-ci.yml\ntest + build"];
+  main_push [label="Merge to main"];
+  ghcr [label="GHCR\nghcr.io/fonzaye/menu-api"];
+  dev [label="nebo-p2-04-dev\nEC2 t3.micro (SSM)"];
+  prod_wf [label="p2-04-deploy-prod.yml\nworkflow_dispatch(version)"];
+  gate [label="environment: prod\nmanual approval"];
+  prod [label="nebo-p2-04-prod\nEC2 t3.micro (SSM)"];
+
+  pr -> ci_pr [label="validate"];
+  ci_pr -> main_push [label="test passes"];
+  main_push -> ghcr [label="push digest"];
+  ghcr -> dev [label="auto deploy"];
+  prod_wf -> gate [label="promote tag"];
+  gate -> prod [label="approved"];
+  ghcr -> prod [style=dashed, label="pull tag"];
+}
