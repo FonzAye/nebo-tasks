@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   packages: read
+  id-token: write
 
 jobs:
   deploy_prod:
@@ -20,8 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
           aws-region: eu-central-1
       - id: ecr
         uses: aws-actions/amazon-ecr-login@v2
@@ -58,10 +58,16 @@ jobs:
           curl -fsS --retry 6 --retry-delay 5 --retry-all-errors "http://${PUBLIC_IP}:8000/"
           echo ""
           curl -fsS --retry 3 --retry-delay 2 "http://${PUBLIC_IP}:8000/menu"
+      - id: sm
+        if: always()
+        run: |
+          KEY=$(aws secretsmanager get-secret-value --secret-id nebo-p2-09-resend-api-key --query SecretString --output text)
+          echo "::add-mask::${KEY}"
+          echo "resend_key=${KEY}" >> "$GITHUB_OUTPUT"
       - if: always()
         uses: ./.github/actions/notify
         with:
           stage: prod-deploy
           status: ${{ job.status == 'success' && 'ok' || 'failed' }}
-          resend_api_key: ${{ secrets.RESEND_API_KEY }}
+          resend_api_key: ${{ steps.sm.outputs.resend_key }}
           notify_to: ${{ secrets.NOTIFY_TO }}

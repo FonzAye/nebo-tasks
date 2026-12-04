@@ -54,12 +54,28 @@ jobs:
           args: >
             -Dsonar.qualitygate.wait=true
 
+  trivy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build local image for Trivy scan
+        working-directory: .
+        run: docker build -t "menu-api:trivy-${{ github.sha }}" apps/menu-api
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: menu-api:trivy-${{ github.sha }}
+          severity: CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+
   build:
-    needs: [test, sonar]
+    needs: [test, sonar, trivy]
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
+      id-token: write
     outputs:
       digest: ${{ steps.push.outputs.digest }}
     steps:
@@ -90,8 +106,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
           aws-region: eu-central-1
       - id: ecr
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -118,11 +133,13 @@ jobs:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
           aws-region: eu-central-1
       - name: Deploy digest to dev via SSM
         working-directory: .
@@ -163,6 +180,7 @@ jobs:
       packages: write
       issues: write
       pull-requests: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -182,8 +200,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         if: steps.semantic.outputs.new_release_published == 'true'
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
           aws-region: eu-central-1
       - id: ecr
         if: steps.semantic.outputs.new_release_published == 'true'
@@ -215,11 +232,24 @@ jobs:
     needs: [test, build, deploy_dev]
     if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
+          aws-region: eu-central-1
+      - id: sm
+        working-directory: .
+        run: |
+          KEY=$(aws secretsmanager get-secret-value --secret-id nebo-p2-09-resend-api-key --query SecretString --output text)
+          echo "::add-mask::${KEY}"
+          echo "resend_key=${KEY}" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/notify
         with:
           stage: dev-deploy
           status: ${{ needs.deploy_dev.result == 'success' && 'ok' || 'failed' }}
-          resend_api_key: ${{ secrets.RESEND_API_KEY }}
+          resend_api_key: ${{ steps.sm.outputs.resend_key }}
           notify_to: ${{ secrets.NOTIFY_TO }}
