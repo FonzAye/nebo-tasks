@@ -69,6 +69,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: eu-central-1
       - name: Deploy digest to dev via SSM
+        working-directory: .
         env:
           IMAGE: ghcr.io/fonzaye/menu-api@${{ needs.build.outputs.digest }}
         run: |
