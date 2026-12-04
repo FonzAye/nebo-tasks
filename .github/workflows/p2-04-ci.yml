@@ -62,7 +62,7 @@ jobs:
       - name: Build local image for Trivy scan
         working-directory: .
         run: docker build -t "menu-api:trivy-${{ github.sha }}" apps/menu-api
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: menu-api:trivy-${{ github.sha }}
           severity: CRITICAL
