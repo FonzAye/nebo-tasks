@@ -25,6 +25,17 @@ provider "aws" {
 
 data "aws_caller_identity" "current" {}
 
+data "aws_instances" "dev" {
+  instance_tags        = { Name = "nebo-p2-04-dev" }
+  instance_state_names = ["pending", "running", "stopping", "stopped"]
+}
+
+data "aws_instances" "prod" {
+  instance_tags        = { Name = "nebo-p2-04-prod" }
+  instance_state_names = ["pending", "running", "stopping", "stopped"]
+}
+
+# Legacy GitHub OIDC thumbprint; sub claims pin numeric owner/repo IDs against rename/transfer
 resource "aws_iam_openid_connect_provider" "github" {
   url             = "https://token.actions.githubusercontent.com"
   client_id_list  = ["sts.amazonaws.com"]
@@ -34,7 +45,7 @@ resource "aws_iam_openid_connect_provider" "github" {
 # Secret container only; value populated out-of-band via AWS CLI so plaintext never lands in TF state
 resource "aws_secretsmanager_secret" "resend" {
   name                    = "nebo-p2-09-resend-api-key"
-  recovery_window_in_days = 7
+  recovery_window_in_days = 0
 }
 
 resource "aws_iam_role" "ci_dev" {
@@ -86,7 +97,7 @@ resource "aws_iam_role_policy" "ci_dev" {
         Effect = "Allow"
         Action = ["ssm:SendCommand"]
         Resource = [
-          "arn:aws:ec2:${var.aws_region}:${data.aws_caller_identity.current.account_id}:instance/${var.dev_instance_id}",
+          "arn:aws:ec2:${var.aws_region}:${data.aws_caller_identity.current.account_id}:instance/${data.aws_instances.dev.ids[0]}",
           "arn:aws:ssm:${var.aws_region}::document/AWS-RunShellScript"
         ]
       },
@@ -153,7 +164,7 @@ resource "aws_iam_role_policy" "ci_prod" {
         Effect = "Allow"
         Action = ["ssm:SendCommand"]
         Resource = [
-          "arn:aws:ec2:${var.aws_region}:${data.aws_caller_identity.current.account_id}:instance/${var.prod_instance_id}",
+          "arn:aws:ec2:${var.aws_region}:${data.aws_caller_identity.current.account_id}:instance/${data.aws_instances.prod.ids[0]}",
           "arn:aws:ssm:${var.aws_region}::document/AWS-RunShellScript"
         ]
       },

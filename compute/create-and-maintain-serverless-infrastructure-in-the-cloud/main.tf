@@ -20,7 +20,7 @@ provider "aws" {
 data "archive_file" "lambda_zip" {
   type        = "zip"
   source_file = "${path.module}/python/lambda_function.py"
-  output_path = "${path.module}/.terraform/lambda_function.zip"
+  output_path = "${path.module}/build/lambda_function.zip"
 }
 
 resource "aws_ssm_parameter" "endpoints" {

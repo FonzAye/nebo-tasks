@@ -60,6 +60,7 @@ jobs:
           curl -fsS --retry 3 --retry-delay 2 "http://${PUBLIC_IP}:8000/menu"
       - id: sm
         if: always()
+        continue-on-error: true
         run: |
           KEY=$(aws secretsmanager get-secret-value --secret-id nebo-p2-09-resend-api-key --query SecretString --output text)
           echo "::add-mask::${KEY}"
