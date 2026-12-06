@@ -31,8 +31,13 @@ variable "source_ami_owner" {
   default = "137112412989"
 }
 
+variable "region" {
+  type    = string
+  default = "eu-central-1"
+}
+
 source "amazon-ebs" "nginx" {
-  region                                    = "eu-central-1"
+  region                                    = var.region
   instance_type                             = var.instance_type
   ami_name                                  = "packer-nginx-${var.app_version}-{{timestamp}}"
   ssh_username                              = "ec2-user"

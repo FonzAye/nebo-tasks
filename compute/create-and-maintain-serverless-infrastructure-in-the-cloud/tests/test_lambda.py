@@ -64,6 +64,17 @@ class TestEndpointMonitor(unittest.TestCase):
             self.assertIn("EndpointsChecked", metric_names)
             self.assertIn("EndpointsUnhealthy", metric_names)
 
+    def test_publish_metrics_chunks_over_20(self):
+        results = [
+            {"url": f"https://example.com/{i}", "healthy": True, "latency_ms": 10.0}
+            for i in range(11)
+        ]
+        with patch.object(lambda_function.cloudwatch, "put_metric_data") as mock_cw:
+            lambda_function.publish_metrics(results)
+            self.assertEqual(mock_cw.call_count, 2)
+            sizes = [len(c.kwargs["MetricData"]) for c in mock_cw.call_args_list]
+            self.assertEqual(sizes, [20, 4])
+
 
 if __name__ == "__main__":
     unittest.main()

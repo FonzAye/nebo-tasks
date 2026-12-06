@@ -11,7 +11,13 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
   - package-ecosystem: terraform
-    directory: /security/provision-and-manage-container-images-in-a-private-registry
+    directories:
+      - /compute/create-and-manage-custom-virtual-machine-images-and-configurations
+      - /compute/configure-and-manage-autoscaling-for-virtual-machines
+      - /compute/create-and-maintain-serverless-infrastructure-in-the-cloud
+      - /ci-cd-engineering/configure-continuous-integration-and-deployment-delivery-flows-from-scratch
+      - /security/provision-and-manage-container-images-in-a-private-registry
+      - /security/implement-security-controls-for-ci-cd-pipelines
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
