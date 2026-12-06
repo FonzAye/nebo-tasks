@@ -7,6 +7,8 @@ The 2020 upstream dependencies (`Flask==1.1.2`, `ubuntu:18.04`) no longer resolv
 ## Run and test
 
 ```bash
+pip install -r apps/menu-api/requirements.txt
+(cd apps/menu-api && python -m unittest discover -s tests -v)
 docker build -t menu-api:local apps/menu-api
 docker run --rm -d --name menu-api-test -p 8000:8000 menu-api:local
 curl -s http://localhost:8000/
