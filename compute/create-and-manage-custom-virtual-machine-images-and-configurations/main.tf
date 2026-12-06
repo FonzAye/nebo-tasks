@@ -9,8 +9,13 @@ terraform {
   }
 }
 
+variable "aws_region" {
+  type    = string
+  default = "eu-central-1"
+}
+
 provider "aws" {
-  region = "eu-central-1"
+  region = var.aws_region
 }
 
 data "aws_ami" "nginx" {

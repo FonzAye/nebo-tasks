@@ -1,11 +1,11 @@
-from flask import json, jsonify
+from flask import jsonify
 from app import app
 from app import db
 from app.models import Menu
 
 @app.route('/')
 def home():
-	return jsonify({ "status": "ok" })
+    return jsonify({ "status": "ok" })
 
 @app.route('/health')
 def health():
@@ -29,7 +29,8 @@ def menu_search():
         return jsonify({ "error": "Query parameter q is required." }), 400
     if len(q) > 64:
         return jsonify({ "error": "Query too long." }), 400
-    matches = Menu.query.filter(Menu.name.ilike(f"%{q}%")).all()
+    escaped = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    matches = Menu.query.filter(Menu.name.ilike(f"%{escaped}%", escape="\\")).all()
     if not matches:
         return jsonify({ "items": [], "count": 0 }), 404
     results = [{ "id": m.id, "name": m.name } for m in matches]

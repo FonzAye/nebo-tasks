@@ -1,1 +1,1 @@
-FLASK_APP=bootstrap.py
+FLASK_APP=app

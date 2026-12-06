@@ -1,8 +1,7 @@
+import json
 import os
 import sys
 import unittest
-
-import json
 
 # Add parent directory to path for import
 sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), os.pardir))
@@ -72,6 +71,7 @@ class BasicTests(unittest.TestCase):
         self.assertEqual(self.app.get('/menu/search').status_code, 400)
         self.assertEqual(self.app.get('/menu/search?q=' + 'x' * 65).status_code, 400)
         self.assertEqual(self.app.get('/menu/search?q=missing').status_code, 404)
+        self.assertEqual(self.app.get('/menu/search?q=%').status_code, 404)
         sres = self.app.get('/menu/search?q=potato')
         self.assertEqual(sres.status_code, 200)
         self.assertEqual(json.loads(sres.data)['count'], 1)
