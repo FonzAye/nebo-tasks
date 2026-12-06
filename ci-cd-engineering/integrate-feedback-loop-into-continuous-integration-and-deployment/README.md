@@ -4,9 +4,9 @@ Adds a GitHub Actions status badge to the root [README](../../README.md) and ema
 
 ## Badge and notification policy
 
-- **Badge interpretation**: reflects [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml) on `branch=main` (CI + Dev deploy workflow status). Green means the latest `main` run passed, red means it failed, and grey means no run or in progress. `evidence/badge-failing.png` was captured against `?branch=p2-06` during PR #7's failing test run.
-- **Channel and frequency**: plain-text emails sent via Resend (`onboarding@resend.dev`). PR CI notifies only on failure (`notify_pr_fail`); Dev deploys (`notify_dev`) and Prod deploys ([p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml)) notify on both success and failure. Success notification evidence (`evidence/cd-success-notify.png`) is shown for `deploy_dev` because green PRs do not send mail.
-- **Subscribe and manage**: update `NOTIFY_TO` or rotate `RESEND_API_KEY` with `gh secret set <NAME>`. Because `onboarding@resend.dev` is Resend's sandbox sender, it delivers only to the Resend account owner's verified email; adding external subscribers requires verifying a domain in Resend and updating `from` in `action.yml`.
+- The badge reflects [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml) on `branch=main` (green = latest run passed, red = failed, grey = in progress); `evidence/badge-failing.png` was captured against `?branch=p2-06` during PR #7's failing test run.
+- Plain-text emails are sent via Resend (`onboarding@resend.dev`): PR CI notifies only on failure (`notify_pr_fail`), while Dev deploys (`notify_dev`) and Prod deploys ([p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml)) notify on both success and failure. Success evidence (`evidence/cd-success-notify.png`) uses `deploy_dev` because green PRs do not send mail.
+- To update recipients, set `NOTIFY_TO` with `gh secret set NOTIFY_TO`. Rotating `RESEND_API_KEY` requires updating both the GitHub Actions secret (used by `notify_pr_fail`) and AWS Secrets Manager `nebo-p2-09-resend-api-key` (used by Dev/Prod deploys). Because `onboarding@resend.dev` is a sandbox sender, external recipients require a verified domain in Resend and updating `from` in `action.yml`.
 
 ## Outcome Artifacts checklist
 
