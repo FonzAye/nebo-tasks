@@ -31,6 +31,19 @@ jobs:
         with:
           name: coverage-xml
           path: apps/menu-api/coverage.xml
+      - name: Run Lambda unit tests
+        working-directory: compute/create-and-maintain-serverless-infrastructure-in-the-cloud
+        run: |
+          pip install --quiet boto3
+          python -m unittest discover -s tests -v
+      - uses: hashicorp/setup-terraform@v3
+      - name: Validate Terraform formatting and configs
+        working-directory: .
+        run: |
+          terraform fmt -check -recursive
+          for d in compute/* ci-cd-engineering/* security/*; do
+            (cd "$d" && terraform init -backend=false -input=false >/dev/null && terraform validate)
+          done
 
   sonar:
     needs: test
@@ -55,22 +68,32 @@ jobs:
             -Dsonar.qualitygate.wait=true
 
   trivy:
-    needs: test
+    needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Build local image for Trivy scan
-        working-directory: .
-        run: docker build -t "menu-api:trivy-${{ github.sha }}" apps/menu-api
-      - uses: aquasecurity/trivy-action@v0.36.0
+      - uses: actions/download-artifact@v4
+        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         with:
-          image-ref: menu-api:trivy-${{ github.sha }}
+          name: menu-api-tar
+          path: /tmp
+      - uses: aquasecurity/trivy-action@v0.36.0
+        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+        with:
+          input: /tmp/menu-api.tar
+          scan-type: image
+          severity: CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+      - uses: aquasecurity/trivy-action@v0.36.0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          image-ref: ghcr.io/fonzaye/menu-api@${{ needs.build.outputs.digest }}
           severity: CRITICAL
           exit-code: "1"
           ignore-unfixed: true
 
   build:
-    needs: [test, sonar, trivy]
+    needs: [test, sonar]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -94,11 +117,28 @@ jobs:
           tags: |
             type=sha,prefix=sha-,format=short
             type=raw,value=latest,enable={{is_default_branch}}
-      - id: push
+      - name: Build PR image tarball for Trivy
+        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         uses: docker/build-push-action@v6
         with:
           context: apps/menu-api
-          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=docker,dest=/tmp/menu-api.tar
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: menu-api-tar
+          path: /tmp/menu-api.tar
+          retention-days: 1
+      - id: push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/menu-api
+          push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
@@ -130,7 +170,7 @@ jobs:
           fi
 
   deploy_dev:
-    needs: build
+    needs: [build, trivy]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -172,7 +212,7 @@ jobs:
           curl -fsS --retry 3 --retry-delay 2 "http://${PUBLIC_IP}:8000/menu"
 
   release:
-    needs: [build, deploy_dev]
+    needs: [build, trivy, deploy_dev]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -214,6 +254,12 @@ jobs:
         run: |
           docker buildx imagetools create -t "ghcr.io/fonzaye/menu-api:${VERSION}" "ghcr.io/fonzaye/menu-api@${DIGEST}"
           docker buildx imagetools create -t "${ECR_REG}/nebo-p2-08-menu-api:${VERSION}" "ghcr.io/fonzaye/menu-api@${DIGEST}"
+      - name: Clean up release if image tagging failed
+        if: failure() && steps.semantic.outputs.new_release_published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.semantic.outputs.new_release_version }}
+        run: gh release delete "v${VERSION}" --yes --cleanup-tag
 
   notify_pr_fail:
     needs: [test, sonar, trivy, build]

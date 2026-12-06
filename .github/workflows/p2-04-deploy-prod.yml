@@ -18,6 +18,14 @@ jobs:
     environment: prod
     steps:
       - uses: actions/checkout@v4
+      - name: Validate version input
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! printf '%s' "$VERSION" | grep -Eq '^(sha-[0-9a-f]{7,40}|[0-9]+\.[0-9]+\.[0-9]+)$'; then
+            echo "Invalid version format: $VERSION" >&2
+            exit 1
+          fi
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN_PROD }}
