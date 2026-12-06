@@ -5,9 +5,9 @@ Integrates SonarCloud static analysis and Quality Gate enforcement into [p2-04-c
 ## Configuration and gate behavior
 
 - [sonar-project.properties](../../sonar-project.properties) scopes analysis to `apps/menu-api/app` and `apps/menu-api/tests`, reading `coverage.xml` produced by `coverage` in the `test` job.
-- The `sonar` job runs `SonarSource/sonarqube-scan-action@v8.5.1` with `args: -Dsonar.qualitygate.wait=true` on PRs and `main` pushes; `build` depends on `[test, sonar]`, so a failed Quality Gate blocks image builds.
-- **Interpreting results**: Sonar Way checks New Code (>= 80% coverage, 0 new vulnerabilities/bugs, <= 3% duplication) and posts failing conditions in the PR decoration and scan log. Passing runs publish `ghcr.io/fonzaye/menu-api` tagged `sha-<short>`, `latest`, and semver (`X.Y.Z` via `imagetools` on release).
-- **Troubleshooting**: if coverage fails on new code, add unit tests in `apps/menu-api/tests/`; if analysis conflicts with SonarCloud UI, verify Automatic Analysis is disabled. Authentication uses `SONAR_TOKEN` in GitHub Actions Secrets.
+- The `sonar` job runs `SonarSource/sonarqube-scan-action@v8.5.1` with `args: -Dsonar.qualitygate.wait=true` on PRs and `main` pushes; `build` depends on `[test, sonar, trivy]`, so a failed Quality Gate blocks image builds.
+- Sonar Way checks New Code (>= 80% coverage, 0 new vulnerabilities/bugs, <= 3% duplication) and posts failing conditions in PR decoration and scan logs. Passing runs publish `ghcr.io/fonzaye/menu-api` tagged `sha-<short>`, `latest`, and semver (`X.Y.Z` via `imagetools` on release).
+- If coverage fails on new code, add unit tests in `apps/menu-api/tests/`; if analysis conflicts with SonarCloud UI, verify Automatic Analysis is disabled. Authentication uses `SONAR_TOKEN` in Actions and Dependabot Secrets.
 
 ## Outcome Artifacts checklist
 

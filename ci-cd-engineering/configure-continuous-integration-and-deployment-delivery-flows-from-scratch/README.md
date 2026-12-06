@@ -6,7 +6,7 @@ GitHub Actions CI/CD pipeline for [apps/menu-api](../../apps/menu-api/) deployin
 
 - CI workflow: [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml) (`test` on PR/push, `build` to GHCR on `main`, `deploy_dev` by digest via SSM)
 - Prod promotion: [p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml) (`workflow_dispatch` with `version` input, gated by `environment: prod` approval)
-- Infra: `main.tf`, `variables.tf`, `outputs.tf`, `user_data.sh` (non-default VPC `10.24.0.0/16`, `t3.micro` instances, SSM role, CI deploy user; shared across Tasks 4-9)
+- Infra: `main.tf`, `variables.tf`, `outputs.tf`, `user_data.sh` (non-default VPC `10.24.0.0/16`, `t3.micro` instances, SSM role, shared across Tasks 4-9). For lab simplicity both instances sit in one public subnet with port `8000` open to `0.0.0.0/0`; production would keep them in private subnets across two AZs behind an ALB.
 
 ## Run and verify
 
