@@ -72,28 +72,47 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
-        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         with:
           name: menu-api-tar
           path: /tmp
       - uses: aquasecurity/trivy-action@v0.36.0
-        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         with:
           input: /tmp/menu-api.tar
           scan-type: image
           severity: CRITICAL
           exit-code: "1"
           ignore-unfixed: true
-      - uses: aquasecurity/trivy-action@v0.36.0
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        with:
-          image-ref: ghcr.io/fonzaye/menu-api@${{ needs.build.outputs.digest }}
-          severity: CRITICAL
-          exit-code: "1"
-          ignore-unfixed: true
 
   build:
     needs: [test, sonar]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/fonzaye/menu-api
+          tags: |
+            type=sha,prefix=sha-,format=short
+            type=raw,value=latest,enable={{is_default_branch}}
+      - uses: docker/build-push-action@v6
+        with:
+          context: apps/menu-api
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=docker,dest=/tmp/menu-api.tar
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - uses: actions/upload-artifact@v4
+        with:
+          name: menu-api-tar
+          path: /tmp/menu-api.tar
+          retention-days: 1
+
+  publish:
+    needs: [build, trivy]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -105,7 +124,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -117,24 +135,7 @@ jobs:
           tags: |
             type=sha,prefix=sha-,format=short
             type=raw,value=latest,enable={{is_default_branch}}
-      - name: Build PR image tarball for Trivy
-        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-        uses: docker/build-push-action@v6
-        with:
-          context: apps/menu-api
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          outputs: type=docker,dest=/tmp/menu-api.tar
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-      - if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-        uses: actions/upload-artifact@v4
-        with:
-          name: menu-api-tar
-          path: /tmp/menu-api.tar
-          retention-days: 1
       - id: push
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/build-push-action@v6
         with:
           context: apps/menu-api
@@ -144,15 +145,12 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - uses: aws-actions/configure-aws-credentials@v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN_DEV }}
           aws-region: eu-central-1
       - id: ecr
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: aws-actions/amazon-ecr-login@v2
       - name: Copy digest to immutable ECR
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           DIGEST: ${{ steps.push.outputs.digest }}
           ECR_REG: ${{ steps.ecr.outputs.registry }}
@@ -170,7 +168,7 @@ jobs:
           fi
 
   deploy_dev:
-    needs: [build, trivy]
+    needs: publish
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -184,7 +182,7 @@ jobs:
       - name: Deploy digest to dev via SSM
         working-directory: .
         env:
-          IMAGE: ghcr.io/fonzaye/menu-api@${{ needs.build.outputs.digest }}
+          IMAGE: ghcr.io/fonzaye/menu-api@${{ needs.publish.outputs.digest }}
         run: |
           set -euo pipefail
           INSTANCE_ID=$(aws ec2 describe-instances \
@@ -212,7 +210,7 @@ jobs:
           curl -fsS --retry 3 --retry-delay 2 "http://${PUBLIC_IP}:8000/menu"
 
   release:
-    needs: [build, trivy, deploy_dev]
+    needs: [publish, deploy_dev]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -248,7 +246,7 @@ jobs:
       - name: Tag released image digest with semver
         if: steps.semantic.outputs.new_release_published == 'true'
         env:
-          DIGEST: ${{ needs.build.outputs.digest }}
+          DIGEST: ${{ needs.publish.outputs.digest }}
           VERSION: ${{ steps.semantic.outputs.new_release_version }}
           ECR_REG: ${{ steps.ecr.outputs.registry }}
         run: |
@@ -273,6 +271,7 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
           REPO: ${{ github.repository }}
+          HEAD_REF: ${{ github.head_ref || github.ref_name }}
           SHA: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
         run: |
@@ -283,10 +282,10 @@ jobs:
           curl -fsS --max-time 15 -X POST https://api.resend.com/emails \
             -H "Authorization: Bearer ${RESEND_API_KEY}" \
             -H "Content-Type: application/json" \
-            -d "{\"from\":\"onboarding@resend.dev\",\"to\":[\"${NOTIFY_TO}\"],\"subject\":\"[CI pr-ci] failed (${REPO})\",\"text\":\"Stage: pr-ci\\nStatus: failed\\nCommit: ${SHA}\\nRun: https://github.com/${REPO}/actions/runs/${RUN_ID}\"}"
+            -d "{\"from\":\"onboarding@resend.dev\",\"to\":[\"${NOTIFY_TO}\"],\"subject\":\"[CI pr-ci] failed (${REPO})\",\"text\":\"Stage: pr-ci\\nStatus: failed\\nRef: ${HEAD_REF}\\nCommit: ${SHA}\\nRun: https://github.com/${REPO}/actions/runs/${RUN_ID}\"}"
 
   notify_dev:
-    needs: [test, build, deploy_dev]
+    needs: [test, build, trivy, publish, deploy_dev]
     if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
