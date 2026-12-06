@@ -21,11 +21,11 @@ from app.models import Menu
 class BasicTests(unittest.TestCase):
 
     def setUp(self):
-        if not os.environ.get('TEST_DATABASE_URL'):
-            self.assertIn(_TMP_DIR.name, str(db.engine.url))
         self.app = app.test_client()
         self.ctx = app.app_context()
         self.ctx.push()
+        if not os.environ.get('TEST_DATABASE_URL'):
+            self.assertIn(_TMP_DIR.name, str(db.engine.url))
         db.drop_all()
         db.create_all()
 
