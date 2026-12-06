@@ -131,6 +131,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: push
+        working-directory: .
         run: |
           set -euo pipefail
           docker load -i /tmp/menu-api.tar
@@ -147,6 +148,7 @@ jobs:
       - id: ecr
         uses: aws-actions/amazon-ecr-login@v2
       - name: Copy digest to immutable ECR
+        working-directory: .
         env:
           DIGEST: ${{ steps.push.outputs.digest }}
           ECR_REG: ${{ steps.ecr.outputs.registry }}
