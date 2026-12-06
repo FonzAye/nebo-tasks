@@ -1,8 +1,15 @@
+import atexit
 import json
 import os
 import sys
 import tempfile
 import unittest
+
+# Set test DB URI before importing app so SQLAlchemy binds to the temp file
+_TMP_DIR = tempfile.TemporaryDirectory()
+atexit.register(_TMP_DIR.cleanup)
+_TEST_DB = os.path.join(_TMP_DIR.name, 'test.db')
+os.environ['DATABASE_URL'] = os.environ.get('TEST_DATABASE_URL') or ('sqlite:///' + _TEST_DB)
 
 # Add parent directory to path for import
 sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), os.pardir))
@@ -14,11 +21,8 @@ from app.models import Menu
 class BasicTests(unittest.TestCase):
 
     def setUp(self):
-        self.tmp_dir = tempfile.TemporaryDirectory()
-        test_db = os.path.join(self.tmp_dir.name, 'test.db')
-        app.config['SQLALCHEMY_DATABASE_URI'] = \
-            os.environ.get('TEST_DATABASE_URL') or \
-            'sqlite:///' + test_db
+        if not os.environ.get('TEST_DATABASE_URL'):
+            self.assertIn(_TMP_DIR.name, str(db.engine.url))
         self.app = app.test_client()
         self.ctx = app.app_context()
         self.ctx.push()
@@ -28,7 +32,6 @@ class BasicTests(unittest.TestCase):
     def tearDown(self):
         db.session.remove()
         self.ctx.pop()
-        self.tmp_dir.cleanup()
 
     def test_home(self):
         response = self.app.get('/', follow_redirects=True)
