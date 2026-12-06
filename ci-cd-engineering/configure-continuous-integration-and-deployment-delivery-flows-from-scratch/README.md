@@ -13,6 +13,7 @@ GitHub Actions CI/CD pipeline for [apps/menu-api](../../apps/menu-api/) deployin
 ```bash
 export AWS_PROFILE=support-agent AWS_REGION=eu-central-1
 export TF_DATA_DIR="$HOME/.local/share/nebo-state/p2-04"
+mkdir -p "$TF_DATA_DIR"
 terraform init && terraform validate
 terraform apply -state="$HOME/.local/share/nebo-state/p2-04/terraform.tfstate"
 # Promote a pushed sha-<short> tag to prod:
@@ -29,7 +30,7 @@ terraform destroy -state="$HOME/.local/share/nebo-state/p2-04/terraform.tfstate"
 - Screenshots showing PR validation pipeline: [evidence/pr-validation.png](evidence/pr-validation.png)
 - Pipeline execution logs demonstrating stages: [evidence/pipeline-logs.png](evidence/pipeline-logs.png)
 - Screenshots of deployed application in Dev and Prod environments: [evidence/dev-app.png](evidence/dev-app.png), [evidence/prod-app.png](evidence/prod-app.png), [evidence/ssm-docker-inspect.png](evidence/ssm-docker-inspect.png)
-- Git repository with complete CI/CD configuration: [evidence/ghcr-tags.png](evidence/ghcr-tags.png), [evidence/prod-approval.png](evidence/prod-approval.png)
+- Git repository with complete CI/CD configuration: [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml), [p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml), [evidence/ghcr-tags.png](evidence/ghcr-tags.png), [evidence/prod-approval.png](evidence/prod-approval.png)
 - Architecture diagram showing pipeline flow and environments: [architecture.dot](architecture.dot), [evidence/architecture.png](evidence/architecture.png)
 - Short README documenting pipeline stages, environment strategy, how to trigger deployments, and approval processes: this file
 

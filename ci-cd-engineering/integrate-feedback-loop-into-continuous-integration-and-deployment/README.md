@@ -15,7 +15,7 @@ Adds a GitHub Actions status badge to the root [README](../../README.md) and ema
 - Screenshots of notifications received in email/Slack/Teams: [evidence/ci-fail-notify.png](evidence/ci-fail-notify.png), [evidence/cd-success-notify.png](evidence/cd-success-notify.png)
 - Notification examples for both successful and failed builds: [evidence/ci-fail-notify.png](evidence/ci-fail-notify.png), [evidence/cd-success-notify.png](evidence/cd-success-notify.png)
 - CI/CD configuration showing notification setup: [action.yml](../../.github/actions/notify/action.yml), [evidence/notify-config.png](evidence/notify-config.png)
-- Screenshots of notification configuration in chat platform / secrets: [evidence/secrets-list.png](evidence/secrets-list.png)
+- Screenshots of notification configuration (Resend email used instead of chat): [action.yml](../../.github/actions/notify/action.yml), [evidence/notify-config.png](evidence/notify-config.png), [evidence/secrets-list.png](evidence/secrets-list.png)
 - Test results demonstrating notifications for different scenarios: [evidence/ci-fail-notify.png](evidence/ci-fail-notify.png), [evidence/cd-success-notify.png](evidence/cd-success-notify.png)
 - Short README documenting badge interpretation, notification channels, and how to subscribe/manage notifications: this file
 

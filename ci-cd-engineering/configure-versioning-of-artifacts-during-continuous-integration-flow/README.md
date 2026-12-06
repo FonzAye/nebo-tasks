@@ -5,7 +5,7 @@ Automated semantic versioning for `ghcr.io/fonzaye/menu-api` using [semantic-rel
 ## Versioning and rollback
 
 - Conventional Commits on `main` (`feat:` / `fix:`) trigger `cycjimmy/semantic-release-action@v4` (`v${version}` Git tags and GitHub Releases; no `@semantic-release/git` commit push to protected `main`).
-- Unversioned commits (`docs:`, `chore:`) still build `sha-<short>` and deploy Dev by digest; when a new release is published, `docker buildx imagetools create` aliases that digest to `X.Y.Z` without rebuilding.
+- Unversioned commits (`docs:`, `chore:`) still build `sha-<short>` and deploy Dev by digest; when a new release is published, `docker buildx imagetools create` aliases that digest to `X.Y.Z` without rebuilding. ECR (added in Task 8) enforces immutable tags and the 50-image retention policy, while GHCR acts as the build/publish mirror.
 - Rollback dispatches `p2-04-deploy-prod.yml` with an older immutable `X.Y.Z` tag (`gh workflow run p2-04-deploy-prod.yml -f version=1.0.0`) after `environment: prod` approval.
 
 ## Outcome Artifacts checklist
