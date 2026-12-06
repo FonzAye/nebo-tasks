@@ -1,6 +1,7 @@
 FROM python:3.11-slim
 
 WORKDIR /sample-app
+ENV FLASK_APP=app
 
 COPY requirements.txt requirements-server.txt ./
 RUN pip install --no-cache-dir -r requirements.txt -r requirements-server.txt
