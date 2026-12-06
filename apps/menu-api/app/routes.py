@@ -1,4 +1,4 @@
-from flask import jsonify
+from flask import jsonify, request
 from app import app
 from app import db
 from app.models import Menu
@@ -23,7 +23,6 @@ def menu_item(item_id):
 
 @app.route('/menu/search')
 def menu_search():
-    from flask import request
     q = (request.args.get('q') or '').strip()
     if not q:
         return jsonify({ "error": "Query parameter q is required." }), 400

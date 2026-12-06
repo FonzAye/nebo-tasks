@@ -5,7 +5,6 @@ terraform.*
 crash.log
 packer_cache/
 *.log
-!**/evidence/*.log
 *.pem
 .env
 __pycache__/
