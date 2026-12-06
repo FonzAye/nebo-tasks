@@ -46,23 +46,12 @@ resource "aws_ecr_lifecycle_policy" "menu_api" {
     rules = [
       {
         rulePriority = 1
-        description  = "Expire untagged images after 7 days"
+        description  = "Keep last 50 tagged images (preserves untagged child manifests)"
         selection = {
-          tagStatus   = "untagged"
-          countType   = "sinceImagePushed"
-          countUnit   = "days"
-          countNumber = 7
-        }
-        action = { type = "expire" }
-      },
-      {
-        rulePriority = 2
-        description  = "Keep last 10 tagged images"
-        selection = {
-          tagStatus     = "tagged"
-          tagPrefixList = ["1.", "sha-"]
-          countType     = "imageCountMoreThan"
-          countNumber   = 10
+          tagStatus      = "tagged"
+          tagPatternList = ["*"]
+          countType      = "imageCountMoreThan"
+          countNumber    = 50
         }
         action = { type = "expire" }
       }
@@ -108,37 +97,6 @@ resource "aws_iam_role_policy" "ec2_ecr_pull" {
           "ecr:BatchCheckLayerAvailability",
           "ecr:GetDownloadUrlForLayer",
           "ecr:BatchGetImage"
-        ]
-        Resource = aws_ecr_repository.menu_api.arn
-      }
-    ]
-  })
-}
-
-resource "aws_iam_user_policy" "ci_ecr_push" {
-  name = "nebo-p2-08-ci-ecr-push"
-  user = "nebo-p2-04-ci-deploy"
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect   = "Allow"
-        Action   = ["ecr:GetAuthorizationToken"]
-        Resource = "*"
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "ecr:BatchCheckLayerAvailability",
-          "ecr:GetDownloadUrlForLayer",
-          "ecr:BatchGetImage",
-          "ecr:InitiateLayerUpload",
-          "ecr:UploadLayerPart",
-          "ecr:CompleteLayerUpload",
-          "ecr:PutImage",
-          "ecr:DescribeImages",
-          "ecr:DescribeRepositories"
         ]
         Resource = aws_ecr_repository.menu_api.arn
       }

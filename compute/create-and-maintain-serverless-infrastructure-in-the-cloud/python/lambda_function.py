@@ -55,7 +55,11 @@ def publish_metrics(results):
             "Unit": "Milliseconds",
         })
 
-    cloudwatch.put_metric_data(Namespace=METRIC_NAMESPACE, MetricData=metric_data)
+    for i in range(0, len(metric_data), 20):
+        cloudwatch.put_metric_data(
+            Namespace=METRIC_NAMESPACE,
+            MetricData=metric_data[i:i + 20],
+        )
 
 
 def lambda_handler(event, context):

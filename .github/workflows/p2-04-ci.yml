@@ -54,12 +54,28 @@ jobs:
           args: >
             -Dsonar.qualitygate.wait=true
 
+  trivy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build local image for Trivy scan
+        working-directory: .
+        run: docker build -t "menu-api:trivy-${{ github.sha }}" apps/menu-api
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: menu-api:trivy-${{ github.sha }}
+          severity: CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+
   build:
-    needs: [test, sonar]
+    needs: [test, sonar, trivy]
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
+      id-token: write
     outputs:
       digest: ${{ steps.push.outputs.digest }}
     steps:
@@ -90,8 +106,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN_DEV }}
           aws-region: eu-central-1
       - id: ecr
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -102,18 +117,29 @@ jobs:
           DIGEST: ${{ steps.push.outputs.digest }}
           ECR_REG: ${{ steps.ecr.outputs.registry }}
         run: |
-          SHORT_SHA="${GITHUB_SHA::7}"
-          docker buildx imagetools create -t "${ECR_REG}/nebo-p2-08-menu-api:sha-${SHORT_SHA}" "ghcr.io/fonzaye/menu-api@${DIGEST}"
+          TAG="sha-${GITHUB_SHA::7}"
+          EXISTING=$(aws ecr describe-images --repository-name nebo-p2-08-menu-api \
+            --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text 2>/dev/null || true)
+          if [ "$EXISTING" = "$DIGEST" ]; then
+            echo "Already mirrored $TAG ($DIGEST)"
+          elif [ -n "$EXISTING" ]; then
+            echo "Immutable tag conflict on $TAG: $EXISTING != $DIGEST" >&2
+            exit 1
+          else
+            docker buildx imagetools create -t "${ECR_REG}/nebo-p2-08-menu-api:${TAG}" "ghcr.io/fonzaye/menu-api@${DIGEST}"
+          fi
 
   deploy_dev:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN_DEV }}
           aws-region: eu-central-1
       - name: Deploy digest to dev via SSM
         working-directory: .
@@ -154,6 +180,7 @@ jobs:
       packages: write
       issues: write
       pull-requests: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -173,8 +200,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         if: steps.semantic.outputs.new_release_published == 'true'
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN_DEV }}
           aws-region: eu-central-1
       - id: ecr
         if: steps.semantic.outputs.new_release_published == 'true'
@@ -190,27 +216,51 @@ jobs:
           docker buildx imagetools create -t "${ECR_REG}/nebo-p2-08-menu-api:${VERSION}" "ghcr.io/fonzaye/menu-api@${DIGEST}"
 
   notify_pr_fail:
-    needs: [test, sonar, build]
-    if: failure() && github.event_name == 'pull_request'
+    needs: [test, sonar, trivy, build]
+    if: always() && failure() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/notify
-        with:
-          stage: pr-ci
-          status: failed
-          resend_api_key: ${{ secrets.RESEND_API_KEY }}
-          notify_to: ${{ secrets.NOTIFY_TO }}
+      - name: Send Resend notification
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ] || [ -z "$NOTIFY_TO" ]; then
+            echo "Missing RESEND_API_KEY or NOTIFY_TO; skipping notification"
+            exit 0
+          fi
+          curl -fsS --max-time 15 -X POST https://api.resend.com/emails \
+            -H "Authorization: Bearer ${RESEND_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "{\"from\":\"onboarding@resend.dev\",\"to\":[\"${NOTIFY_TO}\"],\"subject\":\"[CI pr-ci] failed (${REPO})\",\"text\":\"Stage: pr-ci\\nStatus: failed\\nCommit: ${SHA}\\nRun: https://github.com/${REPO}/actions/runs/${RUN_ID}\"}"
 
   notify_dev:
     needs: [test, build, deploy_dev]
     if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN_DEV }}
+          aws-region: eu-central-1
+      - id: sm
+        continue-on-error: true
+        working-directory: .
+        run: |
+          KEY=$(aws secretsmanager get-secret-value --secret-id nebo-p2-09-resend-api-key --query SecretString --output text)
+          echo "::add-mask::${KEY}"
+          echo "resend_key=${KEY}" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/notify
         with:
           stage: dev-deploy
           status: ${{ needs.deploy_dev.result == 'success' && 'ok' || 'failed' }}
-          resend_api_key: ${{ secrets.RESEND_API_KEY }}
+          resend_api_key: ${{ steps.sm.outputs.resend_key }}
           notify_to: ${{ secrets.NOTIFY_TO }}
