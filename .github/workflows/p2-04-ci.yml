@@ -221,6 +221,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Send Resend notification
+        working-directory: .
         continue-on-error: true
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}

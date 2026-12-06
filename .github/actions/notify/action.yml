@@ -24,6 +24,10 @@ runs:
         STATUS: ${{ inputs.status }}
       run: |
         set -euo pipefail
+        if [ -z "$RESEND_API_KEY" ] || [ -z "$NOTIFY_TO" ]; then
+          echo "::warning::Missing RESEND_API_KEY or NOTIFY_TO; skipping notification"
+          exit 0
+        fi
         SHORT_SHA="${GITHUB_SHA::7}"
         SUBJECT="[${STATUS}] ${STAGE} - ${GITHUB_REPOSITORY}@${GITHUB_REF_NAME} (${SHORT_SHA})"
         TEXT=$(printf 'Repository: %s\nStage: %s\nStatus: %s\nRef: %s\nCommit: %s\nRun: %s/%s/actions/runs/%s\n' \
