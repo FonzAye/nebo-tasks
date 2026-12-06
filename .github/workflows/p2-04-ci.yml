@@ -95,7 +95,7 @@ jobs:
             type=sha,prefix=sha-,format=short
             type=raw,value=latest,enable={{is_default_branch}}
       - id: push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: apps/menu-api
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
