@@ -24,7 +24,7 @@ terraform destroy -state="$HOME/.local/share/nebo-state/p2-04/terraform.tfstate"
 
 ## Outcome Artifacts checklist
 
-- Pipeline configuration files (`.github/workflows/*.yml`): [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml), [p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml), [evidence/pipeline-config.png](evidence/pipeline-config.png)
+- Pipeline configuration files (`.github/workflows/*.yml`): [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml), [p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml), [evidence/pipeline-config.png](evidence/pipeline-config.png) (captured at Task 4 `a64b561`)
 - Screenshots of successful pipeline executions for both environments: [evidence/ci-main-run.png](evidence/ci-main-run.png), [evidence/prod-deploy-run.png](evidence/prod-deploy-run.png)
 - Screenshots showing automatic trigger on code commit: [evidence/ci-main-run.png](evidence/ci-main-run.png)
 - Screenshots showing PR validation pipeline: [evidence/pr-validation.png](evidence/pr-validation.png)
