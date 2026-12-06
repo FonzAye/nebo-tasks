@@ -150,4 +150,8 @@ resource "aws_instance" "app" {
     Name = "nebo-p2-04-${each.key}"
     Role = each.key
   }
+
+  lifecycle {
+    ignore_changes = [ami]
+  }
 }
