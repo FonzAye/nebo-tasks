@@ -150,34 +150,8 @@ resource "aws_instance" "app" {
     Name = "nebo-p2-04-${each.key}"
     Role = each.key
   }
-}
 
-# Replaced by GitHub OIDC in Task 9
-resource "aws_iam_user" "ci_deploy" {
-  name = "nebo-p2-04-ci-deploy"
-}
-
-resource "aws_iam_access_key" "ci_deploy" {
-  user = aws_iam_user.ci_deploy.name
-}
-
-resource "aws_iam_user_policy" "ci_deploy" {
-  name = "nebo-p2-04-ci-deploy-ssm"
-  user = aws_iam_user.ci_deploy.name
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Allow"
-        Action = [
-          "ssm:SendCommand",
-          "ssm:GetCommandInvocation",
-          "ssm:DescribeInstanceInformation",
-          "ec2:DescribeInstances"
-        ]
-        Resource = "*"
-      }
-    ]
-  })
+  lifecycle {
+    ignore_changes = [ami]
+  }
 }
