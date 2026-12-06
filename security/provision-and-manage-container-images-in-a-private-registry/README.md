@@ -4,10 +4,10 @@ Provisions a private AWS ECR repository (`nebo-p2-08-menu-api`) with immutable t
 
 ## Configuration
 
-- `ecr.tf`, `variables.tf`, `outputs.tf`: private ECR repo (`IMMUTABLE`, `scan_on_push = true`), 50-image retention lifecycle rule (`tagStatus = "tagged"`, `tagPatternList = ["*"]`, keeping the last 50 tagged images while preserving untagged child manifests), pull-only policy for `nebo-p2-04-ec2-role`, and push policy for Task 4's `nebo-p2-04-ci-deploy` (retired in Task 9 OIDC migration, `Expires=2026-12-20`).
+- `ecr.tf`, `variables.tf`, `outputs.tf`: private ECR repo (`IMMUTABLE`, `scan_on_push = true`), 50-image retention lifecycle rule (`tagStatus = "tagged"`, `tagPatternList = ["*"]`, keeping the last 50 tagged images while preserving untagged child manifests), and pull-only policy for `nebo-p2-04-ec2-role`. ECR push is granted to the Task 9 OIDC dev role ([oidc.tf](../implement-security-controls-for-ci-cd-pipelines/oidc.tf)); the old static-user push policy was removed.
 - [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml) idempotently mirrors the GHCR digest to ECR via `docker buildx imagetools create` (failing on digest conflict); [p2-04-deploy-prod.yml](../../.github/workflows/p2-04-deploy-prod.yml) deploys Prod from ECR.
 - [dependabot.yml](../../.github/dependabot.yml) covers `pip`, `docker`, `terraform`, and `github-actions` weekly with vulnerability alerts and automated security fixes enabled; CodeQL default setup, secret scanning, push protection, and `main` branch protection (`test`, `sonar`, `CodeQL`, `trivy`, `build`, `enforce_admins: true`, 0 approvals for solo maintainer) protect the repository.
-- Vulnerability response: ECR `scan_on_push` records baseline OS CVEs on `python:3.11-slim` (`13 HIGH, 6 MEDIUM, 1 LOW, 1 UNDEFINED` on child manifest `sha256:40b500df...` behind `1.4.0`); Critical/High pipeline gating is enforced in Task 9 via Trivy.
+- Vulnerability response: ECR `scan_on_push` records baseline OS CVEs on `python:3.11-slim` (`13 HIGH, 6 MEDIUM, 1 LOW, 1 UNDEFINED` on child manifest `sha256:40b500df...` behind `1.4.0`); Critical-only pipeline gating is enforced in Task 9 via Trivy (High findings are recorded in ECR scan results but do not block builds).
 
 ## Outcome Artifacts checklist
 
