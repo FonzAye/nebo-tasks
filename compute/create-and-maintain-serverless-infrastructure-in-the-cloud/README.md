@@ -14,4 +14,18 @@ aws logs tail /aws/lambda/nebo-endpoint-monitor --since 5m
 terraform destroy
 ```
 
-Terraform runs as `support-agent`; console screenshots are captured under the read-only federated `fonz-devops` session. Screenshots in `evidence/` show the Lambda configuration, EventBridge rule (`rate(1 minute)`) and target, least-privilege IAM policy JSON, unit tests, `aws lambda invoke` + SQS DLQ `receive-message`, CloudWatch logs, CloudWatch alarms, custom `Nebo/ServerlessMonitor` metrics, Lambda metrics, and SSM restore/green check.
+Function code and tests: [lambda_function.py](python/lambda_function.py), [test_lambda.py](tests/test_lambda.py).
+
+Terraform runs under the local AWS CLI profile; console screenshots are captured under a read-only federated session. Evidence in `evidence/`:
+- [t3-01-general-config.png](evidence/t3-01-general-config.png): Lambda runtime, memory, and timeout settings
+- [t3-02-eventbridge-rule.png](evidence/t3-02-eventbridge-rule.png): EventBridge `rate(1 minute)` schedule rule
+- [t3-03-iam-policy.png](evidence/t3-03-iam-policy.png): least-privilege IAM policy JSON
+- [t3-04-unit-tests.png](evidence/t3-04-unit-tests.png): `unittest` suite output
+- [t3-05-invoke-and-dlq.png](evidence/t3-05-invoke-and-dlq.png): `aws lambda invoke` and SQS DLQ `receive-message`
+- [t3-06-cloudwatch-logs.png](evidence/t3-06-cloudwatch-logs.png): CloudWatch Logs structured JSON output
+- [t3-07-alarms.png](evidence/t3-07-alarms.png): CloudWatch alarms for errors, unhealthy endpoints, and DLQ
+- [t3-08-lambda-metrics.png](evidence/t3-08-lambda-metrics.png): AWS/Lambda invocations and duration metrics
+- [t3-09-custom-metrics.png](evidence/t3-09-custom-metrics.png): custom `Nebo/ServerlessMonitor` metrics
+- [t3-10-config-top.png](evidence/t3-10-config-top.png): Lambda overview and trigger wiring
+- [t3-11-eventbridge-target.png](evidence/t3-11-eventbridge-target.png): EventBridge target and DLQ configuration
+- [t3-12-restore-and-green.png](evidence/t3-12-restore-and-green.png): SSM restore and green recovery check

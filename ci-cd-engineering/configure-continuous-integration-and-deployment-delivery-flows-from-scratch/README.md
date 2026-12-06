@@ -11,7 +11,7 @@ GitHub Actions CI/CD pipeline for [apps/menu-api](../../apps/menu-api/) deployin
 ## Run and verify
 
 ```bash
-export AWS_PROFILE=support-agent AWS_REGION=eu-central-1
+export AWS_PROFILE=<your-aws-profile> AWS_REGION=eu-central-1
 export TF_DATA_DIR="$HOME/.local/share/nebo-state/p2-04"
 mkdir -p "$TF_DATA_DIR"
 terraform init && terraform validate
