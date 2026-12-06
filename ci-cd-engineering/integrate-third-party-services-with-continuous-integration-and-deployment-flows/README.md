@@ -11,7 +11,7 @@ Integrates SonarCloud static analysis and Quality Gate enforcement into [p2-04-c
 
 ## Outcome Artifacts checklist
 
-- CI/CD configuration showing third-party service integrations: [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml), [evidence/sonar-config.png](evidence/sonar-config.png)
+- CI/CD configuration showing third-party service integrations: [p2-04-ci.yml](../../.github/workflows/p2-04-ci.yml), [evidence/sonar-config.png](evidence/sonar-config.png) (captured at Task 7)
 - Screenshots of SonarQube/SonarCloud analysis results in PR: [evidence/sonar-gate-pass.png](evidence/sonar-gate-pass.png)
 - Screenshots of quality gate pass/fail scenarios: [evidence/sonar-gate-fail.png](evidence/sonar-gate-fail.png), [evidence/sonar-gate-pass.png](evidence/sonar-gate-pass.png), [evidence/sonar-dashboard.png](evidence/sonar-dashboard.png)
 - Docker registry or artifact repository showing published artifacts with versions: [evidence/ghcr-published.png](evidence/ghcr-published.png)

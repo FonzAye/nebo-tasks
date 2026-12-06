@@ -17,7 +17,7 @@ Replaces static AWS CI keys with environment-separated GitHub OIDC roles (`nebo-
 - Secret management service configuration: [oidc.tf](oidc.tf), [evidence/secrets-manager.png](evidence/secrets-manager.png)
 - IAM/service account configuration showing minimal permissions: [oidc.tf](oidc.tf), [evidence/oidc-policy.png](evidence/oidc-policy.png), [evidence/no-static-keys.png](evidence/no-static-keys.png)
 - RBAC configuration for pipeline access: [../provision-and-manage-container-images-in-a-private-registry/evidence/branch-protection.png](../provision-and-manage-container-images-in-a-private-registry/evidence/branch-protection.png), [evidence/oidc-policy.png](evidence/oidc-policy.png)
-- Security scanning integration in pipeline: [evidence/trivy-config.png](evidence/trivy-config.png)
+- Security scanning integration in pipeline: [evidence/trivy-config.png](evidence/trivy-config.png) (captured at Task 9 `463987d`)
 - Scan results and remediation evidence: [evidence/trivy-fail-baseline.png](evidence/trivy-fail-baseline.png), [evidence/trivy-pass.png](evidence/trivy-pass.png)
 - Artifact repository access controls: [../provision-and-manage-container-images-in-a-private-registry/ecr.tf](../provision-and-manage-container-images-in-a-private-registry/ecr.tf)
 - Audit logs for pipeline executions: [evidence/cloudtrail-audit.png](evidence/cloudtrail-audit.png)
