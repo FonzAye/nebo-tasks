@@ -24,6 +24,7 @@ updates:
       - /network/administer-and-maintain-public-dns-names
       - /network/configure-secure-connectivity-across-private-and-external-networks
       - /network/optimize-and-accelerate-internet-content-delivery-cdn
+      - /databases/configure-and-maintain-sql-based-database-solutions
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
