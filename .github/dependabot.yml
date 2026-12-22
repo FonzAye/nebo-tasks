@@ -28,6 +28,7 @@ updates:
       - /databases/configure-and-maintain-nosql-database
       - /databases/configure-and-maintain-in-memory-data-solutions
       - /observability/implement-and-maintain-custom-metrics-for-monitoring-and-logging
+      - /observability/set-up-alerts-for-monitoring-and-logging-services
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
