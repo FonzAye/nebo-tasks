@@ -18,6 +18,7 @@ updates:
       - /ci-cd-engineering/configure-continuous-integration-and-deployment-delivery-flows-from-scratch
       - /security/provision-and-manage-container-images-in-a-private-registry
       - /security/implement-security-controls-for-ci-cd-pipelines
+      - /infrastructure-as-code/use-secret-management-tools-in-automated-configuration-and-infrastructure-provisioning
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
