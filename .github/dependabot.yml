@@ -22,6 +22,7 @@ updates:
       - /security/apply-secure-data-encryption-and-access-controls
       - /storages/implement-and-manage-data-archiving-and-backup-strategies
       - /network/administer-and-maintain-public-dns-names
+      - /network/configure-secure-connectivity-across-private-and-external-networks
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
