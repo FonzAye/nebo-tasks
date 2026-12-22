@@ -19,6 +19,7 @@ updates:
       - /security/provision-and-manage-container-images-in-a-private-registry
       - /security/implement-security-controls-for-ci-cd-pipelines
       - /infrastructure-as-code/use-secret-management-tools-in-automated-configuration-and-infrastructure-provisioning
+      - /security/apply-secure-data-encryption-and-access-controls
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
