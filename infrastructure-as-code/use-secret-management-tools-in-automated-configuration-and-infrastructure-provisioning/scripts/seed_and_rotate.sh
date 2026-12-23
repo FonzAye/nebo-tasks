@@ -9,29 +9,32 @@ trap '[[ -n "${tmpdir}" ]] && rm -rf "${tmpdir}"' EXIT
 
 put_secret() {
   local name="$1"
-  local value="$2"
+  local file_path="$2"
   aws secretsmanager put-secret-value \
     --region "$region" \
     --secret-id "${prefix}-${name}" \
-    --secret-string "$value" \
+    --secret-string "file://${file_path}" \
     --query '{Name:Name,VersionId:VersionId}' \
     --output json
 }
 
 seed_or_rotate() {
-  local db_pass api_key ssh_priv
+  local db_pass api_key
   db_pass="$(openssl rand -base64 24)"
   api_key="$(openssl rand -hex 32)"
   tmpdir="$(mktemp -d)"
+  chmod 700 "$tmpdir"
 
+  printf '{"username":"app_user","password":"%s","host":"db.internal.example.com"}' "$db_pass" > "${tmpdir}/db-credentials"
+  printf '%s' "$api_key" > "${tmpdir}/api-key"
   ssh-keygen -q -t ed25519 -N "" -C "nebo-p3-10-key" -f "${tmpdir}/id_ed25519"
-  ssh_priv="$(cat "${tmpdir}/id_ed25519")"
+
+  put_secret "db-credentials" "${tmpdir}/db-credentials"
+  put_secret "api-key" "${tmpdir}/api-key"
+  put_secret "ssh-key" "${tmpdir}/id_ed25519"
+
   rm -rf "$tmpdir"
   tmpdir=""
-
-  put_secret "db-credentials" "$(printf '{"username":"app_user","password":"%s","host":"db.internal.example.com"}' "$db_pass")"
-  put_secret "api-key" "$api_key"
-  put_secret "ssh-key" "$ssh_priv"
 }
 
 verify_metadata() {

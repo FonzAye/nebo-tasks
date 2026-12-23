@@ -22,7 +22,10 @@ terraform validate
 terraform apply -state="$TF_DATA_DIR.tfstate"
 ZONE_NS="$(terraform output -state="$TF_DATA_DIR.tfstate" -json name_servers | jq -r '.[0]')"
 dig @"$ZONE_NS" nebo-p4-13-lab.net A +short
+nslookup nebo-p4-13-lab.net "$ZONE_NS"
 ```
+
+Note: No parent domain is registered in this lab account, so queries go directly to the authoritative Route 53 nameservers (no public registrar delegation or global propagation). `A` records use RFC 5737 test IPs (`203.0.113.10`, `198.51.100.20`), and the `MX`/`TXT` (`v=spf1 -all`) entries are documentation-only examples without a live `mail.nebo-p4-13-lab.net` host.
 
 ## Cleanup
 

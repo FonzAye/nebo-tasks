@@ -25,8 +25,17 @@ export TF_DATA_DIR=~/.local/share/nebo-state/p6-20
 terraform init
 terraform validate
 terraform apply -state="$TF_DATA_DIR.tfstate"
-# Push real normal -> spike -> normal datapoints, inspect alarm history, SQS, and Lambda logs
+# Trigger spike and recovery datapoints in NeboP620/App
+aws cloudwatch put-metric-data --namespace NeboP620/App --metric-data \
+  '[{"MetricName":"LatencyMs","Dimensions":[{"Name":"Service","Value":"menu-api"}],"Value":450,"Unit":"Milliseconds"},{"MetricName":"ErrorCount","Dimensions":[{"Name":"Service","Value":"menu-api"}],"Value":6,"Unit":"Count"}]'
+aws cloudwatch put-metric-data --namespace NeboP620/App --metric-data \
+  '[{"MetricName":"LatencyMs","Dimensions":[{"Name":"Service","Value":"menu-api"}],"Value":70,"Unit":"Milliseconds"},{"MetricName":"ErrorCount","Dimensions":[{"Name":"Service","Value":"menu-api"}],"Value":0,"Unit":"Count"}]'
 ```
+
+## On-call and lab scope
+
+- **On-call procedure:** Acknowledge the alert, inspect CloudWatch Alarm History and `/nebo/p6-19/app` Logs Insights, roll back if linked to a deploy, and silence planned maintenance windows manually with `aws cloudwatch disable-alarm-actions --alarm-names <name>`.
+- **Scope note:** Alarms intentionally use the `NeboP620/App` namespace with `Service=menu-api` (separate from Task 19's dimensionless `ErrorCount` filter). Notifications route to an auto-confirmed SQS queue + Lambda relay (`lambda/relay.py`) so testing does not depend on manual SNS email confirmation clicks.
 
 ## Cleanup
 

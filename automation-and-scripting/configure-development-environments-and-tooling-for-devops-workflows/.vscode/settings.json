@@ -4,7 +4,18 @@
   "editor.formatOnSave": true,
   "editor.tabSize": 2,
   "[python]": {
-    "editor.tabSize": 4
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "ms-python.black-formatter"
   },
+  "[yaml]": {
+    "editor.tabSize": 2
+  },
+  "[json]": {
+    "editor.tabSize": 2
+  },
+  "[terraform]": {
+    "editor.tabSize": 2
+  },
+  "python.analysis.typeCheckingMode": "basic",
   "terraform.experimentalFeatures.validateOnSave": true
 }

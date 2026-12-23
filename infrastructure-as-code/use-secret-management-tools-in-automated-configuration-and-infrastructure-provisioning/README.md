@@ -4,8 +4,8 @@ Manages three secret types in AWS Secrets Manager (`nebo-p3-10-db-credentials`, 
 
 ## Files
 
-- `main.tf`, `variables.tf`, `outputs.tf`: KMS key and alias, three Secrets Manager secret containers (`recovery_window_in_days = 0` for clean lab teardown), resource policy restricting cross-principal access, and least-privilege reader IAM role/policy scoped to those three ARNs.
-- `scripts/seed_and_rotate.sh`: out-of-band script that generates values locally in memory, stores or rotates them with `aws secretsmanager put-secret-value`, and verifies retrieval metadata without printing secret values.
+- `main.tf`, `variables.tf`, `outputs.tf`: KMS key and alias, three Secrets Manager secret containers (`recovery_window_in_days = 0` for clean lab teardown), an optional `data "aws_secretsmanager_secret_version"` gated by `read_secret_values = false`, and least-privilege reader IAM role/policy scoped to those three ARNs. No `aws_secretsmanager_secret_policy` resource policy is added in this minimal lab stack.
+- `scripts/seed_and_rotate.sh`: out-of-band script that generates values into a `0700` temp directory, uploads them via `file://` with `aws secretsmanager put-secret-value` (not on argv), removes the temp dir, and verifies retrieval metadata without printing secret values.
 
 ## Build, run, and verify
 
@@ -42,6 +42,7 @@ terraform destroy -state="$TF_DATA_DIR.tfstate"
 
 - **Secret types:** `db-credentials` (JSON username/password/host), `api-key` (random hex token), `ssh-key` (Ed25519 private key generated in a temp dir and shredded after upload).
 - **Encryption and KMS:** All three secrets use `alias/nebo-p3-10-secrets` with automatic annual key rotation enabled (`enable_key_rotation = true`).
-- **Adding a new secret:** Add the name to `secret_names` in `variables.tf`, apply Terraform, then run `aws secretsmanager put-secret-value` with `--secret-string` from stdin/file.
-- **Rotation:** Run `./scripts/seed_and_rotate.sh rotate` (or a Secrets Manager rotation Lambda in production). Terraform ignores secret values, so rotation requires no IaC edits.
-- **Access control and audit:** Only `nebo-p3-10-secrets-reader` holds `secretsmanager:GetSecretValue` and `kms:Decrypt` (conditioned on `kms:ViaService = secretsmanager.eu-central-1.amazonaws.com`) scoped to these three secret ARNs. CloudTrail records `GetSecretValue`, `PutSecretValue`, and `Decrypt` data/management events automatically.
+- **Adding a new secret:** Add the name to `secret_names` in `variables.tf`, apply Terraform, update the list in `scripts/seed_and_rotate.sh` (or call `aws secretsmanager put-secret-value --secret-string file://<path>`).
+- **Terraform retrieval:** `var.read_secret_values` defaults to `false` so plaintext does not enter Terraform state. Passing `-var read_secret_values=true` reads secret values via the data source and writes them to state, so only do that with encrypted remote state.
+- **Rotation:** Run `./scripts/seed_and_rotate.sh rotate` (or a Secrets Manager rotation Lambda outside a lab). Terraform ignores secret values, so rotation requires no IaC edits.
+- **Access control and audit:** Only `nebo-p3-10-secrets-reader` holds `secretsmanager:GetSecretValue` and `kms:Decrypt` (conditioned on `kms:ViaService = secretsmanager.eu-central-1.amazonaws.com`) scoped to these three secret ARNs. No custom CloudTrail trail is provisioned in this task; Secrets Manager management events appear in Event History, while data-event logging requires enabling a trail explicitly.
