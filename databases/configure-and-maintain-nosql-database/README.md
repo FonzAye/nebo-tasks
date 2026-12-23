@@ -29,7 +29,14 @@ terraform destroy -auto-approve -state="$TF_DATA_DIR.tfstate"
 - CRUD, query, and GSI query output: [evidence/crud-queries.png](evidence/crud-queries.png)
 - Short README documenting schema, capacity mode, backups, and access patterns: this file
 
-## Access patterns
+## Connection and lab scope
 
-- Primary key (`service` hash, `deploy_id` range): look up deployments for a single service.
-- GSI (`env-index`: `env` hash, `deploy_id` range): list deployments across services by environment (`prod`, `dev`).
+- Endpoint: `https://dynamodb.eu-central-1.amazonaws.com` (SigV4 + TLS; no static database password).
+- Example CLI call: `aws dynamodb query --table-name nebo-p5-17-deployments --region eu-central-1 --key-condition-expression "service = :s" --expression-attribute-values '{":s":{"S":"menu-api"}}'`.
+- Free-tier note: provisioned `25 RCU / 25 WCU` stays within the AWS Always Free tier (on-demand bills per request).
+- Lab scope: no dedicated application IAM principal or VPC endpoint is added in this minimal stack; `scripts/test_dynamodb.sh` runs under the active AWS CLI profile.
+
+## Access patterns and data model
+
+- Primary key (`service` hash, `deploy_id` range): high-cardinality service prefix avoids hot partitions and supports ordered history lookups per service.
+- GSI (`env-index`: `env` hash, `deploy_id` range): lists deployments across services by environment (`prod`, `dev`).

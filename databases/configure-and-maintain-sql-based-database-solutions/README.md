@@ -1,6 +1,12 @@
 # Task 16: SQL database on AWS RDS (PostgreSQL)
 
-Provisions a private, encrypted AWS RDS PostgreSQL instance (`db.t3.micro`) across a 2-AZ private subnet group with TLS enforced (`rds.force_ssl = 1`), master password managed by AWS Secrets Manager, and an SSM-only bastion (`nebo-p5-16-bastion`, no inbound SSH or public DB port). Creates a least-privilege `app_user`, loads sample data, runs `JOIN` queries, and exports `seed.sql` via `pg_dump`.
+Provisions a private, encrypted AWS RDS PostgreSQL instance (`db.t3.micro`) across a 2-AZ private subnet group with TLS enforced (`rds.force_ssl = 1`), master password managed by AWS Secrets Manager, and an SSM-managed bastion (`nebo-p5-16-bastion`, no inbound SSH or public DB port). See [seed.sql](seed.sql) for the exported schema and sample data.
+
+## Architecture
+
+- Private 2-AZ DB subnet group (`publicly_accessible = false`), storage encrypted at rest, TLS required (`rds.force_ssl = 1`).
+- Bastion `nebo-p5-16-bastion` (`t3.micro`, `AmazonSSMManagedInstanceCore`) sits in a public subnet with an auto-assigned public IP solely for SSM control-plane egress (no inbound SG rules).
+- `backup_retention_period = 0` in Terraform for clean lab teardown (export-only demonstration via `pg_dump`).
 
 ## Connection string (password redacted)
 
@@ -16,7 +22,22 @@ export TF_DATA_DIR=~/.local/share/nebo-state/p5-16
 terraform init
 terraform validate
 terraform apply -state="$TF_DATA_DIR.tfstate"
-# Run SQL setup, least-privilege user creation, JOIN query, and pg_dump via SSM bastion
+```
+
+After connecting over an SSM port-forward to port `5432` as `postgres` (password from Secrets Manager):
+
+```sql
+CREATE ROLE app_user WITH LOGIN PASSWORD '<STRONG_PASSWORD>';
+GRANT CONNECT ON DATABASE appdb TO app_user;
+GRANT USAGE ON SCHEMA public TO app_user;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_user;
+```
+
+Sample query and export:
+
+```bash
+psql "host=127.0.0.1 port=5432 dbname=appdb user=app_user sslmode=require" -c "SELECT s.name, d.env, d.version FROM services s JOIN deployments d ON d.service_id = s.id WHERE d.env = 'prod' ORDER BY d.deployed_at DESC;"
+pg_dump "host=127.0.0.1 port=5432 dbname=appdb user=postgres sslmode=require" --clean --if-exists > seed.sql
 ```
 
 ## Cleanup

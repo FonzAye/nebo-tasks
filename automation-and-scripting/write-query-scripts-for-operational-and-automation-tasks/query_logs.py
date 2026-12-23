@@ -5,13 +5,15 @@ import argparse
 import json
 import logging
 import os
+import sys
 import time
 
 import boto3
 from botocore.config import Config
+from botocore.exceptions import BotoCoreError, ClientError
 
 BOTO_CFG = Config(retries={"max_attempts": 5, "mode": "standard"})
-QUERY = (
+DEFAULT_QUERY = (
     "fields @timestamp, service, level, status, latency_ms, msg "
     "| filter level = 'ERROR' "
     "| sort @timestamp desc "
@@ -19,7 +21,9 @@ QUERY = (
 )
 
 
-def run_insights(region: str, log_group: str, minutes: int) -> list[dict]:
+def run_insights(region: str, log_group: str, minutes: int, query: str) -> list[dict]:
+    if minutes <= 0:
+        raise ValueError("--minutes must be greater than 0")
     logs = boto3.client("logs", region_name=region, config=BOTO_CFG)
     end_ts = int(time.time())
     start_ts = end_ts - (minutes * 60)
@@ -28,7 +32,7 @@ def run_insights(region: str, log_group: str, minutes: int) -> list[dict]:
         logGroupName=log_group,
         startTime=start_ts,
         endTime=end_ts,
-        queryString=QUERY,
+        queryString=query,
     )
     query_id = started["queryId"]
 
@@ -46,18 +50,30 @@ def run_insights(region: str, log_group: str, minutes: int) -> list[dict]:
     raise TimeoutError("Logs Insights query timed out")
 
 
-def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    parser = argparse.ArgumentParser()
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    parser = argparse.ArgumentParser(description="Run a CloudWatch Logs Insights query.")
     parser.add_argument("--log-group", default="/nebo/p6-19/app")
     parser.add_argument("--minutes", type=int, default=120)
     parser.add_argument("--region", default=os.environ.get("AWS_REGION", "eu-central-1"))
+    parser.add_argument("--query", default=DEFAULT_QUERY)
+    parser.add_argument("--output", choices=("json", "lines"), default="json")
     args = parser.parse_args()
 
-    rows = run_insights(args.region, args.log_group, args.minutes)
+    try:
+        rows = run_insights(args.region, args.log_group, args.minutes, args.query)
+    except (ValueError, RuntimeError, TimeoutError, BotoCoreError, ClientError) as err:
+        logging.error("Logs Insights query failed: %s", err)
+        return 1
+
     logging.info("Logs Insights returned %d rows from %s", len(rows), args.log_group)
-    print(json.dumps(rows, indent=2))
+    if args.output == "lines":
+        for row in rows:
+            print(json.dumps(row))
+    else:
+        print(json.dumps(rows, indent=2))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

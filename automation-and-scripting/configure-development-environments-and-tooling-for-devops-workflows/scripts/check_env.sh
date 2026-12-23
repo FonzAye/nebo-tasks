@@ -9,6 +9,11 @@ for tool in git gh aws docker python3 packer terraform ansible kubectl shellchec
   fi
 done
 
-if command -v "$HOME/.local/bin/bandit" >/dev/null 2>&1; then
-  printf "%-12s ok   (%s)\n" "bandit" "$HOME/.local/bin/bandit"
+bandit_bin="${HOME:-}/.local/bin/bandit"
+if [[ -x "$bandit_bin" ]]; then
+  printf "%-12s ok   (%s)\n" "bandit" "$bandit_bin"
+elif command -v bandit >/dev/null 2>&1; then
+  printf "%-12s ok   (%s)\n" "bandit" "$(command -v bandit)"
+else
+  printf "%-12s missing\n" "bandit"
 fi

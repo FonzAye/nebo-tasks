@@ -5,11 +5,14 @@ Runs a local Docker Compose monitoring stack with Prometheus, Grafana (file-prov
 ## Build, run, and verify
 
 ```bash
+export GRAFANA_ADMIN_PASSWORD='replace-with-local-password'
 docker compose up -d
 curl -sf http://localhost:9090/api/v1/targets | python3 -m json.tool
 curl -sf 'http://localhost:9090/api/v1/query?query=count(container_memory_usage_bytes)'
 curl -sf http://localhost:3001/api/health
 ```
+
+Lab scope note: this stack focuses on container metrics via Prometheus + cAdvisor + Grafana (CPU and memory dashboard panels; no network/disk panels, Loki log aggregation, or Alertmanager rules). `docker-compose.yml` requires `GRAFANA_ADMIN_PASSWORD` with no weak default fallback.
 
 ## Cleanup
 

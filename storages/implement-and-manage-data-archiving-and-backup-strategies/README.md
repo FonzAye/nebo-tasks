@@ -5,7 +5,7 @@ Configures automated backups for two AWS resource types (an S3 bucket and an EBS
 ## RPO / RTO targets
 
 - **RPO:** 24 hours (daily `cron(0 2 * * ? *)` backup schedule; continuous S3 versioning for accidental overwrites).
-- **RTO:** under 15 minutes for S3 object restores from versioning or Glacier Instant Retrieval; under 30 minutes for EBS volume restores from AWS Backup recovery points.
+- **RTO:** under 15 minutes for S3 object restores from versioning or Glacier Instant Retrieval (`GLACIER_IR`); hours for `DEEP_ARCHIVE` objects (after day 180); under 30 minutes for EBS volume restores from AWS Backup recovery points.
 
 ## Build, run, and verify
 
@@ -20,7 +20,7 @@ terraform apply -state="$TF_DATA_DIR.tfstate"
 
 ## Cleanup
 
-Delete recovery points in `nebo-p3-12-vault` (handled by `force_destroy = true` on the vault), then:
+`force_destroy = true` on `nebo-p3-12-vault` and the S3 bucket lets Terraform remove recovery points and objects during teardown:
 
 ```bash
 terraform destroy -state="$TF_DATA_DIR.tfstate"
@@ -38,8 +38,10 @@ terraform destroy -state="$TF_DATA_DIR.tfstate"
 - Documentation of RPO/RTO targets and how they're met: this file
 - Short README documenting: backup strategy, retention policies, recovery procedures, and testing results: this file
 
-## Recovery procedure
+## Recovery procedure and lab scope
 
 1. Locate the latest `COMPLETED` recovery point in `nebo-p3-12-vault` (`aws backup list-recovery-points-by-backup-vault --backup-vault-name nebo-p3-12-vault`).
 2. Start a restore job (`aws backup start-restore-job`) to a new S3 prefix or new EBS volume (never overwrite live data in place).
 3. Compare SHA-256 checksums between source and restored data before switching traffic or deleting the recovery copy.
+
+Note: `scripts/test_backup_restore.sh` verifies S3 `GLACIER_IR` object integrity via download and SHA-256 comparison (it does not invoke `aws backup start-restore-job` on the EBS or S3 recovery point). The EventBridge rule targets the SNS topic `nebo-p3-12-backup-alerts`, which has no subscriber attached in this minimal lab stack. AWS Backup recovery points expire after 30 days; current S3 archive objects remain tiered without expiration.

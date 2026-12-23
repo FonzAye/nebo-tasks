@@ -23,7 +23,7 @@ def check_endpoint(url, timeout=5):
         if parsed.scheme not in ("http", "https") or not parsed.netloc:
             raise ValueError(f"invalid URL: {url}")
         req = urllib.request.Request(url, method="GET", headers={"User-Agent": "nebo-monitor/1.0"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310 - scheme validated to http/https above
             latency_ms = round((time.monotonic() - start) * 1000, 2)
             return {"url": url, "status": resp.status, "latency_ms": latency_ms, "healthy": True}
     except urllib.error.HTTPError as err:

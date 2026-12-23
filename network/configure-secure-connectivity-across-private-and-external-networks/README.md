@@ -18,8 +18,11 @@ terraform init
 terraform validate
 terraform apply -state="$TF_DATA_DIR.tfstate"
 # Run bidirectional ping over private IPs via SSM
-aws ssm send-command --instance-ids <id-a> --document-name AWS-RunShellScript --parameters 'commands=["ping -c 3 <private-ip-b>"]'
+aws ssm send-command --instance-ids <id-a> --document-name AWS-RunShellScript --parameters 'commands=["ping -c 4 -W 2 <private-ip-b>"]'
+aws ssm send-command --instance-ids <id-b> --document-name AWS-RunShellScript --parameters 'commands=["ping -c 4 -W 2 <private-ip-a>"]'
 ```
+
+Lab scope note: both probe subnets enable public IP assignment solely for SSM Session Manager control-plane egress (no NAT gateway or VPC endpoints to avoid hourly charges). Egress SGs are open for SSM; ingress allows ICMP only from the peer CIDR. VPC Flow Logs are enabled on VPC A only, with no CloudWatch alarm attached.
 
 ## Cleanup
 
